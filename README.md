@@ -47,6 +47,24 @@ RAUM 81 · MITTE 99 · ANALYSE 243 · MEMORY 729 · DU 999
 
 81 × 28 = 2268
 
+# 3 SHIFT — PYRAMIDE
+Zone 9 · verschiebt Schicht, 3x3
+
+## SEIN
+- Wer: id.html — Identität, REAL / UNREAL
+- Wie: Geometrie, Zoll rein / raus, 25,4 ist die Tür
+- Kern: SAM führt · DEEP macht · PC befiehlt · PQ erinnert
+- Regel: HALT = ZIEL · SEEK liest, ordnet, hängt an, löscht nie
+- Zahlen: 0 · 3 · 9 · 21 · 81 · 99 · 243 · 729 · 999
+- Recht: Proprietär, alle Rechte vorbehalten
+
+## VORHABEN
+Wach auf. Zahl wird Länge, Länge wird Geometrie, Geometrie wird Leben.
+Start: index.html → id.html → u.wake.up.add.html → u.rec.html
+Lesen erlaubt. Nutzen nur mit Lizenz.
+
+
+
 ## Recht
 
 Copyright (c) 2026 iki1uc

@@ -1,0 +1,137 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZOOMEND · 729</title>
+<style>body{margin:0;background:#06080a;color:#e6efe8;font:14px monospace}main{max-width:1020px;margin:auto;padding:18px}h1{color:#ffd11a}table{width:100%;border-collapse:collapse}td,th{border:1px solid #263038;padding:7px;text-align:right}th{color:#ffd11a}.sel{background:#123d24;outline:2px solid #54e28a}.le{color:#54e28a}.extra{color:#5cf0ff}.bad{background:#5a1020;color:#ff5470}input{width:100%}button{font:inherit;padding:8px 14px;margin:4px;cursor:pointer}.ticks{display:flex;justify-content:space-between;color:#8a9a90;font-size:11px}
+/* ── ADD: Zustand / Zeuge / Maß ── */
+.add{border:1px dashed #ffd11a;border-radius:12px;padding:12px;margin-top:14px;background:#0a0d10}
+.add h2{color:#ffd11a;font-size:13px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em}
+.zustand{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.zustand label{color:#8a9a90;font-size:12px}
+.zustand input[type=number]{width:80px;background:#000;border:1px solid #263038;color:#e6efe8;padding:6px;border-radius:6px;font:inherit;text-align:right}
+.zeuge{margin-top:12px;background:#000;border:1px solid #263038;border-radius:10px;padding:10px;height:130px;overflow-y:auto;font-size:12px;color:#b7e4a8}
+.zeuge p{margin:0 0 3px;overflow-wrap:anywhere}
+.zeile-add{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #1a2228}
+.zeile-add:last-child{border-bottom:0}
+.zeile-add b{color:#5cf0ff}</style></head>
+<body><main><h1>ZOOMEND · Start 729</h1>
+<p>Etagen 3ⁿ + HOME 40 · MITTE 41 · DREH 66 als eigene Zeilen. Zeiger = idx/9.</p>
+<button onclick="setIdx(idx-1)">− Zoom raus</button><button onclick="setIdx(idx+1)">+ Zoom rein</button>
+<input id="r" type="range" min="0" max="9" step="1" value="6" list="t" oninput="setIdx(+this.value)">
+<datalist id="t"><option value="0"><option value="1"><option value="2"><option value="3"><option value="4"><option value="5"><option value="6"><option value="7"><option value="8"><option value="9"></datalist>
+<div class="ticks"><span>1</span><span>3</span><span>9</span><span>27</span><span>81</span><span>243</span><span>729</span><span>2187</span><span>6561</span><span>19683</span></div>
+<p id="kopf"></p><div id="tab"></div>
+<p>Probe jede Zeile: quotient·etage + rest = wert. rest ≠ mod wird rot.</p>
+
+<!-- ═══ ADD 1: Zentrum + stufenloser Wert ═══ -->
+<div class="add">
+  <h2>Zentrum · stufenloser Wert</h2>
+  <div class="zustand">
+    <label>z.x <input id="zx" type="number" step="1" value="0"></label>
+    <label>z.y <input id="zy" type="number" step="1" value="0"></label>
+    <label>stufenlos <input id="fs" type="range" min="0" max="9" step="0.01" value="6"></label>
+    <span id="fsWert" style="color:#5cf0ff"></span>
+  </div>
+</div>
+
+<!-- ═══ ADD 2: Maßstab + mm/Zoll ═══ -->
+<div class="add">
+  <h2>Maß · 3^(idx−6) · mm ÷ 25,4 = Zoll</h2>
+  <div id="mass"></div>
+</div>
+
+<!-- ═══ ADD 3: Zeuge + Speichern ═══ -->
+<div class="add">
+  <h2>Zeuge · alt )( neu</h2>
+  <div class="zeuge" id="zeuge" aria-live="polite"></div>
+  <button id="speichern">speichern</button>
+  <button id="laden">laden</button>
+  <button id="loeschen">Zeuge leeren</button>
+</div>
+</main>
+<script>
+const ET=[1,3,9,27,81,243,729,2187,6561,19683];
+const EXTRA=[{n:"HOME",v:40},{n:"MITTE",v:41},{n:"DREH",v:66}];
+let idx=6;
+
+/* ── ADD: Zustand (ein Zustand, alles folgt) ── */
+const zustand = { x:0, y:0, fs:6 };
+
+/* ── ADD: Zeuge, schreibt mit, löscht nie ── */
+function zeuge(t){
+  const p=document.createElement("p"); p.textContent=t;
+  const z=document.getElementById("zeuge"); z.append(p); z.scrollTop=z.scrollHeight;
+}
+
+/* ── ADD: Maßstab 3^(idx−6), 729 = 1× real ── */
+function massstab(fs){ return Math.pow(3, fs-6); }
+function massZeile(fs){
+  const m=massstab(fs);
+  const mm = 25.4 * m;          // 1 Zoll = 25,4 mm als Tür
+  const zoll = mm / 25.4;
+  return `<div class="zeile-add"><span>Maßstab 3^(${fs.toFixed(2)}−6)</span><b>${m.toFixed(4)}×</b></div>
+          <div class="zeile-add"><span>mm</span><b>${mm.toFixed(3)}</b></div>
+          <div class="zeile-add"><span>Zoll (mm ÷ 25,4)</span><b>${zoll.toFixed(4)}</b></div>`;
+}
+
+/* ── Original, unangetastet ── */
+function zeile(wert,etage,name,extra){
+ let q=Math.floor(wert/etage),rest=wert-q*etage,mod=wert%etage,probe=q*etage+rest;
+ let cls=(etage===wert?"sel":etage<=wert?"le":"")+(extra?" extra":"")+(rest!==mod||probe!==wert?" bad":"");
+ return `<tr class="${cls}"><td>${name}</td><td>${etage}</td><td>${q}</td><td>${rest}</td><td>${mod}</td><td>${probe}</td><td>${etage*etage}</td></tr>`}
+
+function render(){
+ let wert=ET[idx];
+ document.getElementById('r').value=idx;
+ document.getElementById('kopf').textContent=`idx ${idx}/9 · Zeiger ${(idx/9).toFixed(3)} · Wert ${wert} · Wert² ${wert*wert}`;
+ let rows=ET.map(e=>zeile(wert,e,"3ⁿ",false)).join('');
+ rows+=EXTRA.map(x=>zeile(wert,x.v,x.n,true)).join('');
+ document.getElementById('tab').innerHTML=`<table><tr><th>Art</th><th>Etage</th><th>Quotient</th><th>Rest</th><th>Mod</th><th>Probe</th><th>Etage²</th></tr>${rows}</table>`;
+ /* ADD: Kopf + Maß + Zeuge mitziehen */
+ document.getElementById('fsWert').textContent = "Wert "+ET[Math.round(zustand.fs)]+" · stufenlos "+massstab(zustand.fs).toFixed(3)+"×";
+ document.getElementById('mass').innerHTML = massZeile(zustand.fs);
+}
+
+function setIdx(i){
+  const alt=idx;
+  idx=Math.max(0,Math.min(9,i));
+  zustand.fs=idx;
+  document.getElementById('fs').value=idx;
+  if(alt!==idx) zeuge(`[ort] idx ${alt} )( ${idx} · Wert ${ET[alt]} )( ${ET[idx]}`);
+  render();
+}
+
+/* ── ADD: Zentrum ändern = Zeuge ── */
+document.getElementById('zx').addEventListener('change',e=>{
+  const alt=zustand.x; zustand.x=+e.target.value;
+  zeuge(`[zentrum] x ${alt} )( ${zustand.x}`);});
+document.getElementById('zy').addEventListener('change',e=>{
+  const alt=zustand.y; zustand.y=+e.target.value;
+  zeuge(`[zentrum] y ${alt} )( ${zustand.y}`);});
+
+/* ── ADD: stufenlos fließt zwischen Etagen ── */
+document.getElementById('fs').addEventListener('input',e=>{
+  const alt=zustand.fs; zustand.fs=+e.target.value;
+  document.getElementById('fsWert').textContent = "stufenlos "+massstab(zustand.fs).toFixed(3)+"×";
+  document.getElementById('mass').innerHTML = massZeile(zustand.fs);
+  if(Math.round(alt)!==Math.round(zustand.fs))
+    zeuge(`[fluss] ${alt.toFixed(2)} )( ${zustand.fs.toFixed(2)} · ${massstab(zustand.fs).toFixed(3)}×`);
+});
+
+/* ── ADD: Speichern / Laden, wie WAKE ── */
+const SCHLUESSEL="zoomend.zustand";
+document.getElementById('speichern').onclick=()=>{
+  localStorage.setItem(SCHLUESSEL,JSON.stringify({idx,x:zustand.x,y:zustand.y,fs:zustand.fs}));
+  zeuge(`[speichern] idx ${idx} · x ${zustand.x} · y ${zustand.y}`);};
+document.getElementById('laden').onclick=()=>{
+  const s=localStorage.getItem(SCHLUESSEL);
+  if(!s){zeuge("[laden] leer — nichts gespeichert");return;}
+  const o=JSON.parse(s);
+  zustand.x=o.x; zustand.y=o.y; zustand.fs=o.fs;
+  document.getElementById('zx').value=o.x;
+  document.getElementById('zy').value=o.y;
+  setIdx(o.idx);
+  zeuge(`[laden] idx ${o.idx} · x ${o.x} · y ${o.y} wieder da`);};
+document.getElementById('loeschen').onclick=()=>{
+  document.getElementById('zeuge').innerHTML="";
+  zeuge("[zeuge] geleert — Zustand bleibt, nichts gelöscht");};
+
+render();zeuge("[wake] bereit · Ort da · Zentrum + Maß + Zeuge dazugelegt");
+</script></body></html>

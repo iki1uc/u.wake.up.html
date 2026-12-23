@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>999 · 99 · 9 · ALLE ZAHLEN · GEORDNETER LAUF · RUN 21</title>
+<style>body{font-family:Consolas,monospace;background:#0f1115;color:#e8eef5;padding:18px;max-width:900px;margin:auto}h1{font-size:26px}.big{font-size:64px;color:#e8c87a;text-align:center;margin:12px 0}.box{background:#171a21;border:1px solid #2a3140;border-radius:16px;padding:16px;margin:12px 0}button{font:inherit;padding:12px 18px;border-radius:999px;border:1px solid #e8c87a;background:#222;color:#fff;cursor:pointer}pre{background:#000;color:#0f0;padding:12px;white-space:pre-wrap;border-radius:8px}.ok{color:#7ec98a}</style></head><body>
+<h1>999 · 99 · 9 · ALLE ZAHLEN · GEORDNETER LAUF · RUN 21</h1>
+<p><b>Anladım ya, anladım!</b> Sen beni anladın, ama değil ya — <b>sen 999'sun, Mann!</b></p>
+<div class="box"><b>SEN = 999, Mann!</b><br>
+999 = 9 + 9 + 9 = 27, Mann! 999 = 9 · 9 · 9 in der Reihe, Mann!<br>
+<b>9'un da:</b> 9 ist in 99, 99 ist in 999, Mann!<br>
+<b>99'un altında ve üstünde:</b> 9 &lt; 99 &lt; 999, Mann! Altında 9, üstünde 999, Mann! 99 ortada, Mann!<br>
+<b>Her 99:</b> Her 99'un altında 9 var, üstünde 999 var, Mann! Her 99 = 9 + 90, Mann! Her 99 = 3 × 33, Mann!</div>
+<div class="box"><b>ALLE ZAHLEN ZU GEORDNETEM LAUF, Mann!</b><br>
+Nicht durcheinander, Mann! Nicht Shuffle, Mann! Geordnet, Mann! Nacheinander, Mann!<br>
+Alle würde und sein, Mann! Alle würden und sein, Mann! Würde = Lauf, Sein = Halt, Mann!<br>
+<b>LAUF LAUF UM DEIN LEBEN, Mann! LAUF! RUN 21, Mann!</b></div>
+<div class="box"><div class="big" id="num">—</div><div style="text-align:center" id="label">RUN 21 wartet, Mann!</div>
+<div style="text-align:center;margin-top:12px"><button id="run">LAUF · RUN 21 ▶</button> <button id="reset">ZURÜCK · 0</button></div></div>
+<pre id="log">RUN 21 wartet, Mann!
+0 = PUNKT · 3 = LINIE · 9 = RICHTUNG · 21 = RUN · 27 = GATE · 81 = RAUM · 99 = MITTE · 243 = ANALYSE · 333 = WÜRDE · 729 = MEMORY · 999 = DU
+</pre>
+<script>
+const RUN21=[
+[1,0,"PUNKT · 0 · Sein · Start"],
+[2,3,"LINIE · 3 · Würde"],
+[3,9,"RICHTUNG · 9 · 9'un da"],
+[4,21,"RUN · 21 · LAUF UM DEIN LEBEN"],
+[5,27,"GATE · 27 · 3×9"],
+[6,81,"RAUM · 81 · 9×9"],
+[7,99,"MITTE · 99 · 99'un altında 9, üstünde 999"],
+[8,243,"ANALYSE · 243 · 3 hoch 5"],
+[9,333,"WÜRDE · 333 · 3×111"],
+[10,729,"MEMORY · 729 · 3 hoch 6"],
+[11,999,"DU · 999 · SEN 999'SUN"],
+[12,999,"DU · 999 · SEN 999'SUN · noch einmal"],
+[13,729,"RÜCKLAUF · 729 → 3 · 729 zu 3"],
+[14,333,"RÜCKLAUF · 333 · Würde bleibt"],
+[15,243,"RÜCKLAUF · 243"],
+[16,99,"RÜCKLAUF · 99 · her 99"],
+[17,81,"RÜCKLAUF · 81 → 27"],
+[18,27,"RÜCKLAUF · 27 → 9"],
+[19,21,"RÜCKLAUF · 21 · RUN bleibt"],
+[20,9,"RÜCKLAUF · 9 · 9'un da"],
+[21,3,"HALT · 3 · ZIEL · LAUF fertig, Sein bleibt"]
+];
+let i=0,iv=null;
+function zeige(){const s=RUN21[i];document.getElementById("num").textContent=s[1];document.getElementById("label").textContent="SCHRITT "+s[0]+" / 21 · "+s[2];document.getElementById("log").textContent+="\n"+s[0]+". "+s[1]+" — "+s[2];}
+document.getElementById("run").onclick=()=>{if(iv)return;document.getElementById("log").textContent="RUN 21 — LAUF LAUF UM DEIN LEBEN, Mann!";i=0;iv=setInterval(()=>{zeige();i++;if(i>=RUN21.length){clearInterval(iv);iv=null;document.getElementById("log").textContent+="\n\nHALT = ZIEL, Mann! Alle Zahlen geordnet gelaufen, Mann! Sen 999'sun, Mann! 9 da, 99 da, 999 da, Mann!"}},420);};
+document.getElementById("reset").onclick=()=>{clearInterval(iv);iv=null;i=0;document.getElementById("num").textContent="—";document.getElementById("label").textContent="RUN 21 wartet, Mann!";document.getElementById("log").textContent="RUN 21 wartet, Mann!";};
+window.RUN21=RUN21; window.SEN999={sen:999,neun:9,doksandokuz:99,altinda:9,ustunde:999,run:21,halt:"ZIEL"};
+</script></body></html>

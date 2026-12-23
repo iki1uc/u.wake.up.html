@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>u.wake.up.add · Zahl → reales Leben</title>
+<style>
+:root{--bg:#0f1115;--box:#171a21;--line:#2a3140;--ink:#e8eef5;--gold:#e8c87a;--ok:#7ec98a;--mono:Consolas,Menlo,monospace}
+*{box-sizing:border-box}
+body{font-family:var(--mono);background:var(--bg);color:var(--ink);padding:18px;max-width:900px;margin:auto}
+h1{font-size:clamp(19px,5vw,25px)}
+h2{font-size:15px;color:var(--gold);margin:0 0 8px}
+.box{background:var(--box);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:#8b93a3;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.ok{color:var(--ok)} .gold{color:var(--gold)}
+input{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:#02060f;color:var(--ink);width:100%}
+.legend{font-size:12px;color:#8b93a3;line-height:1.6}
+</style>
+</head>
+<body>
+
+<h1>u.wake.up.add · Zahl → reales Leben</h1>
+<p class="legend">Abgeleitet aus <b>id.html</b> (RUN 21) und <b>u.rec.html</b> (81 × 28 = 2268).
+Kein Zauber — Zählwerte, an echte Physik gehängt.</p>
+
+<!-- 1 · ELEMENT -->
+<div class="box">
+  <h2>1 · Element — Ordnungszahl Z</h2>
+  <p class="legend">Z = Protonen im Kern. 1 = Wasserstoff, 2 = Helium, 3 = Lithium …</p>
+  <table id="elem"></table>
+</div>
+
+<!-- 2 · ATOM -->
+<div class="box">
+  <h2>2 · Atom — Kern + Hülle</h2>
+  <p class="legend">Kern = Protonen + Neutronen. Hülle = Elektronen = Z (neutral).
+  Masse sitzt im Kern, Chemie in der Hülle.</p>
+  <div id="atom"></div>
+</div>
+
+<!-- 3 · ENERGIE -->
+<div class="box">
+  <h2>3 · Energie — messbar</h2>
+  <p class="legend">Ruheenergie E = m·c² · Licht E = h·f · 1 eV = 1,602·10⁻¹⁹ J</p>
+  <label class="legend">Masse in u (atomare Masseneinheit):
+    <input id="masse" type="number" value="1" step="0.001" min="0">
+  </label>
+  <div id="energie" style="margin-top:10px"></div>
+</div>
+
+<!-- 4 · BRÜCKE -->
+<div class="box">
+  <h2>4 · Brücke — id.html → reales Leben</h2>
+  <table>
+    <tr><th>id.html</th><th>Wert</th><th>reales Ding</th></tr>
+    <tr><td>PUNKT</td><td>0</td><td>Vakuum / kein Ort</td></tr>
+    <tr><td>LINIE</td><td>3</td><td>3 Raumdimensionen</td></tr>
+    <tr><td>RICHTUNG</td><td>9</td><td>3² Zustände</td></tr>
+    <tr><td>RUN</td><td>21</td><td>Ablauf in der Zeit</td></tr>
+    <tr><td>RAUM</td><td>81</td><td>9×9 Felder</td></tr>
+    <tr><td>MITTE</td><td>99</td><td>Referenzpunkt</td></tr>
+    <tr><td>ANALYSE</td><td>243</td><td>3⁵</td></tr>
+    <tr><td>MEMORY</td><td>729</td><td>3⁶</td></tr>
+    <tr><td>DU</td><td>999</td><td>Beobachter — ohne ihn kein Maß</td></tr>
+  </table>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- Konstanten (echte Physik) ---------- */
+const C      = 299792458;          // m/s, exakt
+const U_KG   = 1.66053906660e-27;  // kg pro u
+const EV_J   = 1.602176634e-19;    // J pro eV
+const H      = 6.62607015e-34;     // J·s
+
+/* ---------- Elemente (Z → Name, Symbol) ---------- */
+const ELEM = ["","H","He","Li","Be","B","C","N","O","F","Ne","Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca"];
+
+/* ---------- 1 · Element ---------- */
+(function(){
+  let html = "<tr><th>Z</th><th>Symbol</th><th>Name</th></tr>";
+  for (let z = 1; z <= 20; z++)
+    html += `<tr><td class="gold">${z}</td><td>${ELEM[z]}</td><td>${name(z)}</td></tr>`;
+  document.getElementById("elem").innerHTML = html;
+})();
+function name(z){
+  const n = {1:"Wasserstoff",2:"Helium",3:"Lithium",4:"Beryllium",5:"Bor",6:"Kohlenstoff",
+    7:"Stickstoff",8:"Sauerstoff",9:"Fluor",10:"Neon",11:"Natrium",12:"Magnesium",
+    13:"Aluminium",14:"Silicium",15:"Phosphor",16:"Schwefel",17:"Chlor",18:"Argon",
+    19:"Kalium",20:"Calcium"};
+  return n[z] || "—";
+}
+
+/* ---------- 2 · Atom ---------- */
+(function(){
+  const z = 6;  // Beispiel: Kohlenstoff
+  document.getElementById("atom").innerHTML =
+    `<p>Beispiel <b class="gold">Kohlenstoff (Z=${z})</b>:</p>
+     <p>Kern: ${z} Protonen + ${z} Neutronen (≈) → Masse ≈ ${2*z} u<br>
+     Hülle: ${z} Elektronen → Chemie<br>
+     <span class="ok">neutral, weil Protonen = Elektronen</span></p>`;
+})();
+
+/* ---------- 3 · Energie ---------- */
+const masseEl = document.getElementById("masse");
+const enEl    = document.getElementById("energie");
+
+function rechne(){
+  const u = parseFloat(masseEl.value);
+  if (!Number.isFinite(u) || u < 0){ enEl.textContent = "Zahl eingeben."; return; }
+  const kg = u * U_KG;
+  const E  = kg * C * C;                 // Joule
+  const eV = E / EV_J;                   // eV
+  const MeV = eV / 1e6;
+  enEl.innerHTML =
+    `<p>Masse: <b class="gold">${u} u</b> = ${kg.toExponential(4)} kg</p>
+     <p>Ruheenergie E = m·c² = <b class="gold">${E.toExponential(4)} J</b></p>
+     <p>= <b class="ok">${MeV.toFixed(3)} MeV</b> · = ${eV.toExponential(4)} eV</p>`;
+}
+masseEl.addEventListener("input", rechne);
+rechne();
+
+/* ---------- SEN999 bleibt ---------- */
+window.SEN999 = Object.freeze({
+  sen:999, neun:9, neunundneunzig:99, run:21, halt:"ZIEL",
+  raum:81, schichten:28, gesamt:2268,
+  formel:"(n-1) % 2268 + 1"
+});
+</script>
+</body>
+</html>

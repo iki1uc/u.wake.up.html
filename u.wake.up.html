@@ -16,10 +16,10 @@
   main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
   h1{font-size:clamp(1.6rem,6vw,2.4rem);margin:.2em 0}
   .sub{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--muted)}
-  .kern{display:grid;gap:14px;margin-top:20px}
+  .kern{display:grid;gap:12px;margin-top:20px}
   .station{border:1px solid var(--line);background:var(--surface);
     border-radius:14px;padding:14px}
-  .station h2{font-size:14px;margin:0 0 8px;color:var(--primary);
+  .station h2{font-size:13px;margin:0 0 8px;color:var(--primary);
     font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
   .zeile{display:flex;align-items:baseline;justify-content:space-between;
     gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -33,11 +33,11 @@
     text-align:right;outline:none}
   input[type=number]:focus{border-color:var(--primary)}
   .zeuge{margin-top:14px;background:#000;border:1px solid var(--line);
-    border-radius:12px;padding:10px;height:150px;overflow-y:auto;
+    border-radius:12px;padding:10px;height:160px;overflow-y:auto;
     font-family:ui-monospace,monospace;font-size:12px;color:#b7e4a8}
   .zeuge p{margin:0 0 3px;overflow-wrap:anywhere}
   .pfeil{text-align:center;color:var(--muted);font-family:ui-monospace,monospace;
-    font-size:18px;margin:2px 0}
+    font-size:16px;margin:0}
   .fuss{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
   button{min-height:40px;border-radius:10px;border:1px solid var(--line);
     background:var(--surface);color:var(--ink);padding:0 14px;cursor:pointer;
@@ -50,7 +50,7 @@
 <main>
   <p class="sub">u.wake.up.html · WAKE statt CTRL · ADD-only</p>
   <h1>Drei Stationen, kein Master</h1>
-  <p class="sub">anker → api.golge → krönung &nbsp;·&nbsp; )( = weitergeben, nicht löschen</p>
+  <p class="sub">anker )( api.golge )( kroenung &nbsp;·&nbsp; )( = weitergeben, nicht löschen</p>
 
   <div class="kern" id="kern"></div>
 
@@ -67,30 +67,30 @@
 <script>
 "use strict";
 
-/* ── CO-CPU: Kerne, kein Master ─────────────────────────────
-   Jede Station weckt die nächste. Keine löscht. Keine überschreibt.
-   Namen sind fest. Nur Werte dürfen sich ändern.
-   Der Zeuge schreibt jeden Schritt mit.
+/* ── WAKE · CO-CPU · ADD-only ───────────────────────────────
+   Kein Master. Jede Station weckt die nächste.
+   Namen FEST. Nur Werte änderbar. Zeuge schreibt jeden Schritt.
+   Nichts löschen. Nichts umbenennen. Nur dazulegen.
 ------------------------------------------------------------ */
 
 const ZEIGE = document.getElementById("zeuge");
 const KERN  = document.getElementById("kern");
 
 /* Zeuge — schreibt mit, löscht nie */
-const zeuge = (text) => {
+function zeuge(text) {
   const p = document.createElement("p");
   p.textContent = text;
   ZEIGE.append(p);
   ZEIGE.scrollTop = ZEIGE.scrollHeight;
-};
+}
 
-/* Die drei Stationen. Namen FEST. Nur Werte änderbar. */
+/* Die drei Stationen. Namen FEST. */
 const stationen = [
   {
     name: "anker",
     rolle: "erster Halt",
     daten: [
-      { name: "name_bleibt", wert: 1, fest: true  },
+      { name: "name_bleibt",   wert: 1, fest: true  },
       { name: "wert_aenderbar", wert: 1, fest: false },
       { name: "zeuge_schreibt", wert: 1, fest: true  }
     ]
@@ -99,7 +99,7 @@ const stationen = [
     name: "api.golge",
     rolle: "holen · folgen",
     daten: [
-      { name: "holen", wert: 1, fest: false },
+      { name: "holen",  wert: 1, fest: false },
       { name: "folgen", wert: 1, fest: false }
     ]
   },
@@ -107,9 +107,9 @@ const stationen = [
     name: "kroenung",
     rolle: "ADD-only",
     daten: [
-      { name: "nichts_loeschen", wert: 1, fest: true },
-      { name: "nichts_umbenennen", wert: 1, fest: true },
-      { name: "nur_dazulegen", wert: 1, fest: true }
+      { name: "nichts_loeschen",    wert: 1, fest: true },
+      { name: "nichts_umbenennen",  wert: 1, fest: true },
+      { name: "nur_dazulegen",      wert: 1, fest: true }
     ]
   }
 ];
@@ -120,6 +120,7 @@ function bauen() {
   stationen.forEach((st, si) => {
     const box = document.createElement("section");
     box.className = "station";
+
     const h = document.createElement("h2");
     h.textContent = st.name + " · " + st.rolle;
     box.append(h);
@@ -134,6 +135,7 @@ function bauen() {
 
       const w = document.createElement("span");
       w.className = "wert";
+
       if (d.fest) {
         w.textContent = d.wert;
       } else {
@@ -154,6 +156,7 @@ function bauen() {
     });
 
     KERN.append(box);
+
     if (si < stationen.length - 1) {
       const p = document.createElement("div");
       p.className = "pfeil";
@@ -167,10 +170,8 @@ function bauen() {
 function wecken() {
   zeuge("[wake] beginn");
   stationen.forEach((st, i) => {
-    const schnappschuss = st.daten
-      .map((d) => d.name + "=" + d.wert)
-      .join(" · ");
-    zeuge("[kern " + (i + 1) + "] " + st.name + " → " + schnappschuss);
+    const stand = st.daten.map((d) => d.name + "=" + d.wert).join(" · ");
+    zeuge("[kern " + (i + 1) + "] " + st.name + " → " + stand);
     if (i < stationen.length - 1) {
       zeuge(")( weiter an " + stationen[i + 1].name);
     }
@@ -188,14 +189,13 @@ function zeige() {
 let addZaehler = 0;
 function dazu() {
   addZaehler++;
-  const st = {
+  stationen.push({
     name: "add." + addZaehler,
     rolle: "dazugelegt",
     daten: [{ name: "neu", wert: 1, fest: false }]
-  };
-  stationen.push(st);
+  });
   bauen();
-  zeuge("[add] Station " + st.name + " dazugelegt — nichts gelöscht");
+  zeuge("[add] Station add." + addZaehler + " dazugelegt — nichts gelöscht");
 }
 
 /* Rück-Station: anker.back — nur ADD, kein Löschen */

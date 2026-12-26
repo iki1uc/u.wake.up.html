@@ -1,303 +1,110 @@
+
+Main Besser
 <!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>main.html — 3 SHIFT · PYRAMIDE</title>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>main.html — 3 SHIFT · PYRAMIDE · TOR</title>
 <style>
-  :root{
-    --bg:#000; --fg:#0f6; --dim:#0a4; --faint:#073;
-    --line:#0f63; --white:#fff; --panel:#020a05;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--fg);
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    line-height:1.5; padding:24px 20px 48px;
-    max-width:900px; margin:0 auto;
-  }
-  .wake{font-size:13px;letter-spacing:.14em;color:var(--dim);margin:0}
-  .wake span{color:var(--faint)}
-  h1{font-size:clamp(34px,9vw,64px);letter-spacing:.08em;line-height:1;margin:8px 0 0;text-shadow:0 0 14px var(--fg)}
-  .blink{animation:blink 1.1s step-end infinite}
-  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-  .sub,.real{margin:8px 0 0;font-size:14px;letter-spacing:.1em;color:var(--dim)}
-  .real{color:var(--fg)} .real span{color:var(--dim)}
-  h2{font-size:14px;letter-spacing:.18em;color:var(--dim);border-bottom:1px solid var(--line);
-     padding-bottom:6px;margin:40px 0 12px;text-transform:uppercase}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-  td:first-child{color:var(--dim);white-space:nowrap;width:1%}
-  tr.here{background:var(--panel)} tr.here td:first-child{color:var(--fg)}
-  .here-mark{color:var(--white)}
-  .door{font-size:15px;margin:0 0 6px} .door b{color:var(--white)}
-  .core span{display:block;font-size:15px}
-  .rule{border-left:2px solid var(--fg);padding-left:14px;margin:16px 0;font-size:15px}
-  .nums{letter-spacing:.06em;font-size:15px;margin:0 0 6px} .nums b{color:var(--white)}
-  ol.start{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
-  ol.start li{display:flex;align-items:center;gap:8px;margin:0}
-  ol.start .file{border:1px solid var(--line);background:var(--panel);padding:4px 10px}
-  ol.start .num,ol.start .arrow{color:var(--dim)}
-  ul.sein{list-style:none;padding:0;margin:0;font-size:15px}
-  ul.sein li{margin:0 0 2px}
-  footer{margin-top:48px;color:var(--dim);font-size:12px;line-height:1.6;
-         border-top:1px solid var(--line);padding-top:12px}
-  a{color:var(--fg);text-decoration:underline;text-underline-offset:4px}
+:root{--bg:#000;--fg:#0f6;--dim:#0a4;--faint:#073;--line:#0f63;--white:#fff;--panel:#020a05}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.5;padding:24px 20px 48px;max-width:900px;margin:auto}
+h1{font-size:clamp(34px,9vw,64px);letter-spacing:.08em;line-height:1;margin:8px 0;text-shadow:0 0 14px var(--fg)}
+h2{font-size:14px;letter-spacing:.18em;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:6px;margin:36px 0 12px;text-transform:uppercase}
+.dim{color:var(--dim)}.white{color:var(--white)}.blink{animation:b 1.1s step-end infinite}@keyframes b{50%{opacity:0}}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 8px;border-bottom:1px solid var(--line)}td:first-child{color:var(--dim);white-space:nowrap}
+.rule{border-left:2px solid var(--fg);padding-left:14px;margin:16px 0}
+.pyra{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.cell{padding:14px 8px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cell:nth-child(3n){border-right:0}.cell:nth-child(n+7){border-bottom:0}.cell.mid{background:var(--panel)}
+.lab{font-size:11px;letter-spacing:.14em;color:var(--dim)}.val{font-size:clamp(20px,6vw,34px)}.du .val{color:var(--white);text-shadow:0 0 12px var(--fg)}
+button{font:inherit;letter-spacing:.12em;cursor:pointer;border:1px solid var(--fg);background:var(--panel);color:var(--white);padding:8px 16px;margin:4px}
+button[aria-pressed="false"]{opacity:.55}
+.checker{border:1px solid var(--line);background:var(--panel);padding:16px}
+.fields{display:grid;gap:12px}@media(min-width:640px){.fields{grid-template-columns:1fr 1fr}}
+label span{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}
+input,textarea,select{width:100%;font:inherit;color:var(--white);background:#000;border:1px solid var(--line);padding:8px 12px}
+textarea{min-height:90px}.ok{color:var(--white)}.no{color:var(--faint)}.verdict{font-weight:700;color:var(--white);margin-top:10px}
+footer{margin-top:48px;color:var(--dim);font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+[hidden]{display:none!important}
+</style></head><body>
+<p class="dim">WACH AUF. NC · iki1uc · Eye Brain Open</p>
+<h1>3 SHIFT<span class="blink">_</span></h1>
+<p class="dim">PYRAMIDE · Zone 9 · verschiebt Schicht, 3×3<br>REAL — Eye Brain Open — UNREAL</p>
 
-  /* ── Pyramide ── */
-  .pyra{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin:0}
-  .cell{padding:14px 8px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .cell:nth-child(3n){border-right:0}
-  .cell:nth-child(n+7){border-bottom:0}
-  .cell.mid{background:var(--panel)}
-  .cell .lab{font-size:11px;letter-spacing:.14em;color:var(--dim);overflow-wrap:anywhere}
-  .cell .val{font-size:clamp(20px,6vw,34px);line-height:1.2}
-  .cell.du .val{color:var(--white);text-shadow:0 0 12px var(--fg)}
-  .shift-bar{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-  button{font-family:inherit;font-size:14px;letter-spacing:.14em;cursor:pointer;
-    border:1px solid var(--fg);background:var(--panel);color:var(--white);padding:8px 16px}
-  button:active{background:var(--fg);color:#000}
-  .ghost{border:0;background:none;color:var(--dim);text-decoration:underline;text-underline-offset:4px;padding:8px 2px}
+<h2>Aktiv</h2>
+<button data-t="liegt" aria-pressed="true">LIEGT</button><button data-t="tuer" aria-pressed="true">TÜR</button><button data-t="pyraBox" aria-pressed="true">PYRAMIDE</button><button data-t="vorschlag" aria-pressed="true">VORSCHLAG</button>
 
-  /* ── Order-Prüfer ── */
-  .checker{border:1px solid var(--line);background:var(--panel);padding:16px;margin-top:16px}
-  .checker .head{font-size:13px;letter-spacing:.14em;color:var(--dim);margin:0 0 12px}
-  .fields{display:grid;grid-template-columns:1fr;gap:12px}
-  @media(min-width:640px){.fields{grid-template-columns:1fr 1fr}}
-  label{display:block}
-  label span{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}
-  input{width:100%;font-family:inherit;font-size:16px;color:var(--white);
-    background:var(--panel);border:1px solid var(--line);padding:8px 12px;outline:none}
-  input:focus{border-color:var(--fg)}
-  input::placeholder{color:var(--faint)}
-  .results{margin-top:14px;font-size:15px}
-  .results p{margin:0 0 2px}
-  .ok{color:var(--white)} .no{color:var(--faint)}
-  .verdict{margin-top:10px;font-weight:700;color:var(--white)}
-  .hint{margin-top:14px;font-size:14px;color:var(--dim)}
-</style>
-</head>
-<body>
+<section id="liegt"><h2>Was hier liegt</h2><table>
+<tr><td>index.html</td><td>Einstieg</td></tr><tr><td>id.html</td><td>Wer · REAL / UNREAL · RUN 21</td></tr>
+<tr><td>main.html ← hier</td><td>Tor · Name = Funktion · Schicht</td></tr>
+<tr><td>u.wake.up.add.html</td><td>Zahl → Leben</td></tr><tr><td>u.rec.html</td><td>Aufzeichnung · 81 × 28 = 2268</td></tr>
+<tr><td>anker.back.html</td><td>Anker zurück</td></tr><tr><td>u.sein.html</td><td>Sein</td></tr>
+<tr><td>zoom.end.html</td><td>Zoom Ende</td></tr><tr><td>README.md</td><td>Geometrie</td></tr>
+<tr><td>LICENSE</td><td>Proprietär</td></tr></table></section>
 
-  <p class="wake">WACH AUF. <span>NC · iki1uc · Eye Brain Open</span></p>
-  <h1>3 SHIFT<span class="blink">_</span></h1>
-  <p class="sub">PYRAMIDE · Zone 9 · verschiebt Schicht, 3×3</p>
-  <p class="real">REAL <span>— Eye Brain Open —</span> UNREAL</p>
+<section id="tuer"><h2>Die Tür · Kern</h2>
+<p>1 Zoll = <b class="white">25,4 mm</b> exakt. REIN mm ÷ 25,4 = Zoll. RAUS Zoll × 25,4 = mm.<br>
+<span class="dim">1 m = 39,3701 Zoll gerundet · 1 km = 39 370,0787 Zoll gerundet</span></p>
+<div class="rule">SAM führt · DEEP macht<br>PC befiehlt · PQ erinnert<br><b class="white">HALT = ZIEL · SEEK liest, ordnet, hängt an, löscht nie</b></div>
+<p>Start: index → id → u.wake.up.add → u.rec. <span class="dim">main ist Tor, nicht Kette.</span></p></section>
 
-  <h2>Was hier liegt</h2>
-  <table>
-    <tr><td>id.html</td><td>Wer. Identität. REAL / UNREAL.</td></tr>
-    <tr><td>README.md</td><td>Wie. Geometrie. Zoll rein / raus.</td></tr>
-    <tr><td>u.rec.html</td><td>Aufzeichnung. 81 × 28 = 2268.</td></tr>
-    <tr><td>u.wake.up.add.html</td><td>Zahl → reales Leben. Länge, Geometrie, Element, Atom, Energie.</td></tr>
-    <tr><td>index.html</td><td>Einstieg.</td></tr>
-    <tr class="here"><td>main.html <span class="here-mark">← du bist hier</span></td><td>Tor. Prüft Name = Funktion, verschiebt Schicht.</td></tr>
-    <tr><td>LICENSE</td><td>Proprietär. Alle Rechte vorbehalten.</td></tr>
-  </table>
+<section id="pyraBox"><h2>Zahlen · Pyramide 3×3</h2>
+<div class="pyra" id="pyra" aria-live="polite"></div>
+<button id="shiftBtn">SCHICHT VERSCHIEBEN →</button><span id="shiftInfo" class="dim">SHIFT 0 / 3</span>
+<button id="resetBtn" hidden>zurück 0</button><p>81 × 28 = <b class="white">2268</b></p></section>
 
-  <h2>Die Tür</h2>
-  <p class="door">1 Zoll = <b>25,4 mm</b> (exakt).</p>
-  <p class="door">REIN &nbsp; mm ÷ 25,4 = Zoll<br>RAUS &nbsp; Zoll × 25,4 = mm</p>
-  <p class="door"><b>Rein teilen. Raus malnehmen. Die 25,4 ist die Tür.</b></p>
-  <p class="door">1 m = 1 000 mm = 39,3701 Zoll<br>1 km = 1 000 000 mm = 39 370,0787 Zoll</p>
+<section id="vorschlag"><h2>Order · Vorschlag Motor</h2>
+<div class="rule"><b class="white">Name ist Funktion. Funktion ist Name.</b><br>
+<span class="dim">Eine Datei = eine Funktion. Sagt Name es nicht: umbenennen, nicht erklären.</span></div>
+<div class="checker">
+<div class="fields">
+<label><span>Neuer Name</span><input id="inName" placeholder="u.… .html" autocomplete="off" spellcheck="false"></label>
+<label><span>Funktion, ein Wort</span><input id="inFunc" placeholder="z. B. rec" autocomplete="off" spellcheck="false"></label>
+<label><span>Art der Gabe</span><select id="inArt"><option value="neu">Neu Entwicklung</option><option value="html">HTML Gabe</option><option value="fehler">Fehler Fix</option><option value="plugin">Plug-in Bohrung</option></select></label>
+<label><span>Größe / Zeilen ca.</span><input id="inSize" type="number" min="0" placeholder="z. B. 300"></label>
+</div>
+<label style="margin-top:12px"><span>HTML Anfang einfügen, optional</span><textarea id="inHtml" placeholder="&lt;!doctype html&gt; …"></textarea></label>
+<div id="results" aria-live="polite" style="margin-top:14px"></div>
+</div></section>
 
-  <h2>Der Kern</h2>
-  <div class="core">
-    <span>SAM führt · DEEP macht</span>
-    <span>PC befiehlt · PQ erinnert</span>
-  </div>
-  <div class="rule">
-    <div>HALT = ZIEL</div>
-    <div>SEEK liest, ordnet, hängt an</div>
-    <div>Löscht nie</div>
-  </div>
-
-  <h2>Zahlen — Pyramide 3×3</h2>
-  <div class="pyra" id="pyra" aria-live="polite"></div>
-  <div class="shift-bar">
-    <button type="button" id="shiftBtn">SCHICHT VERSCHIEBEN →</button>
-    <span style="font-size:14px;color:var(--dim)" id="shiftInfo">SHIFT 0 / 3</span>
-    <button type="button" class="ghost" id="resetBtn" hidden>zurück auf 0</button>
-  </div>
-  <p class="nums" style="margin-top:12px">81 × 28 = <b>2268</b></p>
-
-  <h2>Sein</h2>
-  <ul class="sein">
-    <li>Wer: id.html — Identität, REAL / UNREAL</li>
-    <li>Wie: Geometrie, Zoll rein / raus, 25,4 ist die Tür</li>
-    <li>Kern: SAM führt · DEEP macht · PC befiehlt · PQ erinnert</li>
-    <li>Regel: HALT = ZIEL · SEEK liest, ordnet, hängt an, löscht nie</li>
-    <li>Zahlen: 0 · 3 · 9 · 21 · 81 · 99 · 243 · 729 · 999</li>
-    <li>Recht: Proprietär, alle Rechte vorbehalten</li>
-  </ul>
-
-  <h2>Vorhaben</h2>
-  <p class="door">Wach auf. Zahl wird Länge, Länge wird Geometrie, Geometrie wird Leben.<br>
-  Lesen erlaubt. Nutzen nur mit Lizenz.</p>
-
-  <h2>Start</h2>
-  <ol class="start">
-    <li><span class="file"><span class="num">1.</span> index.html</span></li>
-    <li class="arrow">→</li>
-    <li><span class="file"><span class="num">2.</span> id.html</span></li>
-    <li class="arrow">→</li>
-    <li><span class="file"><span class="num">3.</span> u.wake.up.add.html</span></li>
-    <li class="arrow">→</li>
-    <li><span class="file"><span class="num">4.</span> u.rec.html</span></li>
-  </ol>
-  <p style="margin:12px 0 0;font-size:14px;color:var(--dim)">
-    main.html ist das Tor — du bist hier — nicht Teil der Kette.
-  </p>
-
-  <h2>Die Order — Erweitern</h2>
-  <p class="door">Er will erweitern? Dann gilt eine Order, keine zweite:</p>
-  <div class="rule">
-    <div><b style="color:var(--white)">Name ist Funktion.</b></div>
-    <div><b style="color:var(--white)">Funktion ist Name.</b></div>
-  </div>
-  <ol class="sein" style="list-style:none;padding:0">
-    <li>1. Neue Funktion = neuer Name. Kein Name ohne Funktion.</li>
-    <li>2. Keine Funktion ohne Name. Versteckt gilt nicht.</li>
-    <li>3. Eine Datei = eine Funktion. Tut sie zwei, sind es zwei Dateien.</li>
-    <li>4. Der Name sagt, was sie tut — ohne sie zu öffnen.</li>
-    <li>5. Sagt der Name es nicht: umbenennen. Nicht erklären.</li>
-    <li>6. Muster bleibt: u.&lt;funktion&gt;.html — wie u.rec.html, u.wake.up.add.html.</li>
-  </ol>
-
-  <div class="checker">
-    <p class="head">PRÜFEN: NAME = FUNKTION?</p>
-    <div class="fields">
-      <label>
-        <span>Neuer Name</span>
-        <input id="inName" placeholder="u.… .html" autocomplete="off" autocapitalize="off" spellcheck="false">
-      </label>
-      <label>
-        <span>Funktion, ein Wort</span>
-        <input id="inFunc" placeholder="z. B. rec" autocomplete="off" autocapitalize="off" spellcheck="false">
-      </label>
-    </div>
-    <div class="results" id="results" aria-live="polite"></div>
-  </div>
-
-  <footer>
-    Copyright (c) 2026 iki1uc · Alle Rechte vorbehalten · Proprietär.<br>
-    Externe Nutzung nur mit expliziter Business-Lizenz.
-  </footer>
-
+<footer>Copyright (c) 2026 iki1uc · Alle Rechte vorbehalten · Proprietär.<br>Externe Nutzung nur mit expliziter Business-Lizenz.</footer>
 <script>
-(function(){
-  "use strict";
+"use strict";
+const P=[["PUNKT",0],["LINIE",3],["RICHTUNG",9],["RUN",21],["RAUM",81],["MITTE",99],["ANALYSE",243],["MEMORY",729],["DU",999]];
+let shift=0;const pyra=document.getElementById("pyra"),info=document.getElementById("shiftInfo"),reset=document.getElementById("resetBtn");
+function render(){const s=((shift%3)+3)%3,rows=[P.slice(0,3),P.slice(3,6),P.slice(6,9)],out=[];
+for(let r=0;r<3;r++)out.push(...rows[(r+s)%3]);
+pyra.innerHTML=out.map(c=>'<div class="cell'+(c[0]==="MITTE"?" mid":"")+(c[0]==="DU"?" du":"")+'"><div class="lab">'+c[0]+'</div><div class="val">'+c[1]+'</div></div>').join("");
+info.textContent="SHIFT "+s+" / 3";reset.hidden=s===0;}
+document.getElementById("shiftBtn").onclick=()=>{shift=(shift+1)%3;render();};
+reset.onclick=()=>{shift=0;render();};render();
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const z=document.getElementById(b.dataset.t),an=b.getAttribute("aria-pressed")==="true";b.setAttribute("aria-pressed",String(!an));z.hidden=an;});
 
-  /* ── Pyramide: 3×3, echtes Verschieben ── */
-  var PYRAMID = [
-    {label:"PUNKT",     value:0},
-    {label:"LINIE",     value:3},
-    {label:"RICHTUNG",  value:9},
-    {label:"RUN",       value:21},
-    {label:"RAUM",      value:81},
-    {label:"MITTE",     value:99},
-    {label:"ANALYSE",   value:243},
-    {label:"MEMORY",    value:729},
-    {label:"DU",        value:999}
-  ];
-  var shift = 0;
-  var pyraEl = document.getElementById("pyra");
-  var infoEl = document.getElementById("shiftInfo");
-  var resetEl = document.getElementById("resetBtn");
-
-  function renderPyramid(){
-    // Drei Reihen à drei. Jede Reihe rotiert um `shift`.
-    var rows = [PYRAMID.slice(0,3), PYRAMID.slice(3,6), PYRAMID.slice(6,9)];
-    var s = ((shift % 3) + 3) % 3;
-    var out = [];
-    for (var r = 0; r < 3; r++){
-      var row = rows[(r + s) % 3];
-      for (var c = 0; c < 3; c++) out.push(row[c]);
-    }
-    pyraEl.innerHTML = "";
-    out.forEach(function(cell){
-      var d = document.createElement("div");
-      d.className = "cell" + (cell.label === "MITTE" ? " mid" : "") + (cell.label === "DU" ? " du" : "");
-      var lab = document.createElement("div");
-      lab.className = "lab"; lab.textContent = cell.label;
-      var val = document.createElement("div");
-      val.className = "val"; val.textContent = cell.value;
-      d.appendChild(lab); d.appendChild(val);
-      pyraEl.appendChild(d);
-    });
-    infoEl.textContent = "SHIFT " + s + " / 3";
-    resetEl.hidden = (s === 0);
-  }
-
-  document.getElementById("shiftBtn").addEventListener("click", function(){
-    shift = (shift + 1) % 3; renderPyramid();
-  });
-  resetEl.addEventListener("click", function(){
-    shift = 0; renderPyramid();
-  });
-  renderPyramid();
-
-  /* ── Order-Prüfer: alle 6 Regeln ── */
-  var inName = document.getElementById("inName");
-  var inFunc = document.getElementById("inFunc");
-  var results = document.getElementById("results");
-
-  function parseNum(s){
-    var t = String(s).trim().replace(/\s/g,"").replace(",",".");
-    if (t === "" || t === "-" || t === ".") return null;
-    var n = Number(t);
-    return Number.isFinite(n) ? n : null;
-  }
-
-  function check(){
-    var name = inName.value.trim();
-    var func = inFunc.value.trim();
-    if (!name && !func){ results.innerHTML = ""; return; }
-
-    var f = func.toLowerCase().replace(/\s+/g,".");
-    var base = name.replace(/\.(html|md)$/i,"").toLowerCase();
-    var isU = /^u\.[a-z0-9.]+\.html$/i.test(name);
-    var hasExt = /\.(html|md)$/i.test(name) || name === "LICENSE";
-
-    var rules = [
-      {ok: name.length > 0 && !/\s/.test(name),
-       text: "Kein Leerzeichen im Namen"},
-      {ok: hasExt,
-       text: "Endung sagt die Art: .html = Seite, .md = Text"},
-      {ok: f.length > 0 && base.indexOf(f) !== -1,
-       text: "Funktion steht im Namen — man liest sie, ohne zu öffnen"},
-      {ok: name === name.toLowerCase() || name === "README.md" || name === "LICENSE",
-       text: "Klein geschrieben (außer README.md, LICENSE)"},
-      {ok: !isU || /^u\.[a-z0-9]+(\.[a-z0-9]+)*\.html$/.test(name),
-       text: "Muster u.<funktion>.html — eine Datei, eine Funktion"},
-      {ok: func.length > 0 && !/\s/.test(func),
-       text: "Funktion ist EIN Wort — kein Satz"}
-    ];
-
-    results.innerHTML = "";
-    rules.forEach(function(r){
-      var p = document.createElement("p");
-      var mark = document.createElement("span");
-      mark.className = r.ok ? "ok" : "no";
-      mark.textContent = r.ok ? "✓" : "✗";
-      p.appendChild(mark);
-      p.appendChild(document.createTextNode(" " + r.text));
-      results.appendChild(p);
-    });
-
-    var pass = rules.every(function(r){ return r.ok; });
-    var v = document.createElement("p");
-    v.className = "verdict";
-    v.textContent = pass
-      ? "NAME = FUNKTION. Darf rein."
-      : "NAME ≠ FUNKTION. Umbenennen, nicht erklären.";
-    results.appendChild(v);
-  }
-
-  inName.addEventListener("input", check);
-  inFunc.addEventListener("input", check);
-})();
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id),KNOWN=["index.html","id.html","main.html","u.wake.up.add.html","u.rec.html","anker.back.html","u.sein.html","zoom.end.html","readme.md","license"];
+function check(){
+ const name=$("inName").value.trim(),func=$("inFunc").value.trim(),art=$("inArt").value,size=Number($("inSize").value||0),html=$("inHtml").value;
+ if(!name&&!func&&!html){$("results").innerHTML="";return;}
+ const f=func.toLowerCase().replace(/\s+/g,"."),base=name.replace(/\.(html|md)$/i,"").toLowerCase();
+ const rules=[
+  [name.length>0&&!/\s/.test(name),"Kein Leerzeichen im Namen"],
+  [/\.(html|md)$/i.test(name)||name==="LICENSE","Endung sagt Art"],
+  [f.length>0&&base.includes(f),"Funktion steht im Namen"],
+  [name===name.toLowerCase()||name==="README.md"||name==="LICENSE","Klein, außer README/LICENSE"],
+  [!/^u\./i.test(name)||/^u\.[a-z0-9]+(\.[a-z0-9]+)*\.html$/.test(name),"Muster u.<funktion>.html"],
+  [func.length>0&&!/\s/.test(func),"Funktion ein Wort"]];
+ const pass=rules.every(r=>r[0]),known=KNOWN.includes(name.toLowerCase());
+ const hasScript=/<script/i.test(html),hasStyle=/<style/i.test(html),lines=html?html.split("\n").length:size;
+ let entscheid="NEUE DATEI",grund="Name und Funktion neu, eigene Pos.";
+ if(!pass){entscheid="HALT · UMBENENNEN";grund="Name ≠ Funktion. Nicht erklären.";}
+ else if(known&&art==="fehler"){entscheid="UPDATE";grund="Bekannte Datei, Fehler Fix, kleine Änderung.";}
+ else if(known&&(lines>250||hasScript&&hasStyle)){entscheid="UPGRADE";grund="Bekannte Datei, groß oder CSS+JS neu, Schicht hoch.";}
+ else if(known){entscheid="UPDATE";grund="Bekannte Datei, Inhalt frisch, Funktion gleich.";}
+ else if(art==="plugin"||/plugin|rawator|bohr/i.test(name+func)){entscheid="PLUG-IN BOHRUNG";grund="Neue Funktion als Plug-in ein, RAWATOR geführt, Burst Nibbeln.";}
+ else if(lines>500){entscheid="UPGRADE + SPLIT";grund="Zu groß für eine Funktion. Teilen: eine Datei, eine Funktion.";}
+ const zeit=entscheid.startsWith("HALT")?"Nicht jetzt. Erst Name fixen.":"Zeit ist jetzt, wenn Anker gesichert und HALT bereit.";
+ $("results").innerHTML=rules.map(r=>'<p><span class="'+(r[0]?"ok":"no")+'">'+(r[0]?"✓":"✗")+"</span> "+r[1]+"</p>").join("")
+ +'<p class="verdict">VORSCHLAG: '+entscheid+'</p><p>'+grund+'</p><p class="dim">'+zeit+'</p>'
+ +'<p class="dim">Messung: Zeilen '+lines+' · Script '+(hasScript?"ja":"nein")+' · Style '+(hasStyle?"ja":"nein")+' · Bekannt '+(known?"ja":"nein")+'</p>';
+}
+["inName","inFunc","inArt","inSize","inHtml"].forEach(id=>$(id).addEventListener("input",check));
+window.MAIN={pyramid:P,known:KNOWN,check:check};
+</script></body></html>

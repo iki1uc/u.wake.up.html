@@ -1,0 +1,80 @@
+
+figur.feld.atom.html
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>figur.feld.atom.html — UDO Figur · SEIN Feld · ODO Atom</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05080a;color:#e8f3e4;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.55;padding:24px 18px;max-width:900px;margin:auto}
+h1{font-size:clamp(28px,8vw,54px);color:#a3e635;margin:8px 0}.dim{color:#93a892}
+section{border:1px solid #243528;background:#0d130e;border-radius:16px;padding:16px;margin-top:16px}
+label{display:block;color:#93a892;font-size:12px;margin-top:10px}input,textarea{width:100%;background:#020604;color:#fff;border:1px solid #243528;border-radius:10px;padding:10px;font:inherit;margin-top:4px}
+textarea{min-height:80px}button{font:inherit;padding:10px 16px;border-radius:999px;border:1px solid #a3e635;background:#16220f;color:#fff;cursor:pointer;margin:5px}
+button[aria-pressed="false"]{opacity:.55}
+.feld{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:12px}
+.zelle{aspect-ratio:1;border:1px solid #243528;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#020604;color:#93a892;font-size:11px;cursor:pointer}
+.zelle.mitte{border-color:#fbbf24;color:#fbbf24}.zelle.figur{background:#123d24;outline:2px solid #a3e635;color:#fff;font-size:20px}
+pre{white-space:pre-wrap;background:#000;border:1px solid #243528;border-radius:12px;padding:12px;overflow:auto}
+[hidden]{display:none!important}
+</style></head><body>
+<p class="dim">MANA AURA ZEN SEN SE ODO · Name = Funktion</p>
+<h1>FIGUR · FELD · ATOM</h1>
+<p>Besser so: <b>FIGUR = UDO</b> steht. <b>FELD = SEIN</b> Raum 9×9 gleich 81. <b>ATOM = ODO</b> Kern plus Hülle. Figur bewegt sich, Feld hält, Atom gibt Form Kraft.</p>
+<button data-t="feldBox" aria-pressed="true">FELD</button><button data-t="atomBox" aria-pressed="true">ATOM</button><button data-t="godotBox" aria-pressed="true">GODOT</button>
+
+<section id="feldBox"><h2>Feld 9×9 · Figur UDO</h2>
+<div class="feld" id="feld"></div>
+<label>Bedarf / Form</label><input id="bedarf" value="teleport">
+<button id="seinBtn">sein(bedarf)</button><button id="mitteBtn">MITTE 41</button>
+<pre id="out">Figur wartet im Feld. Mitte 41 ist Zuhause.</pre></section>
+
+<section id="atomBox"><h2>Atom · ODO Kern</h2>
+<label>Ordnungszahl Z 1 bis 36</label><input id="z" type="number" value="6" min="1" max="36">
+<pre id="atomOut">Atom wartet</pre></section>
+
+<section id="godotBox"><h2>Godot Übergabe</h2>
+<button id="godotBtn">GODOT FIGUR MACHEN</button><button id="teleBtn">TELEPORT PAKET</button>
+<pre id="godotOut">Godot wartet: CharacterBody2D im Feld, Atom Kern als Energie.</pre>
+<label>Teleport Paket</label><textarea id="paket"></textarea></section>
+<p class="dim">Copyright 2026 iki1uc proprietär · HALT = ZIEL · ADD nie DELETE · 81 × 28 = 2268</p>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SYM=["","H","He","Li","Be","B","C","N","O","F","Ne","Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca","Sc","Ti","V","Cr","Mn","Fe","Co","Ni","Cu","Zn","Ga","Ge","As","Se","Br","Kr"];
+const NAME=["","Wasserstoff","Helium","Lithium","Beryllium","Bor","Kohlenstoff","Stickstoff","Sauerstoff","Fluor","Neon","Natrium","Magnesium","Aluminium","Silicium","Phosphor","Schwefel","Chlor","Argon","Kalium","Calcium","Scandium","Titan","Vanadium","Chrom","Mangan","Eisen","Cobalt","Nickel","Kupfer","Zink","Gallium","Germanium","Arsen","Selen","Brom","Krypton"];
+const POS=[{n:1,name:"ANKER",feld:1},{n:2,name:"API",feld:9},{n:3,name:"WAKE",feld:37},{n:4,name:"LEBEN",feld:45},{n:5,name:"SEIN",feld:41},{n:6,name:"ZOOM",feld:5},{n:7,name:"PLUG-IN",feld:77},{n:8,name:"TELEPORT",feld:81},{n:9,name:"KRÖNUNG",feld:73}];
+let figurFeld=41, form="SEIN";
+function bauFeld(){ $("feld").innerHTML=""; for(let i=1;i<=81;i++){ const d=document.createElement("div"); d.className="zelle"+(i===41?" mitte":"")+(i===figurFeld?" figur":"");
+ d.textContent=i===figurFeld?"♟":i; d.title="Feld "+i; d.onclick=()=>{figurFeld=i;bauFeld();zeige()}; $("feld").append(d)} }
+function atom(){ const z=Math.max(1,Math.min(36,Math.round(Number($("z").value)||6)));
+ $("atomOut").textContent="Atom "+NAME[z]+" Z="+z+" "+SYM[z]+"\nKern: "+z+" Protonen + ≈"+z+" Neutronen\nHülle: "+z+" Elektronen\nODO Kern hält, UDO Figur trägt Form "+form;
+ return {z,symbol:SYM[z],name:NAME[z]} }
+function zeige(){ const a=atom(); $("out").textContent="FIGUR UDO steht Feld "+figurFeld+"/81 · Form "+form+"\nFELD SEIN hält Raum 9×9 · Mitte 41\nATOM ODO Kern "+a.name+" Z="+a.z+" "+a.symbol+"\nsein() formt, Figur bewegt, Feld bleibt, Atom gibt Kraft." }
+function sein(bedarf){ const b=String(bedarf||"").toLowerCase();
+ const p=POS.find(x=>b.includes(x.name.toLowerCase().replace("-",""))||b.includes(x.name.toLowerCase()))||POS[4];
+ form=p.name; figurFeld=p.feld; bauFeld(); zeige(); return {funktion:"sein",form,pos:p.n,feld:figurFeld,atom:atom()} }
+$("seinBtn").onclick=()=>sein($("bedarf").value);
+$("mitteBtn").onclick=()=>{figurFeld=41;form="SEIN";bauFeld();zeige()};
+$("z").oninput=zeige;
+function godot(){ const a=atom(); return `# figur.feld.atom.gd · Copyright 2026 iki1uc proprietär
+extends CharacterBody2D
+# FIGUR = UDO · FELD = SEIN 9x9 · ATOM = ODO Kern
+const FELD := ${figurFeld}
+const FORM := "${form}"
+const ATOM_Z := ${a.z}
+const ATOM := "${a.symbol}"
+func _ready() -> void:
+\tposition = Vector2((${figurFeld}-1) % 9, (${figurFeld}-1) / 9) * 64
+\tprint("UDO Figur Feld ", FELD, " Form ", FORM, " Atom ", ATOM)
+\tprint("HALT=ZIEL · ADD nie DELETE")
+`}
+$("godotBtn").onclick=()=>{ $("godotOut").textContent=godot() };
+async function hash(s){ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("") }
+$("teleBtn").onclick=async()=>{ const k={v:2,from:"figur.feld.atom.html",ziel:"godot",figur:"UDO",feld:figurFeld,form,atom:atom(),halt:"ZIEL",zeit:new Date().toISOString()}; k.sha256=await hash(JSON.stringify(k));
+ $("paket").value="IKI1UC.TELEPORT."+btoa(unescape(encodeURIComponent(JSON.stringify(k)))).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");
+ $("godotOut").textContent="FIGUR → TELEPORT\nFeld "+figurFeld+" Form "+form+"\nSHA256 "+k.sha256 };
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ const z=$(b.dataset.t), an=b.getAttribute("aria-pressed")==="true"; b.setAttribute("aria-pressed",String(!an)); z.hidden=an });
+window.sein=sein;
+window.IKI1UC_PLUGINS=window.IKI1UC_PLUGINS||{};
+window.IKI1UC_PLUGINS.figur={name:"figur.feld.atom.html",ast:{type:"Program",body:[{type:"Figur",name:"UDO"},{type:"Feld",name:"SEIN"},{type:"Atom",name:"ODO"}]},sein,halt:"ZIEL"};
+bauFeld(); zeige();
+</script></body></html>

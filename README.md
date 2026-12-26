@@ -1,81 +1,116 @@
-u.wake.up.html
-WACH AUF.
+Kurz: ein Zeichen = eine Bedeutung + eine Funktion. Geometrie und Physik stecken im Zeichen, nicht daneben.
+Das Prinzip
+Ein Zeichen ist ein Paar:
 
-NC · iki1uc · Eye Brain Open
+          
+            
+            
+          
+          zeichen = (bedeutung, funktion)
+      
+Bedeutung = was es ist (Geometrie: Form, Länge, Lage, Richtung)
+Funktion = was es tut (Physik: was es bewegt, kollidiert, zieht, klemmt)
 
-REAL — Eye Brain Open — UNREAL
+Kein Zeichen ohne beide. Geometrie gibt die Gestalt, Physik gibt die Wirkung. Ein Zeichen, das nur aussieht, ist tot. Eines, das nur wirkt, ist unsichtbar. Erst beide zusammen = Leben.
+Im Code (bye.ed.html)
+Deine Registry macht das schon — nur getrennt. Ich lege es zusammen:
 
-Was hier liegt
-Agent seitig. Godot GPU löst. Index übergibt nur.
+          
+            
+            
+          
+          // Ein Zeichen = Geometrie (was) + Physik (wie es wirkt)
+const ZEICHEN = {
+  // key: { geo: [min, max, step, def],                 phys: (v, t) => ... }
+  rain:   { geo: [0, 400, 1, 110],   phys: (v, t) => v * 1.0 },   // fällt: y += v
+  speed:  { geo: [0, 3, 0.05, 1],    phys: (v, t) => v * t },     // Zeit-Takt
+  shake:  { geo: [0, 3, 0.05, 1],    phys: (v)    => (Math.random()-0.5) * v * 4 }, // Störung
+  hue:    { geo: [0, 360, 1, 140],   phys: (v)    => `hsl(${v},100%,50%)` },         // Farbe = Frequenz
+};
+      Drei Zeilen, die deine ganze Trennung auflösen:
 
-Datei	Was drin ist
-index.html	Übergabe Punkte. Teleport Plug-in, Plug-out, Exporter.
-id.html	Wer. Identität. REAL / UNREAL.
-main.html	Teleport Hauptfläche.
-anker.back.html	Anker zurück.
-u.sein.html	Sein. ODO Formbarkeit, Funktion sein().
-u.wake.up.html	Wach auf.
-u.wake.up.add.html	Zahl → reales Leben. Länge, Geometrie, Element, Atom, Energie.
-u.rec.html	Aufzeichnung mit Bekenner. 81 × 28 = 2268.
-zoom.end.html	Zoom Ende, interaktiv.
-use.plug.in.html	Plug-in rein, Plug-out raus, Exporter.
-boot.clock.er.gd.html	Boot Clock. Takt, Phase, HALT.
-figur.feld.atom.html	Figur UDO, Feld SEIN 9×9, Atom ODO Kern.
-MASTERBOOTBLOCK.BURST.NIBBLER.UEFI.NO.DANGER.html	Burst Nibbler. UEFI sendet kein Gefahr, Schreiben NEIN.
-README.md	Wie. Geometrie. Zoll rein / raus.
-LICENSE	Proprietär. Alle Rechte vorbehalten.
-Die Tür
-1 Zoll = 25,4 mm (exakt).
+          
+            
+            
+          
+          const bedeutung = (z) => z.geo;          // Geometrie: min/max/step/def
+const funktion  = (z, v, t) => z.phys(v, t); // Physik: was es bewirkt
+const klemme    = (z, x) => Math.max(z.geo[0], Math.min(x, z.geo[1])); // f = min(x,max)
+      Ein Zeichen trägt jetzt alles: Grenze (geo[0..1]), Auflösung (geo[2]), Start (geo[3]) und Wirkung (phys). Deine uo-Liste und Mr waren zwei Hälften desselben Dings.
+Geometrie ↔ Physik, Paar für Paar
 
-REIN mm ÷ 25,4 = Zoll
 
-RAUS Zoll × 25,4 = mm
 
-Rein teilen. Raus malnehmen. Die 25,4 ist die Tür.
+Zeichen
+Geometrie (Bedeutung)
+Physik (Funktion)
 
-1 m = 1 000 mm = 39,3701 Zoll (gerundet)
 
-1 km = 1 000 000 mm = 39 370,0787 Zoll (gerundet)
 
-Der Kern
-SAM führt · DEEP macht
+rain
+Länge, y-Achse, 13px Glyphe
+fällt: y += v·speed, recycelt bei y>h
 
-PC befiehlt · PQ erinnert
 
-HALT = ZIEL
+leaves
+Fläche s, Rotation rot
+driftet: x += sin(t+y), dreht rot+t
 
-SEEK liest, ordnet, hängt an
 
-Löscht nie
+dust
+Radius s (Kreis)
+steigt: x += v·0.3, y -= v·0.2, wrap
 
-Zahlen
-PUNKT 0 · LINIE 3 · RICHTUNG 9 · RUN 21
 
-RAUM 81 · MITTE 99 · ANALYSE 243 · MEMORY 729 · DU 999
+blade
+Länge vo, Winkel rd
+schwingt: rd = 0.45 + sin(t·1.4)·swing + beat
 
-81 × 28 = 2268
 
-3 SHIFT — PYRAMIDE
-Zone 9 · verschiebt Schicht, 3×3
+walk
+Figur-Punkt, Beinwinkel leg
+schreitet: walker_x += walk·speed
 
-SEIN
-Wer: id.html — Identität, REAL / UNREAL
-Wie: Geometrie, Zoll rein / raus, 25,4 ist die Tür
-Form: ODO kann alles sein, sein(bedarf) formt
-Kern: SAM führt · DEEP macht · PC befiehlt · PQ erinnert
-Regel: HALT = ZIEL · SEEK liest, ordnet, hängt an, löscht nie
-Zahlen: 0 · 3 · 9 · 21 · 81 · 99 · 243 · 729 · 999
-Recht: Proprietär, alle Rechte vorbehalten
-VORHABEN
-Wach auf. Zahl wird Länge, Länge wird Geometrie, Geometrie wird Leben.
 
-Start: index.html Übergabe → id.html → u.wake.up.html → main.html Teleport → Godot GPU
+shake
+Offset dn/Ot
+Störung: (rand-0.5)·beat·4·shake
 
-Lesen erlaubt. Nutzen nur mit Lizenz.
 
-Recht
-Copyright (c) 2026 iki1uc
+glow
+Radial-Gradient r=420
+Feld: alpha = 0.04 + glow·0.08
 
-Alle Rechte vorbehalten. Proprietär.
 
-Externe Nutzung nur mit expliziter Business-Lizenz.
+hue
+— (nur Zahl 0–360)
+Frequenz → Farbe: hsl(hue,…)
+
+
+Jede Zeile: links die Form, rechts die Kraft. Das ist dein „ein Zeichen — Bedeutung und Funktion umgesetzt".
+In Godot (aus deinem Panel)
+Dein ctrl.gd hat DEF (Geometrie) und PRESETS (Physik-Zustände). Zusammengelegt:
+
+          
+            
+            
+          
+          # Ein Zeichen = Geometrie + Physik
+const ZEICHEN := {
+  "rain": {"geo": [0.0, 400.0, 1.0, 110.0], "phys": "fall"},
+  "shake": {"geo": [0.0, 3.0, 0.05, 1.0],  "phys": "stoer"},
+  "hue":  {"geo": [0.0, 360.0, 1.0, 140.0], "phys": "farbe"},
+}
+
+func wirke(key: String, v: float, t: float) -> float:
+    match ZEICHEN[key].phys:
+        "fall":  return v * 1.0
+        "stoer": return (randf() - 0.5) * v * 4.0
+        "farbe": return v
+    return v
+      clampf(x, geo[0], geo[1]) bleibt die Klemme — Geometrie begrenzt, Physik bewegt.
+Der Satz dahinter
+
+Geometrie ist das Zeichen. Physik ist sein Verb.Ein Zeichen ohne Verb steht. Ein Verb ohne Zeichen ist nichts.Zusammen: sein(bedarf) — die Zahl wird Länge, die Länge wird Geometrie, die Geometrie wird Bewegung.
+
+Willst du, dass ich das direkt in bye.ed.html einbaue — uo und Mr zu einem ZEICHEN-Objekt verschmelzen, ohne dass Regler, Presets und Konsole kaputtgehen? Dann bleibt alles bedienbar, aber die Trennung ist weg.

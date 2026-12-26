@@ -1,8 +1,8 @@
 
-U Move Plugin
+
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>u.move.plugin.html — MOVE zu Plug-in · AST rein</title>
+<title>use.plug.in.html — Plug-in benutzen · MOVE · AST rein</title>
 <style>
 :root{--bg:#000;--fg:#0f6;--dim:#0a4;--line:#0f63;--white:#fff;--panel:#020a05}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.5;padding:24px 20px;max-width:900px;margin:auto}
@@ -12,8 +12,8 @@ textarea{min-height:150px}button{font:inherit;border:1px solid var(--fg);backgro
 pre{background:#010503;border:1px solid var(--line);padding:14px;white-space:pre-wrap;overflow:auto}.dim{color:var(--dim)}.white{color:var(--white)}
 </style></head><body>
 <p class="dim">NC · iki1uc · RAWATOR Bohrung · Burst Nibbeln</p>
-<h1>MOVE → PLUG-IN</h1>
-<p>AST rein. <b class="white">Name = Funktion.</b> Stamm bleibt, Ast wächst.</p>
+<h1>USE PLUG-IN</h1>
+<p>MOVE rein, AST rein, Plug-in benutzen. <b class="white">Name = Funktion.</b> Stamm bleibt, Ast wächst.</p>
 
 <label>MOVE Name, ein Wort</label><input id="move" value="move">
 <label>MOVE Code / HTML Gabe</label>
@@ -57,5 +57,5 @@ function make(){
 }
 $("make").onclick=make;
 $("copy").onclick=async()=>{await navigator.clipboard.writeText($("out").textContent);$("copy").textContent="Kopiert ✓"};
-make();window.MOVE_PLUGIN={parseAST,make};
+make();window.USE_PLUGIN={parseAST,make};
 </script></body></html>

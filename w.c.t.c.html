@@ -1,0 +1,53 @@
+
+Work Clock Count
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WORK · Uhr · Arbeitszeit · Count</title>
+<style>body{margin:0;background:#070b12;color:#e8edf7;font:15px monospace}main{max-width:980px;margin:auto;padding:18px}h1{color:#65f0b0;font-size:28px}.uhr{font-size:56px;font-weight:bold;color:#ffd11a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.card{background:#0e131d;border:1px solid #263038;border-radius:12px;padding:16px}button{font:inherit;width:100%;padding:14px;margin-top:10px;cursor:pointer;background:#123d24;color:#54e28a;border:1px solid #54e28a;border-radius:9px}button:disabled{opacity:.35}.big{font-size:32px;color:#5cf0ff}#log{white-space:pre-wrap;max-height:240px;overflow:auto;background:#000;padding:10px;border-radius:8px}textarea{width:100%;min-height:70px;background:#090d15;color:#fff;border:1px solid #263038}</style></head>
+<body><main><h1>WORK · TIME · CLOCK · COUNT</h1>
+<div class="uhr" id="uhr">--:--:--</div><p id="datum"></p>
+<div class="grid">
+<div class="card">ANWESENHEIT<div class="big" id="present">00:00:00</div></div>
+<div class="card">ARBEITSZEIT<div class="big" id="work">00:00:00</div></div>
+<div class="card">COUNT<div class="big" id="count">0 / 4</div><span id="status">Noch nicht an der Uni</span></div>
+<div class="card">729 POSITION<div class="big" id="pos">41</div>MITTE 41 hält · HOME 40 · DREH 66</div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div class="card"><b>01 Uni-Eingang</b><div id="t0">—</div><button id="b0" onclick="station(0)">Ankommen</button></div>
+<div class="card"><b>02 Arbeitsbeginn</b><div id="t1">—</div><button id="b1" onclick="station(1)">Arbeit starten</button></div>
+<div class="card"><b>03 Arbeitsende</b><div id="t2">—</div><button id="b2" onclick="station(2)">Arbeit beenden</button></div>
+<div class="card"><b>04 Uni-Ausgang</b><div id="t3">—</div><button id="b3" onclick="station(3)">Uni verlassen</button></div>
+</div>
+<p><button onclick="undo()">Letzte Station zurück</button> <button onclick="csv()">CSV speichern</button> <button onclick="saveLog()">LOG speichern</button></p>
+<textarea id="notes" placeholder="Notizen zum Tag"></textarea>
+<h3>SETUP JOIN 001–009</h3><p>001 look · 002 verify · 003 id · 004 set.up · 005 role.play · 006 vol.3 · 007 index · 008 README EICH+GEN+MARKE · 009 real.png</p>
+<h3>ZEUGEN · nur anhängen</h3><div id="log"></div>
+</main><script>
+const KEY="work-clock-v1";let db={days:{},log:[]};
+try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&s.days)db=s}catch(e){}
+const today=()=>new Date().toLocaleDateString("sv-SE");
+let dayKey=today();
+const day=()=>db.days[dayKey]||{events:[],notes:""};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+function L(m){db.log.push(new Date().toISOString()+" | "+m);save();renderLog()}
+function renderLog(){document.getElementById('log').textContent=db.log.slice(-200).join("\n")}
+const NAMES=["Uni-Eingang","Arbeitsbeginn","Arbeitsende","Uni-Ausgang"];
+function station(i){let d=db.days[dayKey]||(db.days[dayKey]={events:[],notes:""});if(i!==d.events.length)return;d.events.push({label:NAMES[i],time:new Date().toISOString()});save();L(NAMES[i]);render()}
+function undo(){let d=day();if(!d.events.length)return;if(!confirm("Letzte Station zurück?"))return;d.events.pop();save();L("UNDO");render()}
+const pad=n=>String(n).padStart(2,"0");
+const dur=ms=>{ms=Math.max(0,ms);return pad(Math.floor(ms/36e5))+":"+pad(Math.floor(ms%36e5/6e4))+":"+pad(Math.floor(ms%6e4/1e3))};
+function render(){let d=day();NAMES.forEach((n,i)=>{document.getElementById('t'+i).textContent=d.events[i]?new Date(d.events[i].time).toLocaleTimeString("de-DE"):"—";document.getElementById('b'+i).disabled=i!==d.events.length});
+document.getElementById('count').textContent=d.events.length+" / 4";
+document.getElementById('status').textContent=d.events.length==2?"Arbeit läuft":d.events.length==4?"Tag abgeschlossen":d.events.length?"An der Uni":"Noch nicht an der Uni";
+document.getElementById('pos').textContent=[41,40,66,41,729][d.events.length];
+if(document.activeElement.id!=="notes")document.getElementById('notes').value=d.notes||"";tick()}
+function tick(){if(today()!==dayKey){dayKey=today();render();return}
+let now=new Date();document.getElementById('uhr').textContent=now.toLocaleTimeString("de-DE");
+document.getElementById('datum').textContent=now.toLocaleDateString("de-DE",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});
+let t=day().events.map(e=>new Date(e.time).getTime());
+document.getElementById('present').textContent=t.length?dur((t[3]??Date.now())-t[0]):"00:00:00";
+document.getElementById('work').textContent=t.length>1?dur((t[2]??Date.now())-t[1]):"00:00:00"}
+document.getElementById('notes').addEventListener('input',e=>{let d=db.days[dayKey]||(db.days[dayKey]={events:[],notes:""});d.notes=e.target.value;save()});
+function dl(name,text,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function csv(){let r=["datum;station;zeit"];Object.keys(db.days).sort().forEach(k=>db.days[k].events.forEach(e=>r.push(k+";"+e.label+";"+e.time)));dl("work-clock.csv","\ufeff"+r.join("\r\n"),"text/csv");L("CSV gespeichert")}
+function saveLog(){dl("WORK-LOG.txt",db.log.join("\n")+"\n","text/plain");L("LOG gespeichert")}
+render();renderLog();setInterval(tick,1000);
+</script></body></html>

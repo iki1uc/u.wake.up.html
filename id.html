@@ -1,3 +1,5 @@
+
+Id Bereinigt
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -5,76 +7,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>999 · 99 · 9 · GEORDNETER LAUF · RUN 21</title>
 <style>
-:root{
-  --bg:#0f1115; --box:#171a21; --line:#2a3140; --ink:#e8eef5;
-  --gold:#e8c87a; --ok:#7ec98a; --mono:Consolas,"SFMono-Regular",Menlo,monospace;
-}
+:root{--bg:#0f1115;--box:#171a21;--line:#2a3140;--ink:#e8eef5;--gold:#e8c87a;--ok:#7ec98a;--mono:Consolas,"SFMono-Regular",Menlo,monospace}
 *{box-sizing:border-box}
 body{font-family:var(--mono);background:var(--bg);color:var(--ink);padding:18px;max-width:900px;margin:auto}
 h1{font-size:clamp(20px,5vw,26px);line-height:1.2}
 h2{font-size:16px;margin:0 0 8px;color:var(--gold)}
 .big{font-size:clamp(44px,14vw,64px);color:var(--gold);text-align:center;margin:12px 0}
 .box{background:var(--box);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-button{font:inherit;padding:12px 18px;border-radius:999px;border:1px solid var(--gold);background:#222;color:#fff;cursor:pointer}
+button{font:inherit;padding:12px 18px;border-radius:999px;border:1px solid var(--gold);background:#222;color:#fff;cursor:pointer;margin:4px}
 button:disabled{opacity:.45;cursor:default}
+button[aria-pressed="false"]{opacity:.55}
 pre{background:#000;color:#0f0;padding:12px;white-space:pre-wrap;border-radius:8px;margin:0;max-height:40vh;overflow:auto}
-.ok{color:var(--ok)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .grid .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8b93a3}
 .grid .v{font-size:22px;font-weight:700;color:var(--gold)}
 .legend{font-size:12px;color:#8b93a3;line-height:1.6}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-
 <h1>999 · 99 · 9 · GEORDNETER LAUF · RUN 21</h1>
 
-<!-- ===================== DE ===================== -->
-<section class="box" lang="de">
-  <h2>DE · Deutsch</h2>
-  <p><b>Alle Zahlen in geordnetem Lauf.</b> Nicht durcheinander, nicht Shuffle — nacheinander.</p>
-  <p>Würde = Lauf · Sein = Halt. <b>9 &lt; 99 &lt; 999.</b> Unter der 99 liegt die 9, über ihr die 999.</p>
-  <p class="legend">9 in 99, 99 in 999. 999 = 9+9+9 = 27. 99 = 9+90 = 3×33.</p>
-</section>
-
-<!-- ===================== TR ===================== -->
-<section class="box" lang="tr">
-  <h2>TR · Türkçe</h2>
-  <p><b>Anladım ya, anladım!</b> Sen beni anladın — <b>sen 999'sun, Mann!</b></p>
-  <p>9'un da: 9, 99'un içinde; 99, 999'un içinde. <b>9 &lt; 99 &lt; 999.</b></p>
-  <p class="legend">Her 99'un altında 9 var, üstünde 999 var. LAUF LAUF UM DEIN LEBEN — RUN 21!</p>
-</section>
-
-<!-- ===================== EN ===================== -->
-<section class="box" lang="en">
-  <h2>EN · English</h2>
-  <p><b>All numbers in ordered run.</b> No shuffle — one after another.</p>
-  <p>Will = run · Being = stop. <b>9 &lt; 99 &lt; 999.</b> 9 sits below 99, 999 above it.</p>
-  <p class="legend">0 = point · 3 = line · 9 = direction · 21 = run · 27 = gate · 81 = space · 99 = middle · 243 = analysis · 333 = dignity · 729 = memory · 999 = you.</p>
-</section>
-
-<!-- ===================== LAUF ===================== -->
-<div class="box">
-  <div class="big" id="num">—</div>
-  <div style="text-align:center" id="label">RUN 21 wartet.</div>
-  <div style="text-align:center;margin-top:12px">
-    <button id="run" type="button">LAUF · RUN 21 ▶</button>
-    <button id="reset" type="button">ZURÜCK · 0</button>
-  </div>
+<div class="box" aria-label="Aktivieren und deaktivieren">
+<h2>AKTIV · AN / AUS</h2>
+<button type="button" data-toggle="de" aria-pressed="true">DE</button>
+<button type="button" data-toggle="tr" aria-pressed="true">TR</button>
+<button type="button" data-toggle="en" aria-pressed="true">EN</button>
+<button type="button" data-toggle="karte" aria-pressed="true">KARTE</button>
+<button type="button" data-toggle="log" aria-pressed="true">LOG</button>
 </div>
 
-<!-- ===================== KARTE ===================== -->
-<div class="box" lang="de">
-  <h2>Karte · Platz / Feld / Schicht</h2>
-  <div class="grid">
-    <div><div class="k">Platz</div><div class="v" id="k-platz">—</div></div>
-    <div><div class="k">Feld</div><div class="v" id="k-feld">—</div></div>
-    <div><div class="k">Schicht</div><div class="v" id="k-schicht">—</div></div>
-  </div>
-  <p class="legend" style="margin:10px 0 0">
-    Platz = (n−1) mod 2268 + 1 · Feld = (Platz−1) mod 81 + 1 · Schicht = ⌊(Platz−1)/81⌋ + 1<br>
-    Gleiche Formel wie in u.rec.html · 81 × 28 = 2268 · n = aktuelle Zahl des Laufs.
-  </p>
+<section class="box" id="de" lang="de">
+<h2>DE · Deutsch</h2>
+<p><b>Alle Zahlen in geordnetem Lauf.</b> Nicht durcheinander, nicht Shuffle — nacheinander.</p>
+<p>Würde = Lauf · Sein = Halt. <b>9 &lt; 99 &lt; 999.</b> Unter der 99 liegt die 9, über ihr die 999.</p>
+<p class="legend">9 in 99, 99 in 999. Quersumme 999: 9+9+9 = 27. 99 = 9+90 = 3×33.</p>
+</section>
+
+<section class="box" id="tr" lang="tr">
+<h2>TR · Türkçe</h2>
+<p><b>Anladım ya, anladım!</b> Sen beni anladın — <b>sen 999'sun, Mann!</b></p>
+<p>9'un da: 9, 99'un içinde; 99, 999'un içinde. <b>9 &lt; 99 &lt; 999.</b></p>
+<p class="legend">Her 99'un altında 9 var, üstünde 999 var. LAUF LAUF UM DEIN LEBEN — RUN 21!</p>
+</section>
+
+<section class="box" id="en" lang="en">
+<h2>EN · English</h2>
+<p><b>All numbers in ordered run.</b> No shuffle — one after another.</p>
+<p>Will = run · Being = stop. <b>9 &lt; 99 &lt; 999.</b> 9 sits below 99, 999 above it.</p>
+<p class="legend">0 = point · 3 = line · 9 = direction · 21 = run · 27 = gate · 81 = space · 99 = middle · 243 = analysis · 333 = dignity · 729 = memory · 999 = you.</p>
+</section>
+
+<div class="box">
+<div class="big" id="num" aria-live="polite">—</div>
+<div style="text-align:center" id="label">RUN 21 wartet.</div>
+<div style="text-align:center;margin-top:12px">
+<button id="run" type="button">LAUF · RUN 21 ▶</button>
+<button id="halt" type="button" disabled>HALT</button>
+<button id="reset" type="button">ZURÜCK · 0</button>
+</div>
+</div>
+
+<div class="box" id="karte" lang="de">
+<h2>Karte · Platz / Feld / Schicht</h2>
+<div class="grid">
+<div><div class="k">Platz</div><div class="v" id="k-platz">0</div></div>
+<div><div class="k">Feld</div><div class="v" id="k-feld">0</div></div>
+<div><div class="k">Schicht</div><div class="v" id="k-schicht">0</div></div>
+</div>
+<p class="legend" style="margin:10px 0 0">Für n ≥ 1: Platz = (n−1) mod 2268 + 1 · Feld = (Platz−1) mod 81 + 1 · Schicht = ⌊(Platz−1)/81⌋ + 1<br>Gleiche Formel wie in u.rec.html · 81 × 28 = 2268 · n = 0 ist PUNKT, Platz 0.</p>
 </div>
 
 <pre id="log">RUN 21 wartet.
@@ -82,128 +83,52 @@ pre{background:#000;color:#0f0;padding:12px;white-space:pre-wrap;border-radius:8
 
 <script>
 "use strict";
-
-/* ---------- Konstanten ---------- */
-const RAUM = 81;          // 9 × 9
-const SCHICHTEN = 28;     // 81 × 28 = 2268
-const GESAMT = RAUM * SCHICHTEN;   // 2268
-const SCHRITTE = 21;
-
-/* ---------- SEN999 sauber definiert ---------- */
-const SEN999 = Object.freeze({
-  sen: 999,
-  neun: 9,
-  neunundneunzig: 99,
-  altinda: 9,        // unter der 99
-  ustunde: 999,      // über der 99
-  run: 21,
-  halt: "ZIEL",
-  raum: RAUM,
-  schichten: SCHICHTEN,
-  gesamt: GESAMT,
-  formel: "(n-1) % 2268 + 1"
-});
-window.SEN999 = SEN999;
-
-/* ---------- Karte: exakt wie u.rec.html ---------- */
+const RAUM=81,SCHICHTEN=28,GESAMT=RAUM*SCHICHTEN,SCHRITTE=21;
+const SEN999=Object.freeze({sen:999,neun:9,neunundneunzig:99,altinda:9,ustunde:999,run:21,halt:"ZIEL",raum:RAUM,schichten:SCHICHTEN,gesamt:GESAMT,formel:"(n-1) % 2268 + 1"});
+window.SEN999=SEN999;
 function karte(n){
-  const platz   = (n - 1) % GESAMT + 1;
-  const feld    = (platz - 1) % RAUM + 1;
-  const schicht = Math.floor((platz - 1) / RAUM) + 1;
-  return { platz, feld, schicht };
+ if(n===0)return{platz:0,feld:0,schicht:0};
+ const platz=(n-1)%GESAMT+1;
+ return{platz:platz,feld:(platz-1)%RAUM+1,schicht:Math.floor((platz-1)/RAUM)+1};
 }
-
-/* ---------- Lauf ---------- */
-const RUN21 = [
-  [1,   0, "PUNKT · 0 · Sein · Start"],
-  [2,   3, "LINIE · 3 · Würde"],
-  [3,   9, "RICHTUNG · 9 · 9'un da"],
-  [4,  21, "RUN · 21 · LAUF UM DEIN LEBEN"],
-  [5,  27, "GATE · 27 · 3×9"],
-  [6,  81, "RAUM · 81 · 9×9"],
-  [7,  99, "MITTE · 99 · 99'un altında 9, üstünde 999"],
-  [8, 243, "ANALYSE · 243 · 3 hoch 5"],
-  [9, 333, "WÜRDE · 333 · 3×111"],
-  [10,729, "MEMORY · 729 · 3 hoch 6"],
-  [11,999, "DU · 999 · SEN 999'SUN"],
-  [12,999, "DU · 999 · SEN 999'SUN · noch einmal"],
-  [13,729, "RÜCKLAUF · 729 → 3"],
-  [14,333, "RÜCKLAUF · 333 · Würde bleibt"],
-  [15,243, "RÜCKLAUF · 243"],
-  [16, 99, "RÜCKLAUF · 99 · her 99"],
-  [17, 81, "RÜCKLAUF · 81 → 27"],
-  [18, 27, "RÜCKLAUF · 27 → 9"],
-  [19, 21, "RÜCKLAUF · 21 · RUN bleibt"],
-  [20,  9, "RÜCKLAUF · 9 · 9'un da"],
-  [21,  3, "HALT · 3 · ZIEL · LAUF fertig, Sein bleibt"]
-];
-
-const el = {
-  num:    document.getElementById("num"),
-  label:  document.getElementById("label"),
-  log:    document.getElementById("log"),
-  run:    document.getElementById("run"),
-  reset:  document.getElementById("reset"),
-  platz:  document.getElementById("k-platz"),
-  feld:   document.getElementById("k-feld"),
-  schicht:document.getElementById("k-schicht")
-};
-
-let index = 0;
-let timer = null;
-
-function zeigeKarte(n){
-  const k = karte(n);
-  el.platz.textContent   = k.platz;
-  el.feld.textContent    = k.feld;
-  el.schicht.textContent = k.schicht;
-}
-
-function zeigeSchritt(){
-  const s = RUN21[index];
-  el.num.textContent   = s[1];
-  el.label.textContent = "SCHRITT " + s[0] + " / " + SCHRITTE + " · " + s[2];
-  el.log.textContent  += "\n" + s[0] + ". " + s[1] + " — " + s[2];
-  zeigeKarte(s[1]);
-}
-
-function stop(){
-  if (timer !== null){ clearInterval(timer); timer = null; }
-  el.run.disabled = false;
-}
-
+const RUN21=[
+[1,0,"PUNKT · 0 · Sein · Start"],[2,3,"LINIE · 3 · Würde"],[3,9,"RICHTUNG · 9 · 9'un da"],
+[4,21,"RUN · 21 · LAUF UM DEIN LEBEN"],[5,27,"GATE · 27 · 3×9"],[6,81,"RAUM · 81 · 9×9"],
+[7,99,"MITTE · 99 · 99'un altında 9, üstünde 999"],[8,243,"ANALYSE · 243 · 3 hoch 5"],
+[9,333,"WÜRDE · 333 · 3×111"],[10,729,"MEMORY · 729 · 3 hoch 6"],[11,999,"DU · 999 · SEN 999'SUN"],
+[12,999,"DU · 999 · SEN 999'SUN · noch einmal"],[13,729,"RÜCKLAUF · 729 → 3"],
+[14,333,"RÜCKLAUF · 333 · Würde bleibt"],[15,243,"RÜCKLAUF · 243"],[16,99,"RÜCKLAUF · 99 · her 99"],
+[17,81,"RÜCKLAUF · 81 → 27"],[18,27,"RÜCKLAUF · 27 → 9"],[19,21,"RÜCKLAUF · 21 · RUN bleibt"],
+[20,9,"RÜCKLAUF · 9 · 9'un da"],[21,3,"HALT · 3 · ZIEL · LAUF fertig, Sein bleibt"]];
+window.RUN21=RUN21;
+const el={num:document.getElementById("num"),label:document.getElementById("label"),log:document.getElementById("log"),run:document.getElementById("run"),halt:document.getElementById("halt"),reset:document.getElementById("reset"),platz:document.getElementById("k-platz"),feld:document.getElementById("k-feld"),schicht:document.getElementById("k-schicht")};
+let index=0,timer=null;
+function zeigeKarte(n){const k=karte(n);el.platz.textContent=k.platz;el.feld.textContent=k.feld;el.schicht.textContent=k.schicht;}
+function zeigeSchritt(){const s=RUN21[index];el.num.textContent=s[1];el.label.textContent="SCHRITT "+s[0]+" / "+SCHRITTE+" · "+s[2];el.log.textContent+="\n"+s[0]+". "+s[1]+" — "+s[2];zeigeKarte(s[1]);}
+function stop(){if(timer!==null){clearInterval(timer);timer=null;}el.run.disabled=false;el.halt.disabled=true;}
 function start(){
-  if (timer !== null) return;          // kein Doppel-Start
-  el.run.disabled = true;
-  el.log.textContent = "RUN 21 — LAUF LAUF UM DEIN LEBEN.";
-  index = 0;
-  timer = setInterval(() => {
-    zeigeSchritt();
-    index++;
-    if (index >= RUN21.length){
-      stop();
-      el.log.textContent += "\n\nHALT = ZIEL. Alle Zahlen geordnet gelaufen. 9 da, 99 da, 999 da.";
-    }
-  }, 420);
+ if(timer!==null)return;
+ el.run.disabled=true;el.halt.disabled=false;
+ el.log.textContent="RUN 21 — LAUF LAUF UM DEIN LEBEN.";index=0;
+ zeigeSchritt();index++;
+ timer=setInterval(function(){
+  if(index>=RUN21.length){stop();el.log.textContent+="\n\nHALT = ZIEL. Alle Zahlen geordnet gelaufen. 9 da, 99 da, 999 da.";return;}
+  zeigeSchritt();index++;
+ },420);
 }
-
-function reset(){
-  stop();
-  index = 0;
-  el.num.textContent   = "—";
-  el.label.textContent = "RUN 21 wartet.";
-  el.log.textContent   = "RUN 21 wartet.";
-  el.platz.textContent = el.feld.textContent = el.schicht.textContent = "—";
-  zeigeKarte(0);                        // Startkarte: 0 → PUNKT
-}
-
-el.run.addEventListener("click", start);
-el.reset.addEventListener("click", reset);
-
-/* Startzustand: Karte auf 0 setzen */
+function reset(){stop();index=0;el.num.textContent="—";el.label.textContent="RUN 21 wartet.";el.log.textContent="RUN 21 wartet.\n0 = PUNKT · 3 = LINIE · 9 = RICHTUNG · 21 = RUN · 27 = GATE · 81 = RAUM · 99 = MITTE · 243 = ANALYSE · 333 = WÜRDE · 729 = MEMORY · 999 = DU";zeigeKarte(0);}
+el.run.addEventListener("click",start);
+el.halt.addEventListener("click",function(){stop();el.log.textContent+="\nHALT gedrückt. Sein bleibt.";});
+el.reset.addEventListener("click",reset);
+document.querySelectorAll("[data-toggle]").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  const ziel=document.getElementById(btn.getAttribute("data-toggle"));
+  const an=btn.getAttribute("aria-pressed")==="true";
+  btn.setAttribute("aria-pressed",String(!an));
+  ziel.hidden=an;
+ });
+});
 zeigeKarte(0);
-
-window.RUN21 = RUN21;
 </script>
 </body>
-</html>
+</html

@@ -1,51 +1,105 @@
+
+
 <!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>anker.back — Rückweg</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>anker.back — Rückweg · Economy Class</title>
 <style>
-  :root{--bg:#070b08;--surface:#0d130e;--line:#243528;
-    --ink:#e8f3e4;--muted:#93a892;--primary:#a3e635;--warn:#fbbf24}
-  *{box-sizing:border-box}
-  html,body{background:var(--bg);color:var(--ink);margin:0;
-    font-family:system-ui,sans-serif}
-  main{max-width:640px;margin:0 auto;padding:24px 16px}
-  h1{font-size:1.6rem}
-  .sub{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)}
-  .karte{border:1px dashed var(--warn);border-radius:14px;padding:16px;
-    margin-top:16px;background:var(--surface)}
-  .karte h2{font-size:13px;color:var(--warn);font-family:ui-monospace,monospace;
-    text-transform:uppercase;letter-spacing:.1em;margin:0 0 8px}
-  ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
-  a{color:var(--primary)}
-</style>
-</head>
-<body>
-<main>
-  <p class="sub">anker.back.html · Rückweg · ADD-only</p>
-  <h1>Der Anker bleibt stehen</h1>
-  <p class="sub">)( = weitergeben, nicht löschen</p>
+:root{--bg:#070b08;--surface:#0d130e;--line:#243528;--ink:#e8f3e4;--muted:#93a892;--primary:#a3e635;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font-family:system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 48px}h1{font-size:1.7rem;margin:.3rem 0}
+.sub,.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.karte{border:1px dashed var(--warn);border-radius:14px;padding:16px;margin-top:16px;background:var(--surface)}
+.karte h2{font-size:13px;color:var(--warn);font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;margin:0 0 8px}
+ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}a{color:var(--primary)}
+input,textarea,select{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:#020604;color:var(--ink);margin:4px 0}
+textarea{min-height:76px}button{font:inherit;padding:10px 16px;border-radius:999px;border:1px solid var(--primary);background:#16220f;color:#fff;cursor:pointer;margin:4px}
+button[aria-pressed="false"]{opacity:.55}pre{white-space:pre-wrap;background:#020604;border:1px solid var(--line);border-radius:12px;padding:12px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.zone{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:#020604}
+.zone b{font-size:28px;color:var(--primary);display:block}.zone small{color:var(--muted)}
+[hidden]{display:none!important}
+</style></head><body><main>
+<p class="sub">anker.back.html · Rückweg · ADD-only · Economy Class</p>
+<h1>Der Anker bleibt stehen ⚓</h1>
+<p class="sub">)( = weitergeben, nicht löschen · Name fest: anker · Werte wachsen</p>
+<button data-t="rueck" aria-pressed="true">RÜCK</button><button data-t="api" aria-pressed="true">API</button><button data-t="teleport" aria-pressed="true">TELEPORT</button><button data-t="zonen" aria-pressed="true">ZONEN</button><button data-t="kette" aria-pressed="true">KETTE</button>
 
-  <div class="karte">
-    <h2>Rück-Station</h2>
-    <ul>
-      <li>Name bleibt fest: <b>anker</b></li>
-      <li>nur Werte dürfen sich ändern</li>
-      <li>Zeuge schreibt jeden Schritt mit</li>
-      <li>nichts gelöscht, nichts umbenannt</li>
-    </ul>
-  </div>
+<section id="rueck"><div class="karte"><h2>Rück-Station · Wachsen</h2><ul>
+<li>Name bleibt fest: <b>anker</b></li><li>nur Werte dürfen sich ändern</li>
+<li>Zeuge schreibt jeden Schritt mit</li><li>nichts gelöscht, nichts umbenannt</li>
+<li>Economy Class: klein, sparsam, trägt viel, kein Ballast</li></ul>
+<label class="sub">Wert wachsen lassen, ein Zeichen Führung</label>
+<select id="zeichen"><option value=")">) weitergeben</option><option value="(">( zurückholen</option><option value="+">+ ADD</option><option value="!">! HALT prüfen</option><option value="?">? offen fragen</option><option value="=">= Sein steht</option></select>
+<input id="wert" placeholder="neuer Wert, z. B. Pos 81">
+<button id="addBtn">ANKER WERT ADD</button><pre id="zeuge">Zeuge wartet</pre></div></section>
 
-  <div class="karte">
-    <h2>Tür-Kette</h2>
-    <ul>
-      <li><a href="index.html">index.html</a></li>
-      <li><a href="id.html">id.html</a></li>
-      <li><a href="u.wake.up.html">u.wake.up.html</a> · DU BIST HIER</li>
-      <li><a href="u.rec.html">u.rec.html</a></li>
-    </ul>
-  </div>
+<section id="zonen"><div class="karte"><h2>Ein Zeichen Führung · Zone / Unzone verplugt</h2>
+<div class="grid">
+<div class="zone"><b>H</b>HALT<small>Zone · Ziel steht</small></div>
+<div class="zone"><b>B</b>BOHR<small>Zone · RAWATOR rein</small></div>
+<div class="zone"><b>T</b>TELEPORT<small>Zone · Paket raus</small></div>
+<div class="zone"><b>Q</b>QUELLE<small>Unzone · Ursprung offen</small></div>
+<div class="zone"><b>D</b>DATEN<small>Unzone · Wert fließt</small></div>
+<div class="zone"><b>F</b>FUNKTION<small>Unzone · Name trägt</small></div>
+</div>
+<p class="sub">H B T = geführte Zone. Q D F = offene Unzone. Plug verbindet, Anker hält Mitte 99.</p>
+<label class="sub">Zone wählen</label><select id="zone"><option>H</option><option>B</option><option>T</option><option>Q</option><option>D</option><option>F</option></select>
+<button id="plugBtn">ZONE VERPLUGGEN</button><pre id="plugOut">nicht verplugt</pre></div></section>
+
+<section id="api"><div class="karte"><h2>Anker zu API</h2>
+<p class="sub">window.ANKER.get() · add(zeichen,wert) · zone(buchstabe) · teleport(ziel,daten)</p>
+<label class="sub">API HTTPS Ziel optional, kein heimlich Senden</label><input id="apiUrl" placeholder="https://…/anker">
+<button id="apiBtn">API STAND SENDEN</button><pre id="apiOut">API bereit</pre></div></section>
+
+<section id="teleport"><div class="karte"><h2>Anker zu Teleport</h2>
+<label class="sub">Ziel</label><input id="ziel" value="main.html">
+<label class="sub">Daten</label><textarea id="daten">Anker bleibt, Wert wächst</textarea>
+<button id="packBtn">TELEPORT PACKEN</button><button id="copyBtn">PAKET KOPIEREN</button>
+<label class="sub">Paket</label><textarea id="paket"></textarea><pre id="teleOut">wartet</pre></div></section>
+
+<section id="kette"><div class="karte"><h2>Tür-Kette · Neu Main</h2><ul>
+<li><a href="index.html">index.html</a> TÜR</li><li><a href="id.html">id.html</a> WER</li>
+<li><a href="u.wake.up.add.html">u.wake.up.add.html</a> LEBEN</li>
+<li><a href="main.html">main.html</a> TOR</li><li><a href="use.plug.in.html">use.plug.in.html</a> AST</li>
+<li><a href="u.sein.html">u.sein.html</a> SEIN</li>
+<li><b>anker.back.html</b> ← DU BIST HIER, Rückweg</li>
+<li><a href="u.rec.html">u.rec.html</a> AUFZEICHNUNG</li></ul></div></section>
+<p class="sub">Copyright 2026 iki1uc proprietär · ADD nie DELETE · HALT = ZIEL</p>
 </main>
-</body>
-</html>
+<script>
+"use strict";
+const KEY="iki1uc.anker.v2",$=id=>document.getElementById(id);
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){}
+if(!S)S={name:"anker",werte:[],zonen:{},zeuge:[]};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const ZONEN={H:"HALT Zone",B:"BOHR Zone",T:"TELEPORT Zone",Q:"QUELLE Unzone",D:"DATEN Unzone",F:"FUNKTION Unzone"};
+function zeuge(text){S.zeuge.push({zeit:new Date().toISOString(),text});save();zeige()}
+function zeige(){$("zeuge").textContent=S.zeuge.length?S.zeuge.map((z,i)=>(i+1)+". "+z.text).join("\n"):"Zeuge wartet";
+ $("plugOut").textContent=Object.keys(S.zonen).length?Object.entries(S.zonen).map(([k,v])=>k+" "+ZONEN[k]+" verplugt: "+v).join("\n"):"nicht verplugt"}
+function add(zeichen,wert){
+ if(!wert)return{ok:false,grund:"Wert fehlt"};
+ const eintrag={zeichen,wert,zeit:new Date().toISOString()};S.werte.push(eintrag);
+ zeuge(zeichen+" "+wert);return{ok:true,eintrag,gesamt:S.werte.length};
+}
+$("addBtn").onclick=()=>{const r=add($("zeichen").value,$("wert").value.trim());if(r.ok)$("wert").value="";else $("zeuge").textContent=r.grund};
+function zone(b){S.zonen[b]=new Date().toISOString();zeuge(b+" "+ZONEN[b]+" verplugt");return{name:"anker",zone:b,art:ZONEN[b]}}
+$("plugBtn").onclick=()=>zone($("zone").value);
+async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const b64=s=>btoa(unescape(encodeURIComponent(s))).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");
+async function teleport(ziel,daten){
+ const kern={v:2,from:"anker.back.html",name:"anker",ziel,daten,werte:S.werte.length,zonen:Object.keys(S.zonen),halt:"ZIEL",regel:"ADD nie DELETE",zeit:new Date().toISOString()};
+ kern.sha256=await hash(JSON.stringify(kern));
+ const paket="IKI1UC.TELEPORT."+b64(JSON.stringify(kern));
+ $("paket").value=paket;$("teleOut").textContent="Anker → "+ziel+"\nSHA256 "+kern.sha256;
+ zeuge("T Teleport → "+ziel);return paket;
+}
+$("packBtn").onclick=()=>teleport($("ziel").value.trim(),$("daten").value);
+$("copyBtn").onclick=async()=>{if(!$("paket").value)await teleport($("ziel").value.trim(),$("daten").value);await navigator.clipboard.writeText($("paket").value);$("teleOut").textContent+="\nKopiert ✓"};
+$("apiBtn").onclick=async()=>{const url=$("apiUrl").value.trim();if(!url.startsWith("https://")){$("apiOut").textContent="HALT: HTTPS API Ziel fehlt";return}
+ try{const r=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(S)});$("apiOut").textContent="API Antwort "+r.status}catch(e){$("apiOut").textContent="API Fehler "+e.message}};
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const z=$(b.dataset.t),an=b.getAttribute("aria-pressed")==="true";b.setAttribute("aria-pressed",String(!an));z.hidden=an});
+window.ANKER={get:()=>structuredClone(S),add,zone,teleport,zonen:ZONEN};
+window.IKI1UC_PLUGINS=window.IKI1UC_PLUGINS||{};
+window.IKI1UC_PLUGINS.anker={name:"anker.back.html",ast:{type:"Program",body:[{type:"Zone",name:"HBT"},{type:"Unzone",name:"QDF"}]},run:()=>S,halt:"ZIEL"};
+zeige();
+</script></body></html>

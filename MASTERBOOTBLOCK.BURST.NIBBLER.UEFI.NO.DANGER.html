@@ -1,83 +1,35 @@
-
-MASTERBOOTBLOCK.BURST.NIBBLER.UEFI.NO.DANGER.html
-<!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MASTERBOOTBLOCK.BURST.NIBBLER.UEFI.NO.DANGER</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#05080a;color:#e8f3e4;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.55;padding:24px 18px;max-width:900px;margin:auto}
-h1{font-size:clamp(22px,6vw,42px);color:#a3e635;margin:8px 0;word-break:break-all}.dim{color:#93a892}
-section{border:1px solid #243528;background:#0d130e;border-radius:16px;padding:16px;margin-top:16px}
-label{display:block;color:#93a892;font-size:12px;margin-top:10px}input,textarea{width:100%;background:#020604;color:#fff;border:1px solid #243528;border-radius:10px;padding:10px;font:inherit;margin-top:4px}
-textarea{min-height:80px}button{font:inherit;padding:10px 16px;border-radius:999px;border:1px solid #a3e635;background:#16220f;color:#fff;cursor:pointer;margin:5px}
-pre{white-space:pre-wrap;background:#000;border:1px solid #243528;border-radius:12px;padding:12px;overflow:auto}
-.safe{border-color:#5cf0ff!important}.safe h2{color:#5cf0ff}
-</style></head><body>
-<p class="dim">iki1uc · Name = Funktion · ADD nie DELETE</p>
-<h1>MASTERBOOTBLOCK.BURST.NIBBLER.UEFI.NO.DANGER</h1>
-<p>Genau Name. <b>MASTERBOOTBLOCK</b> enthalten. <b>UEFI.NO.DANGER</b>: UEFI sendet kein Gefahr Signal. Burst Nibbler nibbelt nur im Sandkasten, echte Platte wird nicht angefasst, kein Schreiben, nur Lesen und Zeuge.</p>
-
-<section class="safe"><h2>UEFI.NO.DANGER Zeuge</h2>
-<pre id="uefi">UEFI: NO.DANGER
-Signal: HALT
-Schreiben: NEIN
-Echte Platte: NICHT ANGEFASST
-Nur Sandkasten Byte Zeuge</pre></section>
-
-<section><h2>Burst Nibbler · 4 Bit Nibble</h2>
-<label>Text zum Nibbeln</label><input id="text" value="ODO SEIN UDO">
-<label>Burst Größe, Nibble pro Burst</label><input id="burst" type="number" value="9" min="1" max="81">
-<button id="nibbleBtn">BURST NIBBLEN</button><button id="godotBtn">GODOT NAME</button><button id="teleBtn">TELEPORT PAKET</button>
-<pre id="out">Nibbler wartet. UEFI NO.DANGER steht.</pre>
-<label>Teleport Paket</label><textarea id="paket"></textarea></section>
-
-<section><h2>Genau Name Ordnung</h2>
-<pre>MASTERBOOTBLOCK . BURST . NIBBLER . UEFI . NO . DANGER
-     Ort              Kraft    Figur     Tor    Nein  Gefahr
-
-Funktion: masterbootblockBurstNibblerUefiNoDanger()
-Datei: masterbootblock.burst.nibbler.uefi.no.danger.html
-Plug-in: MASTERBOOTBLOCK.BURST.NIBBLER.UEFI.NO.DANGER</pre></section>
-<p class="dim">Copyright 2026 iki1uc proprietär · HALT = ZIEL · SEEK hängt an · 81 × 28 = 2268</p>
-<script>
-"use strict";
-const $=id=>document.getElementById(id);
-const NAME="MASTERBOOTBLOCK.BURST.NIBBLER.UEFI.NO.DANGER";
-/* Genau Name Funktion, UEFI sendet kein Gefahr, nur Sandkasten */
-function masterbootblockBurstNibblerUefiNoDanger(text,burstSize){
- const bytes=new TextEncoder().encode(String(text||""));
- const nibbles=[];
- for(const b of bytes){ nibbles.push(b>>4); nibbles.push(b&15); }
- const bursts=[];
- for(let i=0;i<nibbles.length;i+=burstSize) bursts.push(nibbles.slice(i,i+burstSize));
- return {name:NAME,uefi:"NO.DANGER",signal:"HALT",schreiben:false,echtePlatte:false,bytes:[...bytes],nibbles,bursts};
-}
-function zeigen(){
- const burst=Math.max(1,Math.min(81,Math.round(Number($("burst").value)||9)));
- const r=masterbootblockBurstNibblerUefiNoDanger($("text").value,burst);
- $("out").textContent=NAME+"\nUEFI: NO.DANGER · Signal HALT · Schreiben NEIN\nBytes: "+r.bytes.join(" ")+"\nNibble 4 Bit: "+r.nibbles.map(n=>n.toString(16).toUpperCase()).join(" ")+"\nBursts:\n"+r.bursts.map((b,i)=>"Burst "+(i+1)+": "+b.map(n=>n.toString(16).toUpperCase()).join("")).join("\n")+"\nZeuge merkt, nichts gelöscht, echte Platte nicht angefasst.";
- return r;
-}
-$("nibbleBtn").onclick=zeigen;
-$("godotBtn").onclick=()=>{ $("out").textContent=`# masterbootblock.burst.nibbler.uefi.no.danger.gd
+# masterbootblock_burst_nibbler_uefi_no_danger.gd
 # Copyright 2026 iki1uc proprietär
+# Funktion ist Name, Name ist Funktion
+class_name MasterbootblockBurstNibblerUefiNoDanger
 extends Node
-const NAME := "${NAME}"
+
+const NAME := "MASTERBOOTBLOCK.BURST.NIBBLER.UEFI.NO.DANGER"
 const UEFI := "NO.DANGER"
-func masterbootblock_burst_nibbler_uefi_no_danger(text: String) -> Array:
-\tvar nibbles: Array = []
-\tfor b in text.to_utf8_buffer():
-\t\tnibbles.append(b >> 4)
-\t\tnibbles.append(b & 15)
-\treturn nibbles
+const HALT := "ZIEL"
+
+func masterbootblock_burst_nibbler_uefi_no_danger(text: String, burst_groesse: int = 9) -> Dictionary:
+	var bytes := text.to_utf8_buffer()
+	var nibbles: Array[int] = []
+	for b in bytes:
+		nibbles.append(b >> 4)
+		nibbles.append(b & 15)
+	var bursts: Array = []
+	var i := 0
+	while i < nibbles.size():
+		bursts.append(nibbles.slice(i, mini(i + burst_groesse, nibbles.size())))
+		i += burst_groesse
+	return {
+		"name": NAME,
+		"uefi": UEFI,
+		"signal": HALT,
+		"schreiben": false,
+		"echte_platte": false,
+		"nibbles": nibbles,
+		"bursts": bursts,
+	}
+
 func _ready() -> void:
-\tprint(NAME, " · UEFI ", UEFI, " · HALT=ZIEL")
-`; };
-async function hash(s){ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("") }
-$("teleBtn").onclick=async()=>{ const r=zeigen(), k={v:2,from:"masterbootblock.burst.nibbler.uefi.no.danger.html",ziel:"godot",name:NAME,uefi:"NO.DANGER",nibbles:r.nibbles,halt:"ZIEL",zeit:new Date().toISOString()}; k.sha256=await hash(JSON.stringify(k));
- $("paket").value="IKI1UC.TELEPORT."+btoa(unescape(encodeURIComponent(JSON.stringify(k)))).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");
- $("out").textContent=NAME+"\n→ TELEPORT · UEFI NO.DANGER\nSHA256 "+k.sha256; };
-window.masterbootblockBurstNibblerUefiNoDanger=masterbootblockBurstNibblerUefiNoDanger;
-window.IKI1UC_PLUGINS=window.IKI1UC_PLUGINS||{};
-window.IKI1UC_PLUGINS[NAME]={name:NAME,ast:{type:"Program",body:[{type:"FunctionDeclaration",name:"masterbootblockBurstNibblerUefiNoDanger"}]},uefi:"NO.DANGER",halt:"ZIEL"};
-zeigen();
-</script></body></html>
+	var ergebnis := masterbootblock_burst_nibbler_uefi_no_danger("ODO SEIN UDO", 9)
+	print(NAME, " · UEFI ", UEFI, " · HALT=", HALT)
+	print("Nibble: ", ergebnis["nibbles"])

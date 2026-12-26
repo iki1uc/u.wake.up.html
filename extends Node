@@ -1,0 +1,6 @@
+1. class_name MasterbootblockBurstNibblerUefiNoDanger
+2. extends Node
+3. const NAME := "MASTERBOOTBLOCK.BURST.NIBBLER.UEFI.NO.DANGER"
+4. const UEFI := "NO.DANGER"
+5. const HALT := "ZIEL"
+6. func masterbootblock_burst_nibbler_uefi_no_danger(text: String, burst_groesse: int = 9) -> Dictionary:

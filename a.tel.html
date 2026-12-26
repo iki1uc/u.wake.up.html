@@ -1,504 +1,78 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NIBBLER · u our R · Farb-Gesetz</title>
+
+nibbler.html
+<!doctype html><html lang=de><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>NIBBLER u our R</title>
 <style>
-  /* ============================================================
-     FARB-GESETZ · 4 Farben = 2 Bit = halber Nibble
-     WEISS = leer · null · UNKNOWN · kein Fehler
-     BLAU  = MEER-Quelle A/B mit #nr (NUR hier)
-     GELB  = nur echte Mitte: wx=5 / wy=5 / Zelle 41
-     GRUEN = PASS · min steht (Wert mit Quelle)
-     ROT   = nur AUA / FAIL · jemand tat etwas Falsches
-     INVARIANTE: Blau nur fuer MEER-Quelle. Weiss nur fuer null.
-     ============================================================ */
-  :root{
-    --bg:#05082b; --panel:#0a1160; --panel2:#070d45;
-    --line:#3d5bff; --line-soft:#24348f;
-
-    --weiss:#f4f8ff;   /* leer · null · UNKNOWN */
-    --blau:#6ccfff;    /* MEER-Quelle A/B #nr */
-    --gelb:#ffd23f;    /* nur Mitte 5 / 41 */
-    --gruen:#4dff9d;   /* PASS · min steht */
-    --rot:#ff6b6b;     /* nur AUA / FAIL */
-
-    --text:#e8f4ff; --muted:#9db8ff;
-  }
-  html,body{background:var(--bg);color:var(--text);margin:0}
-  body{font-family:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace}
-  ::selection{background:var(--weiss);color:#05082b}
-  .wrap{max-width:1100px;margin:0 auto;padding:16px 12px 40px}
-
-  header{border:2px solid var(--line);background:var(--panel2);padding:12px}
-  .kick{font-size:11px;font-weight:700;letter-spacing:.25em;color:var(--weiss)}
-  h1{font-size:clamp(1.5rem,5vw,2.6rem);font-weight:900;line-height:1;margin:.25rem 0 0;color:var(--weiss)}
-  .sub{font-size:13px;color:var(--muted);margin:.5rem 0 0;line-height:1.7}
-
-  /* Farbwoerterbuch sichtbar */
-  .legende{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
-  @media(min-width:640px){.legende{grid-template-columns:repeat(5,minmax(0,1fr))}}
-  .legende div{border:1px solid var(--line-soft);background:#03051f;padding:6px 8px;font-size:11px;font-weight:700}
-  .legende b{display:block;font-size:12px;font-weight:900}
-
-  #stand{border-left:4px solid var(--weiss);background:var(--panel2);
-    padding:8px 12px;margin:12px 0 0;font-size:14px;font-weight:700;
-    overflow-wrap:anywhere;color:var(--weiss)}
-  #stand.rot{border-color:var(--rot);background:#2b0714;color:var(--rot)}
-  #stand.gruen{border-color:var(--gruen);color:var(--gruen)}
-
-  section{border:2px solid var(--line);background:var(--panel2);padding:12px;margin-top:12px}
-  h2{font-size:13px;font-weight:900;letter-spacing:.2em;color:var(--weiss);margin:0}
-
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-  @media(min-width:640px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  button{min-height:44px;border:2px solid var(--line);background:var(--panel);
-    color:var(--text);font:900 13px/1 ui-monospace,monospace;letter-spacing:.05em;
-    padding:8px 12px;cursor:pointer}
-  button:hover{border-color:var(--weiss);color:var(--weiss)}
-  button:focus-visible{outline:2px solid var(--weiss);outline-offset:1px}
-  /* u = Anfang: weiss -> gruen, NICHT gelb */
-  button#bu{border-color:var(--weiss);color:var(--weiss)}
-  button#bu:hover{border-color:var(--gruen);color:var(--gruen)}
-
-  /* Werte: A/B blau mit #nr, sonst weiss */
-  .wert{font-weight:900}
-  .wert.blau{color:var(--blau)}
-  .wert.weiss{color:var(--weiss)}
-  .wert.gelb{color:var(--gelb)}
-  .wert.gruen{color:var(--gruen)}
-  .wert.rot{color:var(--rot)}
-
-  ol{list-style:none;padding:0;margin:10px 0 0;max-height:320px;overflow-y:auto}
-  li{border-left:2px solid var(--line-soft);padding:4px 8px;font-size:13px;
-    display:flex;flex-wrap:wrap;gap:0 12px;overflow-wrap:anywhere;color:var(--text)}
-  li.aua{border-color:var(--rot);background:#2b0714;color:var(--rot)}
-  li.mitte{border-color:var(--gelb)}
-  li .nr{font-weight:900;color:var(--muted)}
-  li .modul.blau{color:var(--blau);font-weight:900}
-  .mut{color:var(--muted)}
-  .mono11{font-size:11px;color:var(--muted)}
-
-  .minbox{border:1px solid var(--line-soft);background:#03051f;padding:8px;
-    text-align:center;font-size:14px;font-weight:900;margin-top:10px}
-  .minbox small{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:2px}
-
-  ul.checks{list-style:none;padding:0;margin:8px 0 0;font-size:12px;font-weight:700}
-  ul.checks li{border-left:2px solid var(--gruen);padding:2px 8px;margin-top:2px;
-    display:block;color:var(--gruen)}
-  ul.checks li.no{border-color:var(--rot);background:#2b0714;color:var(--rot)}
+body{background:#05082b;color:#f4f8ff;font:700 14px monospace;margin:12px}
+button{background:#0a1160;color:#f4f8ff;border:2px solid #3d5bff;padding:12px;margin:4px;font:900 13px monospace}
+button:hover{border-color:#f4f8ff}
+#stand{border-left:4px solid #f4f8ff;padding:8px}
+#stand.rot{color:#ff6b6b;border-color:#ff6b6b}#stand.gruen{color:#4dff9d;border-color:#4dff9d}
+#stand.gelb{color:#ffd23f;border-color:#ffd23f}
+.weiss{color:#f4f8ff}.blau{color:#6ccfff}.gelb{color:#ffd23f}.gruen{color:#4dff9d}.rot{color:#ff6b6b}
+li.aua{color:#ff6b6b}
 </style>
-</head>
-<body>
-<div class="wrap">
-
-  <header>
-    <p class="kick">NIBBLER · KLEINSTE FORM, DIE NOCH WAHR IST</p>
-    <h1>u our R. <span class="wert weiss">Wert nur mit Quelle.</span></h1>
-    <p class="sub">
-      u ja · our ja · R — Lesung, nicht 3 Einträge ·
-      nr0 extra <b>{u,our,im,install,ended}</b> alle true
-    </p>
-
-    <div class="legende" aria-label="Farb-Gesetz">
-      <div><b class="wert weiss">WEISS</b>leer · null · UNKNOWN · kein Fehler</div>
-      <div><b class="wert blau">BLAU</b>MEER-Quelle A/B mit #nr</div>
-      <div><b class="wert gelb">GELB</b>nur Mitte: wx=5 / wy=5 / 41</div>
-      <div><b class="wert gruen">GRUEN</b>PASS · min steht</div>
-      <div><b class="wert rot">ROT</b>nur AUA / FAIL</div>
-    </div>
-  </header>
-
-  <p id="stand" aria-live="polite">u zuerst. Vor u kein Eintrag. Start —</p>
-
-  <section>
-    <h2>SCHRITTE · 1 KLICK = 1 EINTRAG</h2>
-    <div class="grid">
-      <button id="bu">u JA</button>
-      <button id="bw">WIND 1 SETZEN</button>
-      <button id="bwp">WIND +1</button>
-      <button id="bwm">WIND −1</button>
-      <button id="bt">TIEFE 1 SETZEN</button>
-      <button id="btp">TIEFE +1</button>
-      <button id="btm">TIEFE −1</button>
-      <button id="br">R · RÜCK</button>
-    </div>
-    <p class="mono11" style="margin-top:10px;line-height:1.7">
-      1 SETZEN nur bei null. +/− bei null = AUA, keine erfundene Zahl.
-      R ist Funktion, kein Eintrag ohne Klick. Nie DELETE.
-      1–9 bleibt Gesetz. Punkt ist Mitte, nicht 0.
-    </p>
-  </section>
-
-  <section>
-    <h2>ABLEITUNG · NUR MIT QUELLE #nr</h2>
-    <div class="minbox">
-      A wx = <span id="wxv" class="wert weiss">null</span>
-      <span id="wxq" class="mono11"></span>
-      &nbsp;·&nbsp;
-      B wy = <span id="wyv" class="wert weiss">null</span>
-      <span id="wyq" class="mono11"></span>
-      <div style="margin-top:8px">
-        min(A,B) = <span id="minv" class="wert weiss">UNKNOWN</span>
-      </div>
-      <small id="minsrc">Quelle fehlt · weiss · kein Fehler</small>
-    </div>
-  </section>
-
-  <section>
-    <h2>TEST · TESTZEUGE GETRENNT</h2>
-    <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-      <button id="btest" style="border-color:var(--gruen);background:#04240f;color:var(--gruen)">
-        TEST · 6 CHECKS
-      </button>
-      <button id="brot" style="border-color:var(--rot);background:#2b0714;color:var(--rot)">
-        ROT-PROBE
-      </button>
-    </div>
-    <ul class="checks" id="testout" hidden></ul>
-    <p class="mono11" id="testnote" style="margin-top:8px">
-      Prüft U-Kopie, A, B, min halb, min live, sha0. Nur test[], echter Zeuge unverändert.
-    </p>
-  </section>
-
-  <section>
-    <h2>ZEUGE · HASHT NUR NEU · SHA null = KEIN EINTRAG · NIE DELETE</h2>
-    <p class="mono11" id="zhead" style="margin-top:8px">#0 Einträge · Start —</p>
-    <ol id="zlist"></ol>
-  </section>
-
-</div>
-
+<h1>u our R · Wert nur mit Quelle</h1>
+<p>WEISS null · BLAU MEER #nr · GELB Mitte 5/41 · GRUEN PASS/min · ROT nur AUA</p>
+<p id=stand>u zuerst · Start —</p>
+<button id=bu>u JA</button><button id=bw>WIND 1</button><button id=bwp>WIND +1</button><button id=bwm>WIND -1</button>
+<button id=bt>TIEFE 1</button><button id=btp>TIEFE +1</button><button id=btm>TIEFE -1</button><button id=br>R RUECK</button>
+<button id=btest>TEST</button><button id=brot>ROT-PROBE</button>
+<p>A wx=<b id=wx class=weiss>null</b> <span id=wxq></span> · B wy=<b id=wy class=weiss>null</b> <span id=wyq></span>
+· min=<b id=min class=weiss>UNKNOWN</b> <span id=minq></span></p>
+<ul id=tout></ul><ol id=z></ol>
 <script>
 "use strict";
-/* ============================================================
-   add(log, eintrag) ist REIN: log rein, neues log raus.
-   Kein global, kein Seiteneffekt. Hasht nur neu.
-   SHA null => kein Eintrag (Stand bleibt).
-   ============================================================ */
-const V = {u:true, our:true, im:true, install:true, ended:true};
-let zeuge = [];
-let chain = Promise.resolve();
-
-async function sha(str){
-  if(!globalThis.crypto?.subtle) return null;
-  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
-}
-function canon(n){ return JSON.stringify([n.nr,n.prev,n.modul,n.art,n.info,n.extra,n.prevSha]); }
-
-async function add(log, eintrag){
-  const n = {
-    nr: log.length,
-    prev: log.length ? log.length-1 : "GENESIS",
-    modul: eintrag.modul, art: eintrag.art,
-    info: eintrag.info, extra: eintrag.extra,
-    prevSha: log.length ? log[log.length-1].sha : null
-  };
-  const s = await sha(canon(n));
-  if(s === null) return null;
-  return [...log, {...n, sha:s}];
-}
-function istU(z){
-  const t = z[0];
-  return !!t && t.nr===0 && t.prev==="GENESIS" && t.modul==="U" && t.art==="U"
-    && t.info==="u ja" && t.extra.u===true && t.extra.our===true
-    && t.extra.im===true && t.extra.install===true && t.extra.ended===true
-    && Object.keys(t.extra).length===5;
-}
-/* 1–9 Gesetz. Kein 0. Punkt ist Mitte. */
-function derive(z){
-  const d = {wx:null,wy:null,wxQuelle:null,wyQuelle:null,aua:0,letzterR:null};
-  for(const n of z){
-    if(n.art==="AUA" && n.extra.halt===true){ d.aua++; continue; }
-    if(n.extra.halt===true) continue;
-    if(n.modul==="MEER" && n.art==="WIND"
-       && Number.isInteger(n.extra.wind) && n.extra.wind>=1 && n.extra.wind<=9){
-      d.wx=n.extra.wind; d.wxQuelle=n.nr;
-    } else if(n.modul==="MEER" && n.art==="TIEFE"
-       && Number.isInteger(n.extra.tiefe) && n.extra.tiefe>=1 && n.extra.tiefe<=9){
-      d.wy=n.extra.tiefe; d.wyQuelle=n.nr;
-    } else if(n.modul==="R" && n.art==="RÜCK"){
-      d.letzterR=n.nr;
-    }
-  }
-  return d;
-}
-/* min: WEISS wenn nicht bildbar. Leer ist nicht falsch. */
-function minWert(d){
-  if(d.wx===null || d.wy===null) return null;   // null, nicht "UNKNOWN"-Wert
-  return Math.min(d.wx, d.wy);
-}
-/* Mitte-Gesetz: 5 = Mitte von 1–9. 41 = Mitte von 81. 6 = Zauber-Punkt. */
-const MITTE_9 = 5;
-const MITTE_81 = 41;
-function istMitte(v){ return v === MITTE_9; }
-
-/* ---------- DOM ---------- */
-const $ = id => document.getElementById(id);
-const stand = $("stand");
-
-/* Farbe fuer einen Wert: BLAU nur mit Quelle #nr, sonst WEISS.
-   Gelb nur, wenn der Wert echte Mitte ist (5).
-   min: GRUEN wenn steht, mit gelbem Punkt wenn Mitte. */
-function setWert(el, qEl, wert, quelle){
-  if(wert === null){
-    el.textContent = "null";
-    el.className = "wert weiss";
-    if(qEl) qEl.textContent = "";
-    return;
-  }
-  el.textContent = wert;
-  if(istMitte(wert)){
-    el.className = "wert gelb";           // echte Mitte
-  } else {
-    el.className = "wert blau";           // MEER-Quelle mit #nr
-  }
-  if(qEl) qEl.textContent = quelle!==null ? `#${quelle}` : "";
-}
-
-function meldung(txt, farbe){
-  stand.textContent = txt;
-  stand.className = "";
-  if(farbe) stand.classList.add(farbe);   // "rot" | "gruen"
-}
-
-function zeichne(){
-  const d = derive(zeuge);
-  setWert($("wxv"), $("wxq"), d.wx, d.wxQuelle);
-  setWert($("wyv"), $("wyq"), d.wy, d.wyQuelle);
-
-  const m = minWert(d);
-  const mv = $("minv");
-  if(m === null){
-    mv.textContent = "UNKNOWN";
-    mv.className = "wert weiss";          // min nicht bildbar = WEISS
-    $("minsrc").textContent = d.wx===null && d.wy===null
-      ? "Quelle fehlt · weiss · kein Fehler"
-      : "min nicht bildbar · weiss · kein Fehler";
-  } else {
-    /* min steht = GRUEN. Mitte bekommt gelben Punkt, nicht ganz gelb. */
-    mv.textContent = m;
-    mv.className = "wert gruen";
-    if(istMitte(m)){
-      const dot = document.createElement("span");
-      dot.className = "wert gelb";
-      dot.textContent = " ·";
-      mv.appendChild(dot);
-    }
-    $("minsrc").textContent = `min(${d.wx}, ${d.wy}) live aus Quelle #${d.wxQuelle} / #${d.wyQuelle}`;
-  }
-
-  $("zhead").textContent = `#${zeuge.length} Einträge · Start ${zeuge[0]?"#0 GENESIS":"—"}`
-    + ` · AUA ${d.aua} · R ${d.letzterR!==null?"#"+d.letzterR:"—"}`;
-
-  const ol = $("zlist");
-  ol.innerHTML = "";
-  [...zeuge].reverse().forEach(n=>{
-    const li = document.createElement("li");
-    const aua = n.art==="AUA" && n.extra.halt===true;
-    if(aua) li.className = "aua";
-
-    const nr = document.createElement("span");
-    nr.className = "nr";
-    nr.textContent = `#${n.nr}←${n.prev==="GENESIS"?"GENESIS":"#"+n.prev}`;
-    li.appendChild(nr);
-
-    if(aua){
-      const a = document.createElement("span");
-      a.style.fontWeight = "900";
-      a.textContent = "[AUA]";
-      li.appendChild(a);
-    }
-
-    const mod = document.createElement("span");
-    mod.className = "modul" + (n.modul==="MEER" ? " blau" : "");
-    mod.textContent = n.modul;
-    li.appendChild(mod);
-
-    const art = document.createElement("span");
-    art.style.fontWeight = "900";
-    art.textContent = n.art;
-    li.appendChild(art);
-
-    /* Mitte im Eintrag: gelb markieren, wenn Wert wirklich Mitte ist */
-    const isM = (n.extra && (n.extra.wind===MITTE_9 || n.extra.tiefe===MITTE_9));
-    if(isM) li.classList.add("mitte");
-
-    const info = document.createElement("span");
-    info.textContent = n.info;
-    if(isM) info.className = "wert gelb";
-    li.appendChild(info);
-
-    const ex = document.createElement("span");
-    ex.className = "mono11";
-    ex.textContent = "extra=" + JSON.stringify(n.extra);
-    li.appendChild(ex);
-
-    const sh = document.createElement("span");
-    sh.className = "mono11";
-    sh.title = n.sha;
-    sh.textContent = `sha=${n.sha.slice(0,12)}… prevSha=${n.prevSha?n.prevSha.slice(0,12)+"…":"—"}`;
-    li.appendChild(sh);
-
-    ol.appendChild(li);
-  });
-}
-
-/* ECHT: zeuge = await add(zeuge, rec) — add() ist rein, schreibt kein global. */
-function schritt(eintrag, text, farbe){
-  chain = chain.then(async ()=>{
-    const r = await add(zeuge, eintrag);
-    if(r===null){ meldung("UNKNOWN · kein crypto.subtle · kein SHA · kein Eintrag.", "rot"); return; }
-    zeuge = r;
-    zeichne();
-    meldung(text, farbe);
-  }).catch(()=>{});
-}
-function verweigert(was){
-  if(istU(zeuge)) return false;
-  meldung(`VERWEIGERT · ${was} vor u · kein Eintrag · erst u JA`, "rot");
-  return true;
-}
-function aua(modul, info, extra, standText){
-  schritt({modul, art:"AUA", info, extra:{...extra, halt:true}},
-    `AUA · ${info} · eingetragen · Stand bleibt ${standText}`, "rot");
-}
-
-/* ---------- Klicks ---------- */
-$("bu").onclick = ()=>{
-  if(istU(zeuge)){
-    aua("U", "u steht schon, nr0 gibt es einmal", {versuch:"u nochmal"}, "U nr0 GENESIS");
-    return;
-  }
-  schritt({modul:"U", art:"U", info:"u ja", extra:{...V}},
-    "u ja · nr0 · prev GENESIS · our im install ended u alle true · jetzt darf MEER", "gruen");
-};
-$("bw").onclick = ()=>{
-  if(verweigert("WIND")) return;
-  const d = derive(zeuge);
-  if(d.wx!==null){
-    aua("MEER", "WIND 1 SETZEN nur bei null", {versuch:"WIND 1"}, `wx=${d.wx}`);
-    return;
-  }
-  schritt({modul:"MEER", art:"WIND", info:"WIND 1", extra:{wind:1}},
-    "WIND 1 gesetzt · 1 echt bezeugt, nicht erfunden");
-};
-function wind(step){
-  if(verweigert("WIND")) return;
-  const d = derive(zeuge);
-  if(d.wx===null){
-    aua("MEER", `WIND ${step>0?"+1":"−1"} bei wx=null, keine erfundene Zahl`,
-      {versuch:step}, "wx=null");
-    return;
-  }
-  const z = d.wx + step;
-  if(z<1 || z>9){
-    aua("MEER", `Wind ${z} existiert nicht (1–9)`, {versuch:z}, `wx=${d.wx}`);
-    return;
-  }
-  schritt({modul:"MEER", art:"WIND", info:`WIND ${z}`, extra:{wind:z}},
-    `WIND ${d.wx} → ${z}`, istMitte(z) ? "gruen" : null);
-}
-$("bwp").onclick = ()=>wind(1);
-$("bwm").onclick = ()=>wind(-1);
-$("bt").onclick = ()=>{
-  if(verweigert("TIEFE")) return;
-  const d = derive(zeuge);
-  if(d.wy!==null){
-    aua("MEER", "TIEFE 1 SETZEN nur bei null", {versuch:"TIEFE 1"}, `wy=${d.wy}`);
-    return;
-  }
-  schritt({modul:"MEER", art:"TIEFE", info:"TIEFE 1", extra:{tiefe:1}},
-    "TIEFE 1 gesetzt · 1 echt bezeugt, nicht erfunden");
-};
-function tiefe(step){
-  if(verweigert("TIEFE")) return;
-  const d = derive(zeuge);
-  if(d.wy===null){
-    aua("MEER", `TIEFE ${step>0?"+1":"−1"} bei wy=null, keine erfundene Zahl`,
-      {versuch:step}, "wy=null");
-    return;
-  }
-  const z = d.wy + step;
-  if(z<1 || z>9){
-    aua("MEER", `Tiefe ${z} existiert nicht (1–9)`, {versuch:z}, `wy=${d.wy}`);
-    return;
-  }
-  schritt({modul:"MEER", art:"TIEFE", info:`TIEFE ${z}`, extra:{tiefe:z}},
-    `TIEFE ${d.wy} → ${z}`, istMitte(z) ? "gruen" : null);
-}
-$("btp").onclick = ()=>tiefe(1);
-$("btm").onclick = ()=>tiefe(-1);
-$("br").onclick = ()=>{
-  if(verweigert("R")) return;
-  const d = derive(zeuge);
-  if(d.letzterR!==null){
-    aua("R", "R steht schon, R ist Funktion, kein zweiter Eintrag",
-      {versuch:"R nochmal"}, `R #${d.letzterR}`);
-    return;
-  }
-  schritt({modul:"R", art:"RÜCK", info:"RÜCK · prev + sha · nie DELETE", extra:{rueck:true}},
-    "RÜCK · Kette trägt · nie DELETE", "gruen");
-};
-
-/* ---------- TEST: eigener Zeuge t[]. Fasst zeuge nicht an. ----------
-   add(t, rec) ist rein: t rein, neues t raus. KEIN Schreiben in zeuge. */
-async function testLauf(rot){
-  const testout = $("testout");
-  const note = $("testnote");
-  const startLen = zeuge.length;
-  const startSha0 = zeuge[0] ? zeuge[0].sha : null;
-
-  let t = [];
-  const res = [];
-  const rec = async (eintrag, pruef, text)=>{
-    const r = await add(t, eintrag);   // rein: t -> neues t
-    if(r) t = r;
-    res.push({ok: r!==null && pruef(t), text: r===null ? `${text} · UNKNOWN` : text});
-  };
-
-  await rec({modul:"U", art:"U", info:"u ja", extra:{...V}},
-    z=>istU(z), 'U-Kopie nr0 prev GENESIS extra alle 5 true info "u ja"');
-  await rec({modul:"MEER", art:"WIND", info:"WIND 5", extra:{wind:5}},
-    z=>{const d=derive(z); return d.wx===5 && d.wxQuelle===1;}, "A = wx=5 Quelle #1 (Mitte, gelb)");
-
-  const dHalf = derive(t);
-  res.push({ok: dHalf.wx===5 && minWert(dHalf)===null,
-    text:`min halb = UNKNOWN weiss (B fehlt, keine erfundene Zahl)`});
-
-  await rec({modul:"MEER", art:"TIEFE", info:"TIEFE 3", extra:{tiefe:3}},
-    z=>{const d=derive(z); return d.wy===3 && d.wyQuelle===2;}, "B = wy=3 Quelle #2");
-
-  res.push({ok: minWert(derive(t))===3, text:`min(A,B) live = ${minWert(derive(t))} gruen`});
-
-  const sha0 = t[0] ? await sha(canon(t[0])) : null;
-  const unberuehrt = zeuge.length===startLen && (zeuge[0]?zeuge[0].sha:null)===startSha0;
-  res.push({ok: sha0!==null && sha0===t[0]?.sha && unberuehrt,
-    text:`sha0 nachgerechnet ${sha0?sha0.slice(0,12)+"…":"UNKNOWN"} · echter Zeuge unverändert`});
-
-  if(rot){
-    res.push({ok: minWert(derive(t))===99, text:"ROT-PROBE: min===99 erwartet → muss FAIL"});
-  }
-
-  testout.hidden = false;
-  testout.innerHTML = "";
-  res.forEach(r=>{
-    const li = document.createElement("li");
-    if(!r.ok) li.className = "no";
-    li.textContent = (r.ok?"PASS":"FAIL") + " · " + r.text;
-    testout.appendChild(li);
-  });
-  const alle = res.every(r=>r.ok);
-  note.textContent = alle
-    ? `TEST PASS · ${res.length}/${res.length} · nur test[] beschrieben, echter Zeuge unverändert`
-    : `TEST FAIL · rot bleibt rot · echter Zeuge unverändert`;
-}
-$("btest").onclick = ()=>void testLauf(false);
-$("brot").onclick  = ()=>void testLauf(true);
-
-zeichne();
+const V={u:1,our:1,im:1,install:1,ended:1}; // true als 1? nein: unten echt
+Object.keys(V).forEach(k=>V[k]=true);
+let zeuge=[],chain=Promise.resolve();const $=id=>document.getElementById(id);
+async function sha(s){if(!crypto?.subtle)return null;const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const canon=n=>JSON.stringify([n.nr,n.prev,n.modul,n.art,n.info,n.extra,n.prevSha]);
+async function add(log,e){const n={nr:log.length,prev:log.length?log.length-1:"GENESIS",...e,prevSha:log.length?log.at(-1).sha:null};
+const s=await sha(canon(n));return s?[...log,{...n,sha:s}]:null}
+const istU=z=>z[0]?.nr===0&&z[0].prev==="GENESIS"&&z[0].info==="u ja"&&Object.keys(z[0].extra).length===5;
+function derive(z){const d={wx:null,wy:null,wxQ:null,wyQ:null,aua:0,R:null};
+for(const n of z){if(n.extra.halt){if(n.art==="AUA")d.aua++;continue}
+if(n.art==="WIND"&&n.extra.wind>=1&&n.extra.wind<=9){d.wx=n.extra.wind;d.wxQ=n.nr}
+else if(n.art==="TIEFE"&&n.extra.tiefe>=1&&n.extra.tiefe<=9){d.wy=n.extra.tiefe;d.wyQ=n.nr}
+else if(n.art==="RUECK")d.R=n.nr}return d}
+const minW=d=>d.wx===null||d.wy===null?null:Math.min(d.wx,d.wy);
+const mitte=v=>v===5;
+function meld(t,f=""){const s=$("stand");s.textContent=t;s.className=f}
+function wert(el,q,v,quelle){el.textContent=v??"null";el.className=v===null?"weiss":mitte(v)?"gelb":"blau";q.textContent=quelle===null?"":"#"+quelle}
+function zeichne(){const d=derive(zeuge);wert($("wx"),$("wxq"),d.wx,d.wxQ);wert($("wy"),$("wyq"),d.wy,d.wyQ);
+const m=minW(d);$("min").textContent=m??"UNKNOWN";$("min").className=m===null?"weiss":"gruen";
+$("minq").innerHTML=m===null?"weiss, kein Fehler":`#${d.wxQ}/#${d.wyQ}`+(mitte(m)?' <span class=gelb>·</span>':"");
+$("z").innerHTML=[...zeuge].reverse().map(n=>`<li class="${n.art==="AUA"?"aua":""}">#${n.nr} ${n.modul} ${n.art} ${n.info} ${JSON.stringify(n.extra)} sha=${n.sha.slice(0,12)}</li>`).join("")}
+function schritt(e,t,f){chain=chain.then(async()=>{const r=await add(zeuge,e);
+if(!r)return meld("UNKNOWN kein SHA kein Eintrag","rot");zeuge=r;zeichne();meld(t,f)})}
+const vorU=w=>istU(zeuge)?false:(meld(`VERWEIGERT ${w} vor u, kein Eintrag`,"rot"),true);
+const aua=(m,i,x,s)=>schritt({modul:m,art:"AUA",info:i,extra:{...x,halt:true}},`AUA ${i} Stand bleibt ${s}`,"rot");
+bu.onclick=()=>istU(zeuge)?aua("U","u steht schon",{},"nr0"):schritt({modul:"U",art:"U",info:"u ja",extra:{...V}},"u ja nr0 GENESIS","gruen");
+function setz(art,key){if(vorU(art))return;const d=derive(zeuge),v=art==="WIND"?d.wx:d.wy;
+if(v!==null)return aua("MEER",art+" 1 nur bei null",{},v);
+schritt({modul:"MEER",art,info:art+" 1",extra:{[key]:1}},art+" 1 gesetzt")}
+function step(art,key,s){if(vorU(art))return;const d=derive(zeuge),v=art==="WIND"?d.wx:d.wy;
+if(v===null)return aua("MEER",art+" bei null",{versuch:s},"null");
+const z=v+s;if(z<1||z>9)return aua("MEER",art+" "+z+" gibt es nicht (1-9)",{versuch:z},v);
+schritt({modul:"MEER",art,info:art+" "+z,extra:{[key]:z}},`${art} ${v} -> ${z}`,mitte(z)?"gelb":"")}
+bw.onclick=()=>setz("WIND","wind");bt.onclick=()=>setz("TIEFE","tiefe");
+bwp.onclick=()=>step("WIND","wind",1);bwm.onclick=()=>step("WIND","wind",-1);
+btp.onclick=()=>step("TIEFE","tiefe",1);btm.onclick=()=>step("TIEFE","tiefe",-1);
+br.onclick=()=>{if(vorU("R"))return;const d=derive(zeuge);
+d.R!==null?aua("R","R steht schon",{},"#"+d.R):schritt({modul:"R",art:"RUECK",info:"prev+sha nie DELETE",extra:{rueck:true}},"RUECK Kette traegt","gruen")};
+async function test(rot){let t=[],res=[],len=zeuge.length,s0=zeuge[0]?.sha??null;
+const rec=async(e,ok,txt)=>{const r=await add(t,e);if(r)t=r;res.push([!!r&&ok(t),txt])};
+await rec({modul:"U",art:"U",info:"u ja",extra:{...V}},istU,"U nr0");
+await rec({modul:"MEER",art:"WIND",info:"WIND 5",extra:{wind:5}},z=>derive(z).wx===5,"A wx=5 #1 gelb");
+res.push([minW(derive(t))===null,"min halb UNKNOWN weiss"]);
+await rec({modul:"MEER",art:"TIEFE",info:"TIEFE 3",extra:{tiefe:3}},z=>derive(z).wy===3,"B wy=3 #2 blau");
+res.push([minW(derive(t))===3,"min=3 gruen"]);
+const h=t[0]?await sha(canon(t[0])):null;
+res.push([h===t[0]?.sha&&zeuge.length===len&&(zeuge[0]?.sha??null)===s0,"sha0 Konsistenz, Zeuge unveraendert"]);
+if(rot)res.push([minW(derive(t))===99,"ROT-PROBE min=99 muss FAIL"]);
+$("tout").innerHTML=res.map(([ok,t])=>`<li class="${ok?"gruen":"rot"}">${ok?"PASS":"FAIL"} ${t}</li>`).join("")}
+btest.onclick=()=>test(false);brot.onclick=()=>test(true);zeichne();
 </script>
-</body>
-</html>

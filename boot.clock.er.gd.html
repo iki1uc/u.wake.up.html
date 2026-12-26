@@ -1,0 +1,88 @@
+
+
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>boot.clock.er.html — MASTERBOOTBLOCK.BURST.NIBBLER.UEFI.NO.DANGER</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05080a;color:#e8f3e4;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.55;padding:24px 18px;max-width:900px;margin:auto}
+h1{font-size:clamp(26px,7vw,50px);color:#a3e635;margin:8px 0}.name{word-break:break-all;color:#5cf0ff}.dim{color:#93a892}
+section{border:1px solid #243528;background:#0d130e;border-radius:16px;padding:16px;margin-top:16px}
+button{font:inherit;padding:10px 16px;border-radius:999px;border:1px solid #a3e635;background:#16220f;color:#fff;cursor:pointer;margin:5px}
+button[aria-pressed="false"]{opacity:.55}
+.uhr{font-size:clamp(40px,12vw,84px);text-align:center;color:#fff;letter-spacing:2px}
+.feld{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:12px}
+.zelle{aspect-ratio:1;border:1px solid #243528;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#020604;color:#93a892}
+.zelle.an{background:#123d24;outline:2px solid #a3e635;color:#fff}
+pre{white-space:pre-wrap;background:#000;border:1px solid #243528;border-radius:12px;padding:12px;overflow:auto}
+textarea{width:100%;background:#020604;color:#fff;border:1px solid #243528;border-radius:10px;padding:10px;font:inherit;min-height:70px}
+[hidden]{display:none!important}
+</style></head><body>
+<p class="dim">iki1uc · boot.clock.er · Name = Funktion</p>
+<h1>BOOT.CLOCK.ER</h1>
+<p class="name"><b>MASTERBOOTBLOCK.BURST.NIBBLER.UEFI.NO.DANGER</b></p>
+<p>Boot Uhr tickt. Jede Sekunde ein Nibble Burst. UEFI sendet kein Gefahr, Signal HALT, Schreiben NEIN, echte Platte nicht angefasst.</p>
+<button data-t="uhrBox" aria-pressed="true">UHR</button><button data-t="burstBox" aria-pressed="true">BURST</button><button data-t="godotBox" aria-pressed="true">GODOT</button>
+
+<section id="uhrBox"><div class="uhr" id="uhr">--:--:--</div>
+<pre id="boot">BOOT wartet</pre>
+<button id="startBtn">BOOT START</button><button id="haltBtn">HALT</button></section>
+
+<section id="burstBox"><h2>Burst Feld 9 · Nibble Takt</h2><div class="feld" id="feld"></div>
+<pre id="out">Nibbler wartet auf Takt</pre></section>
+
+<section id="godotBox"><h2>Godot + Teleport</h2>
+<button id="godotBtn">GODOT BOOT CLOCK</button><button id="teleBtn">TELEPORT PAKET</button>
+<pre id="godotOut">Godot wartet</pre><label>Teleport Paket</label><textarea id="paket"></textarea></section>
+<p class="dim">Copyright 2026 iki1uc proprietär · HALT = ZIEL · ADD nie DELETE · 81 × 28 = 2268</p>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const NAME="MASTERBOOTBLOCK.BURST.NIBBLER.UEFI.NO.DANGER";
+const PHASE=["UEFI.NO.DANGER","MASTERBOOTBLOCK LESEN","BURST NIBBLER TAKT","ODO SEIN FORM","UDO FIGUR FELD","GODOT WAKE","HALT ZIEL"];
+let takt=0, timer=null, verlauf=[];
+function masterbootblockBurstNibblerUefiNoDanger(text){
+ const bytes=new TextEncoder().encode(text), nibbles=[];
+ for(const b of bytes){ nibbles.push(b>>4); nibbles.push(b&15); }
+ return {name:NAME,uefi:"NO.DANGER",schreiben:false,nibbles};
+}
+function bauFeld(an){ $("feld").innerHTML=""; for(let i=1;i<=9;i++){ const d=document.createElement("div");
+ d.className="zelle"+(i===an?" an":""); d.textContent=i; $("feld").append(d)} }
+function tick(){
+ takt++;
+ const jetzt=new Date(), zeit=jetzt.toLocaleTimeString("de-DE");
+ $("uhr").textContent=zeit;
+ const phase=PHASE[(takt-1)%PHASE.length], feld=((takt-1)%9)+1;
+ const r=masterbootblockBurstNibblerUefiNoDanger(zeit+phase);
+ bauFeld(feld);
+ $("boot").textContent="BOOT TAKT "+takt+"\nPhase: "+phase+"\nUEFI: NO.DANGER · Schreiben NEIN\n"+NAME;
+ $("out").textContent="Takt "+takt+" · Feld "+feld+"/9 · "+phase+"\nNibble Burst: "+r.nibbles.slice(0,18).map(n=>n.toString(16).toUpperCase()).join("")+"\nZeuge hängt an, nichts gelöscht.";
+ verlauf.push(takt+" "+zeit+" "+phase);
+}
+$("startBtn").onclick=()=>{ if(timer) return; tick(); timer=setInterval(tick,1000); $("boot").textContent+="\nBOOT läuft"; };
+$("haltBtn").onclick=()=>{ clearInterval(timer); timer=null; $("boot").textContent="HALT = ZIEL\nUEFI NO.DANGER\nTakt "+takt+" steht, Zeuge bleibt."; };
+$("godotBtn").onclick=()=>{ $("godotOut").textContent=`# boot.clock.er.gd · Copyright 2026 iki1uc proprietär
+extends Node
+const NAME := "${NAME}"
+const UEFI := "NO.DANGER"
+var takt := 0
+func _ready() -> void:
+\tvar t := Timer.new()
+\tt.wait_time = 1.0
+\tt.timeout.connect(_on_takt)
+\tadd_child(t)
+\tt.start()
+\tprint(NAME)
+func _on_takt() -> void:
+\ttakt += 1
+\tprint("BOOT TAKT ", takt, " UEFI ", UEFI, " HALT=ZIEL")
+`; };
+async function hash(s){ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("") }
+$("teleBtn").onclick=async()=>{ const k={v:2,from:"boot.clock.er.html",ziel:"godot",name:NAME,uefi:"NO.DANGER",takt,verlauf:verlauf.slice(-9),halt:"ZIEL",zeit:new Date().toISOString()}; k.sha256=await hash(JSON.stringify(k));
+ $("paket").value="IKI1UC.TELEPORT."+btoa(unescape(encodeURIComponent(JSON.stringify(k)))).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");
+ $("godotOut").textContent=NAME+"\nBOOT CLOCK → TELEPORT Takt "+takt+"\nSHA256 "+k.sha256; };
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ const z=$(b.dataset.t), an=b.getAttribute("aria-pressed")==="true"; b.setAttribute("aria-pressed",String(!an)); z.hidden=an });
+window.masterbootblockBurstNibblerUefiNoDanger=masterbootblockBurstNibblerUefiNoDanger;
+window.IKI1UC_PLUGINS=window.IKI1UC_PLUGINS||{};
+window.IKI1UC_PLUGINS["boot.clock.er.html"]={name:NAME,ast:{type:"Program",body:[{type:"BootClock",name:NAME}]},uefi:"NO.DANGER",halt:"ZIEL"};
+bauFeld(5); $("uhr").textContent=new Date().toLocaleTimeString("de-DE");
+</script></body></html>

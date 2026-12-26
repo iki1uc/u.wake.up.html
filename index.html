@@ -1,579 +1,70 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aufzeichnung mit Bekenner</title>
+
+
+
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>index.html — Übergabe Punkte · Teleport Plug-in Plug-out Exporter</title>
 <style>
-  :root{
-    --paper:#f3eee1; --paper-2:#ebe3cf; --ink:#1a1610; --muted:#6f6450;
-    --line:#cfc3a5; --signal:#bc3a17; --signal-soft:#f6d9cd; --ok:#2e5e3a; --card:#faf6ea;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--paper);color:var(--ink);
-    font-family:Georgia,"Times New Roman",serif}
-  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-  main{max-width:48rem;margin:0 auto;padding:1.5rem 1rem 4rem}
-  .kopf{display:flex;flex-wrap:wrap;gap:.25rem .75rem;align-items:center;
-    border-bottom:2px solid var(--ink);padding-bottom:.75rem;
-    font-family:ui-monospace,monospace;font-size:12px;font-weight:700;
-    text-transform:uppercase;letter-spacing:.12em}
-  .punkt{display:inline-block;width:.625rem;height:.625rem;border-radius:9999px;
-    background:var(--signal)}
-  h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.05;margin:1.5rem 0 0}
-  .lead{margin-top:.75rem;max-width:36rem;font-size:1.125rem;line-height:1.375}
-  section{margin-top:1.5rem;border:1px solid var(--line);border-radius:.75rem;
-    background:var(--card);padding:1rem}
-  section.rahmen{border:2px solid var(--ink)}
-  .label{font-family:ui-monospace,monospace;font-size:11px;font-weight:700;
-    text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0}
-  input{width:100%;min-width:0;border:1px solid var(--line);border-radius:.5rem;
-    background:rgba(255,255,255,.7);padding:.75rem;font-size:1rem;
-    color:var(--ink);font-family:inherit;outline:none}
-  input:focus{border-color:var(--signal);box-shadow:0 0 0 2px var(--signal-soft)}
-  input::placeholder{color:var(--muted)}
-  button{font-family:inherit;font-size:1rem;cursor:pointer}
-  button:disabled{opacity:.5;cursor:default}
-  .btn{border:0;border-radius:.5rem;padding:.75rem 1rem;font-weight:700}
-  .btn-ink{background:var(--ink);color:var(--paper)}
-  .btn-signal{background:var(--signal);color:#fff}
-  .btn-line{background:transparent;border:1px solid var(--line);font-weight:600}
-  .zeile{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.5rem}
-  .name-big{font-family:ui-monospace,monospace;font-weight:700;
-    font-size:clamp(1.25rem,5vw,1.8rem);overflow-wrap:anywhere;word-break:break-all}
-  .raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.5rem}
-  .wahl{border:2px solid var(--line);border-radius:.75rem;background:rgba(255,255,255,.5);
-    padding:.75rem;text-align:left}
-  .wahl[aria-pressed="true"]{border-color:var(--signal);background:var(--signal-soft)}
-  .wahl .gross{display:block;font-size:1.875rem;font-weight:700;line-height:1}
-  .wahl .klein{display:block;margin-top:.375rem;font-size:.875rem;color:var(--muted)}
-  .streifen{display:flex;gap:.25rem;margin-top:.5rem}
-  .streifen i{height:.375rem;flex:1;border-radius:9999px;background:var(--line)}
-  .wahl[aria-pressed="true"] .streifen i{background:var(--signal)}
-  .werte{display:flex;align-items:center;justify-content:space-between;gap:.75rem;
-    padding:.375rem 0;border-bottom:1px solid rgba(207,195,165,.6)}
-  .werte .knopfreihe{display:flex;gap:.375rem;flex-shrink:0}
-  .w3{width:2.75rem;height:2.5rem;border:1px solid var(--line);border-radius:.5rem;
-    background:rgba(255,255,255,.6);color:var(--muted);font-family:ui-monospace,monospace;
-    font-weight:700;font-size:1rem}
-  .w3[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
-  .stufen{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.75rem}
-  .stufe{border:1px solid var(--line);border-radius:9999px;padding:.5rem .875rem;
-    background:rgba(255,255,255,.6);color:var(--muted);font-family:ui-monospace,monospace;
-    font-weight:700;font-size:.875rem}
-  .stufe[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
-  .doppel{display:grid;gap:.5rem;margin-top:.5rem}
-  @media(min-width:640px){
-    .doppel{grid-template-columns:1fr auto 1fr;align-items:center}
-    .pfeil{display:block}
-  }
-  .pfeil{display:none;text-align:center;color:var(--signal);font-weight:700}
-  .meldung{border-radius:.5rem;padding:.625rem .75rem;font-weight:600;margin-top:1rem}
-  .meldung.fehler{background:var(--signal-soft);color:var(--ink)}
-  .meldung.ok{background:var(--paper-2);color:var(--ok);display:flex;gap:.5rem;align-items:flex-start}
-  .karte{margin-top:1.25rem;border:1px solid var(--line);border-radius:.75rem;
-    background:var(--card);padding:1rem}
-  .kopfzeile{display:flex;flex-wrap:wrap;gap:.25rem .75rem;align-items:baseline}
-  .kopfzeile h3{margin:0;font-size:clamp(1.3rem,5vw,1.7rem);line-height:1.25;
-    overflow-wrap:anywhere}
-  .marke{border-radius:9999px;padding:.25rem .625rem;font-family:ui-monospace,monospace;
-    font-size:12px;font-weight:700}
-  .marke.offen{background:var(--signal-soft);color:var(--signal)}
-  .marke.voll{background:var(--ok);color:#fff}
-  .meta{margin-top:.375rem;font-family:ui-monospace,monospace;font-size:12px;
-    text-transform:uppercase;letter-spacing:.025em;color:var(--muted)}
-  .balken{display:flex;gap:.25rem;margin-top:.75rem}
-  .balken i{height:.5rem;flex:1;border-radius:9999px;background:var(--paper-2)}
-  .balken i.an{background:var(--signal)}
-  ol{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-direction:column;gap:.625rem}
-  li.leer{display:flex;gap:.75rem;align-items:center;border:1px dashed var(--line);
-    border-radius:.5rem;padding:.75rem;color:var(--muted);font-size:.875rem}
-  li.voll{border-radius:.5rem;background:rgba(255,255,255,.6);padding:.75rem}
-  li.voll .inhalt{display:flex;gap:.75rem;align-items:flex-start}
-  .nr{font-family:ui-monospace,monospace;font-size:.875rem;font-weight:700;
-    color:var(--signal);flex-shrink:0}
-  .satz{margin:0;line-height:1.375;overflow-wrap:anywhere}
-  .satz b{font-weight:600}
-  .satz .zu{color:var(--signal);font-weight:700;margin:0 .375rem}
-  .wer{font-family:ui-monospace,monospace;font-size:12px;text-transform:uppercase;
-    letter-spacing:.025em;color:var(--muted);margin:.25rem 0 0;overflow-wrap:anywhere}
-  .fuss{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem;
-    font-family:ui-monospace,monospace;font-size:12px;text-transform:uppercase;
-    letter-spacing:.12em;color:var(--muted)}
-  .feld-fehler{margin-top:.5rem;border-radius:.5rem;background:var(--signal-soft);
-    padding:.5rem .75rem;font-size:.875rem;font-weight:600}
-</style>
-</head>
-<body>
-<main>
-  <div class="kopf">
-    <span><span class="punkt"></span> Bereit</span>
-    <span style="color:var(--muted)" id="stand">—</span>
-  </div>
+*{box-sizing:border-box}body{margin:0;background:#f3eee1;color:#1a1610;font-family:Georgia,serif;line-height:1.5;padding:24px 16px;max-width:820px;margin:auto}
+h1{font-size:clamp(30px,8vw,52px);line-height:1.05;margin:8px 0}.mono{font-family:ui-monospace,monospace}.dim{color:#6f6450}
+section{border:1px solid #cfc3a5;background:#faf6ea;border-radius:12px;padding:16px;margin-top:16px}
+label{display:block;font-family:ui-monospace,monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#6f6450;margin-top:10px}
+input,textarea,select{width:100%;border:1px solid #cfc3a5;border-radius:8px;background:#fff;padding:10px;font:inherit;margin-top:4px}
+textarea{min-height:80px}button{font:inherit;padding:10px 16px;border-radius:8px;border:1px solid #1a1610;background:#1a1610;color:#f3eee1;cursor:pointer;margin:5px;font-weight:700}
+button.line{background:transparent;color:#1a1610}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.punkt{border:2px solid #cfc3a5;border-radius:12px;padding:12px;background:#fff;cursor:pointer;text-align:left;color:#1a1610}
+.punkt b{display:block;font-family:ui-monospace,monospace;word-break:break-all}.punkt small{color:#6f6450}
+.punkt[aria-pressed="true"]{border-color:#bc3a17;background:#f6d9cd}
+pre{white-space:pre-wrap;background:#fff;border:1px solid #cfc3a5;border-radius:12px;padding:12px;overflow:auto;font-family:ui-monospace,monospace;font-size:13px}
+</style></head><body>
+<p class="mono dim">Bereit · Agent seitig · Godot GPU löst</p>
+<h1>Index<br>Übergabe Punkte</h1>
+<p><b>Alles kleiner.</b> Index macht nichts gross. Index übergibt nur: <b>Teleport Plug-in → Plug-out → Exporter.</b> Agent trägt, Godot GPU rechnet und zeigt.</p>
 
-  <h1>Aufzeichnung<br>mit Bekenner</h1>
-  <p class="lead"><strong>3-Zeiler oder 9-Zeiler.</strong> Jede Zeile:
-    <strong>Ursache → Wirkung.</strong> Ein Bekenner schreibt eine Zeile. Dann der
-    nächste. Bis voll.</p>
+<section><h2>Übergabe Punkte</h2><div class="grid" id="punkte"></div></section>
 
-  <!-- Fall 4–6: Erster Name -->
-  <section aria-label="Erster Name">
-    <p class="label">Erster Name · nur der darf umgeformt werden</p>
-    <div id="fn-ansicht" class="zeile">
-      <span class="name-big" id="fn-wert">u.wake.up.html</span>
-      <button type="button" class="btn btn-line" id="fn-um">Umformen</button>
-    </div>
-    <div id="fn-form" style="display:none;margin-top:.5rem">
-      <div class="zeile">
-        <input id="fn-input" maxlength="120" aria-label="Erster Name"
-               style="flex:1;font-family:ui-monospace,monospace">
-        <button type="button" class="btn btn-ink" id="fn-save">Speichern</button>
-        <button type="button" class="btn btn-line" id="fn-abbr">Abbrechen</button>
-      </div>
-      <p class="feld-fehler" id="fn-fehler" style="display:none"></p>
-    </div>
-    <p style="margin:.5rem 0 0;font-size:.875rem;color:var(--muted)">
-      Alles danach wird aufgezeichnet und bleibt stehen. Nicht löschen, nicht umschreiben.</p>
-  </section>
+<section><h2>Teleport Plug-in / Plug-out</h2>
+<label>Plug-in rein, Paket oder Wort</label><textarea id="rein" placeholder="IKI1UC.TELEPORT.… oder Bedarf Wort"></textarea>
+<label>Ziel</label><select id="ziel"><option>godot</option><option>agent</option><option>exporter</option></select>
+<button id="plugIn">PLUG-IN</button><button id="plugOut" class="line">PLUG-OUT</button><button id="exportBtn">EXPORTER</button>
+<pre id="out">Index wartet. Übergabe Punkt wählen.</pre>
+<label>Exporter raus</label><textarea id="raus"></textarea></section>
 
-  <!-- Fall 7–13: Neue Aufzeichnung -->
-  <section class="rahmen" aria-label="Neue Aufzeichnung">
-    <h2 style="margin:0;font-size:1.5rem">Neue Aufzeichnung</h2>
-
-    <div style="margin-top:1rem">
-      <label class="label" for="rec-name">1 · Name</label>
-      <input id="rec-name" maxlength="120" placeholder="z. B. qi wake.up" style="margin-top:.375rem">
-    </div>
-
-    <div style="margin-top:1.25rem">
-      <p class="label">2 · Wie viele Zeilen?</p>
-      <div class="raster" id="ziel-raster"></div>
-    </div>
-
-    <div style="margin-top:1.25rem">
-      <label class="label" for="bek-name">3 · Bekenner (dein Name)</label>
-      <input id="bek-name" maxlength="80" placeholder="Wer bekennt Zeile 1?" style="margin-top:.375rem">
-    </div>
-
-    <div style="margin-top:1rem">
-      <p class="label">Zeile 1 · Ursache → Wirkung</p>
-      <div class="doppel">
-        <input id="z1-u" maxlength="280" placeholder="Ursache …" aria-label="Zeile 1 Ursache">
-        <span class="pfeil">→</span>
-        <input id="z1-w" maxlength="280" placeholder="→ Wirkung …" aria-label="Zeile 1 Wirkung">
-      </div>
-    </div>
-
-    <div style="margin-top:1.25rem;border-top:1px solid var(--line);padding-top:.75rem">
-      <p class="label">4 · Wake-Wert und Nutz-Spektrum · je 3, 6 oder 9</p>
-      <div id="werte-liste"></div>
-      <div class="stufen">
-        <span class="label">Stufe</span>
-        <div id="stufe-reihe" style="display:flex;gap:.5rem"></div>
-      </div>
-    </div>
-
-    <p class="meldung fehler" id="rec-fehler" style="display:none" role="alert"></p>
-    <p class="meldung ok" id="rec-ok" style="display:none" role="status">
-      <span>✓</span><span id="rec-ok-text"></span></p>
-
-    <button type="button" class="btn btn-signal" id="rec-save"
-            style="margin-top:1rem;width:100%;padding:1rem;font-size:1.125rem">
-      + <span id="rec-save-text">3-Zeiler aufzeichnen</span></button>
-  </section>
-
-  <h2 style="margin:2.5rem 0 0;font-size:1.5rem">Aufgezeichnet</h2>
-  <p class="mono" id="laden" style="margin-top:1rem;font-size:.875rem;color:var(--muted)">Lädt …</p>
-
-  <div id="ladefehler" class="karte" style="display:none;border-color:var(--signal)">
-    <p id="ladefehler-text" style="margin:0;font-weight:600" role="alert"></p>
-    <button type="button" class="btn btn-ink" id="nochmal" style="margin-top:.75rem">↻ Nochmal laden</button>
-  </div>
-
-  <p id="leer" style="display:none;margin-top:1rem;border:1px dashed var(--line);
-     border-radius:.75rem;background:var(--card);padding:1.25rem;font-size:1.125rem">
-    Noch keine Aufzeichnung. Die erste fehlt — oben Zeile 1 schreiben.</p>
-
-  <div id="liste" style="margin-top:1rem;display:flex;flex-direction:column;gap:1.25rem"></div>
-
-  <p class="fuss">ADD nie DELETE · Leer = offen, nicht raten · 81 × 28 = 2268</p>
-</main>
-
+<p class="mono dim">ADD nie DELETE · HALT = ZIEL · 81 × 28 = 2268 · Copyright 2026 iki1uc proprietär</p>
 <script>
 "use strict";
-
-/* ---------- Konstanten: Fälle, Regeln, 2268 ---------- */
-const ZIELE   = [3, 9];
-const WERTE   = [3, 6, 9];
-const STUFEN  = ["neu", "neu.er", "neusten"];
-const PRO_SCHICHT = 81;
-const SCHICHTEN   = 28;
-const GESAMT      = PRO_SCHICHT * SCHICHTEN; // 2268
-
-/* ---------- API: reiner fetch auf actions ---------- */
-const BASIS = document.baseURI;
-
-async function aktion(name, args) {
-  const antwort = await fetch(new URL("actions", BASIS).href, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ action: name, args: args ?? {} })
-  });
-  const daten = await antwort.json().catch(() => null);
-  if (!antwort.ok) {
-    const fehler = new Error(daten?.error?.message || `${name} fehlgeschlagen (${antwort.status})`);
-    fehler.status = antwort.status;
-    throw fehler;
-  }
-  return daten?.data;
-}
-
-const getState      = () => aktion("records.get", { collection: "state", id: "app" });
-const setFirstName  = (name) => aktion("records.put", { collection: "state", id: "app", record: { firstName: name } });
-const addRecording  = (rec)  => aktion("records.create", { collection: "recordings", record: rec });
-const addBekenner   = (b)    => aktion("records.create", { collection: "bekenner", record: b });
-
-/* ---------- Fehlertext (Fall 2/13) ---------- */
-function fehlerText(e) {
-  if (e && e.status === 409) return "Platz voll. Erst aufräumen, dann weiter.";
-  return (e && e.message) || "Hat nicht geklappt. Nochmal versuchen.";
-}
-
-/* ---------- Datum + 2268 (Fall 23) ---------- */
-function datum(iso) {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? "" :
-    d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
-}
-function platzVon(id) {
-  const n = (Number(id) - 1) % GESAMT + 1;
-  return { p: n, feld: (n - 1) % PRO_SCHICHT + 1, schicht: Math.floor((n - 1) / PRO_SCHICHT) + 1 };
-}
-
-/* ---------- Zustand ---------- */
-let zustand = null;      // { firstName, recordings: [...] }
-let ziel = 3;            // Fall 2: 3 oder 9
-let werte = { wake: null, nutz: null, mess: null, ausleb: null }; // Fall 10
-let stufe = "neu";
-
-/* ---------- Aufbau der Auswahlflächen ---------- */
-function baueZielRaster() {
-  const r = document.getElementById("ziel-raster");
-  r.innerHTML = "";
-  for (const n of ZIELE) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "wahl";
-    b.setAttribute("aria-pressed", String(ziel === n));
-    b.innerHTML = `<span class="gross">${n}-Zeiler</span>
-      <span class="klein">${n} Zeilen Ursache → Wirkung</span>
-      <span class="streifen">${"<i></i>".repeat(n)}</span>`;
-    b.addEventListener("click", () => {
-      ziel = n;
-      baueZielRaster();
-      document.getElementById("rec-save-text").textContent = `${n}-Zeiler aufzeichnen`;
-    });
-    r.appendChild(b);
-  }
-}
-
-function baueWerte() {
-  const liste = document.getElementById("werte-liste");
-  liste.innerHTML = "";
-  for (const [key, label] of [["wake","Wake"],["nutz","Nutzbar"],["mess","Messbar"],["ausleb","Auslebbar"]]) {
-    const zeile = document.createElement("div");
-    zeile.className = "werte";
-    const l = document.createElement("span");
-    l.className = "label";
-    l.textContent = label;
-    const reihe = document.createElement("div");
-    reihe.className = "knopfreihe";
-    reihe.setAttribute("role", "group");
-    reihe.setAttribute("aria-label", label);
-    for (const w of WERTE) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "w3";
-      b.textContent = String(w);
-      b.setAttribute("aria-pressed", String(werte[key] === w));
-      b.addEventListener("click", () => { werte[key] = w; baueWerte(); });
-      reihe.appendChild(b);
-    }
-    zeile.append(l, reihe);
-    liste.appendChild(zeile);
-  }
-}
-
-function baueStufen() {
-  const r = document.getElementById("stufe-reihe");
-  r.innerHTML = "";
-  for (const s of STUFEN) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "stufe";
-    b.textContent = s;
-    b.setAttribute("aria-pressed", String(stufe === s));
-    b.addEventListener("click", () => { stufe = s; baueStufen(); });
-    r.appendChild(b);
-  }
-}
-
-/* ---------- Erster Name (Fall 4–6) ---------- */
-function zeigeErstenNamen() {
-  document.getElementById("fn-wert").textContent = zustand?.firstName ?? "u.wake.up.html";
-  document.getElementById("fn-ansicht").style.display = "flex";
-  document.getElementById("fn-form").style.display = "none";
-  document.getElementById("fn-fehler").style.display = "none";
-}
-document.getElementById("fn-um").addEventListener("click", () => {
-  document.getElementById("fn-input").value = zustand?.firstName ?? "";
-  document.getElementById("fn-ansicht").style.display = "none";
-  document.getElementById("fn-form").style.display = "block";
-});
-document.getElementById("fn-abbr").addEventListener("click", zeigeErstenNamen);
-document.getElementById("fn-save").addEventListener("click", async () => {
-  const name = document.getElementById("fn-input").value.trim();
-  const fehler = document.getElementById("fn-fehler");
-  if (!name) { fehler.textContent = "Name fehlt."; fehler.style.display = "block"; return; }
-  try {
-    await setFirstName(name);
-    zustand.firstName = name;
-    zeigeErstenNamen();
-  } catch (e) {
-    fehler.textContent = fehlerText(e);
-    fehler.style.display = "block";
-  }
-});
-
-/* ---------- Neue Aufzeichnung (Fall 7–13) ---------- */
-document.getElementById("rec-save").addEventListener("click", async () => {
-  const fehler = document.getElementById("rec-fehler");
-  const ok = document.getElementById("rec-ok");
-  const knopf = document.getElementById("rec-save");
-  fehler.style.display = "none";
-  ok.style.display = "none";
-
-  const name    = document.getElementById("rec-name").value.trim();
-  const bekenner= document.getElementById("bek-name").value.trim();
-  const u       = document.getElementById("z1-u").value.trim();
-  const w       = document.getElementById("z1-w").value.trim();
-
-  if (!name)     return zeigeRecFehler("1 fehlt: Name der Aufzeichnung.");
-  if (!bekenner) return zeigeRecFehler("Bekenner-Name fehlt. Mit Bekenner, ab jetzt.");
-  if (!u || !w)  return zeigeRecFehler("Zeile 1 fehlt: Ursache → Wirkung.");
-  if (werte.wake === null || werte.nutz === null || werte.mess === null || werte.ausleb === null)
-    return zeigeRecFehler("Wake / Nutz / Mess / Ausleb: je 3, 6 oder 9 antippen.");
-
-  knopf.disabled = true;
-  document.getElementById("rec-save-text").textContent = "Zeichnet auf …";
-  try {
-    await addRecording({
-      name, wake: werte.wake, nutz: werte.nutz, mess: werte.mess, ausleb: werte.ausleb,
-      stufe, zeilenZiel: ziel, bekennerName: bekenner, ursache: u, wirkung: w
-    });
-    document.getElementById("rec-name").value = "";
-    document.getElementById("bek-name").value = "";
-    document.getElementById("z1-u").value = "";
-    document.getElementById("z1-w").value = "";
-    werte = { wake: null, nutz: null, mess: null, ausleb: null };
-    baueWerte();
-    document.getElementById("rec-ok-text").textContent =
-      `Aufgezeichnet. Zeile 1 von ${ziel} steht. Bekenner können jetzt mitmachen.`;
-    ok.style.display = "flex";
-    await laden();
-  } catch (e) {
-    zeigeRecFehler(fehlerText(e));
-  } finally {
-    knopf.disabled = false;
-    document.getElementById("rec-save-text").textContent = `${ziel}-Zeiler aufzeichnen`;
-  }
-
-  function zeigeRecFehler(text) {
-    fehler.textContent = text;
-    fehler.style.display = "block";
-  }
-});
-
-/* ---------- Bekenner mitmachen (Fall 14–19) ---------- */
-function baueBekennerFormular(rec, nachErfolg) {
-  const zeileNr = rec.bekenner.length + 1;
-  if (rec.bekenner.length >= rec.zeilenZiel) {
-    const p = document.createElement("p");
-    p.className = "meldung ok";
-    p.style.marginTop = "1rem";
-    p.innerHTML = `<span>✓</span><span>Voll — ${rec.zeilenZiel}/${rec.zeilenZiel} Zeilen. Fertig.</span>`;
-    return p;
-  }
-
-  const huelle = document.createElement("div");
-  huelle.style.cssText =
-    "margin-top:1rem;border:2px solid var(--signal);border-radius:.5rem;background:rgba(255,255,255,.5);padding:1rem";
-
-  const start = document.createElement("button");
-  start.type = "button";
-  start.className = "btn btn-signal";
-  start.style.cssText = "width:100%;padding:.875rem;display:flex;gap:.5rem;justify-content:center";
-  start.textContent = `✎ Als Bekenner mitmachen — Zeile ${zeileNr} schreiben`;
-  huelle.appendChild(start);
-
-  const form = document.createElement("div");
-  form.style.display = "none";
-  form.innerHTML = `
-    <div>
-      <label class="label" for="bk-name-${rec.id}">Bekenner-Name</label>
-      <input id="bk-name-${rec.id}" maxlength="80" placeholder="Dein Name" style="margin-top:.375rem">
-    </div>
-    <div style="margin-top:.75rem">
-      <p class="label">Zeile ${zeileNr} · Ursache → Wirkung</p>
-      <div class="doppel">
-        <input class="bk-u" maxlength="280" placeholder="Ursache …" aria-label="Zeile ${zeileNr} Ursache">
-        <span class="pfeil">→</span>
-        <input class="bk-w" maxlength="280" placeholder="→ Wirkung …" aria-label="Zeile ${zeileNr} Wirkung">
-      </div>
-    </div>
-    <p class="feld-fehler bk-fehler" style="display:none" role="alert"></p>
-    <div style="display:flex;gap:.5rem;margin-top:.75rem">
-      <button type="button" class="btn btn-ink bk-save" style="flex:1">Zeile ${zeileNr} aufzeichnen</button>
-      <button type="button" class="btn btn-line bk-abbr">Abbrechen</button>
-    </div>`;
-  huelle.appendChild(form);
-
-  const nameIn = form.querySelector(`#bk-name-${rec.id}`);
-  const uIn = form.querySelector(".bk-u");
-  const wIn = form.querySelector(".bk-w");
-  const fehler = form.querySelector(".bk-fehler");
-  const save = form.querySelector(".bk-save");
-
-  start.addEventListener("click", () => {
-    start.style.display = "none";
-    form.style.display = "block";
-  });
-  form.querySelector(".bk-abbr").addEventListener("click", () => {
-    form.style.display = "none";
-    start.style.display = "flex";
-  });
-  save.addEventListener("click", async () => {
-    fehler.style.display = "none";
-    if (!nameIn.value.trim()) return zeige("Dein Bekenner-Name fehlt.");
-    if (!uIn.value.trim() || !wIn.value.trim()) return zeige("Ursache und Wirkung fehlen noch.");
-    save.disabled = true;
-    save.textContent = "Zeichnet auf …";
-    try {
-      await addBekenner({
-        recordingId: rec.id, name: nameIn.value.trim(),
-        ursache: uIn.value.trim(), wirkung: wIn.value.trim()
-      });
-      nachErfolg();
-    } catch (e) {
-      zeige(fehlerText(e));
-      save.disabled = false;
-      save.textContent = `Zeile ${zeileNr} aufzeichnen`;
-    }
-  });
-  function zeige(t) { fehler.textContent = t; fehler.style.display = "block"; }
-
-  return huelle;
-}
-
-/* ---------- Liste (Fall 20–24) ---------- */
-function baueListe() {
-  const liste = document.getElementById("liste");
-  liste.innerHTML = "";
-  const recordings = zustand?.recordings ?? [];
-
-  document.getElementById("stand").textContent =
-    `${recordings.length} Aufzeichnung${recordings.length === 1 ? "" : "en"} · ` +
-    `${recordings.reduce((s, r) => s + r.bekenner.length, 0)} Bekenner · ` +
-    `${recordings.reduce((s, r) => s + Math.max(0, r.zeilenZiel - r.bekenner.length), 0)} Zeilen offen`;
-
-  for (const rec of recordings) {
-    const platz = platzVon(rec.id);
-    const voll = rec.bekenner.length >= rec.zeilenZiel;
-
-    const karte = document.createElement("article");
-    karte.className = "karte";
-
-    const kopf = document.createElement("div");
-    kopf.className = "kopfzeile";
-    const h3 = document.createElement("h3");
-    h3.textContent = rec.name;
-    const marke = document.createElement("span");
-    marke.className = "marke " + (voll ? "voll" : "offen");
-    marke.textContent = `${rec.zeilenZiel}-Zeiler · ${rec.bekenner.length}/${rec.zeilenZiel}`;
-    kopf.append(h3, marke);
-
-    const meta = document.createElement("p");
-    meta.className = "meta";
-    meta.innerHTML =
-      `Wake ${rec.wake} · Nutz ${rec.nutz} · Mess ${rec.mess} · Ausleb ${rec.ausleb} · ` +
-      `${rec.stufe} · ${datum(rec.createdAt)}<br>` +
-      `Platz ${platz.p}/${GESAMT} · Feld ${platz.feld}/${PRO_SCHICHT} · Schicht ${platz.schicht}/${SCHICHTEN}`;
-
-    const balken = document.createElement("div");
-    balken.className = "balken";
-    for (let i = 0; i < rec.zeilenZiel; i++) {
-      const i2 = document.createElement("i");
-      if (i < rec.bekenner.length) i2.className = "an";
-      balken.appendChild(i2);
-    }
-
-    const ol = document.createElement("ol");
-    for (let i = 0; i < rec.zeilenZiel; i++) {
-      const b = rec.bekenner[i];
-      const li = document.createElement("li");
-      if (!b) {
-        li.className = "leer";
-        li.innerHTML = `<span class="nr">${String(i + 1).padStart(2, "0")}</span>
-          <span>offen — Bekenner fehlt</span>`;
-      } else {
-        li.className = "voll";
-        li.innerHTML = `<div class="inhalt">
-          <span class="nr">${String(i + 1).padStart(2, "0")}</span>
-          <div style="min-width:0;flex:1">
-            <p class="satz"><b>${escapeHtml(b.ursache)}</b>
-              <span class="zu">→</span><b>${escapeHtml(b.wirkung)}</b></p>
-            <p class="wer">Bekenner: ${escapeHtml(b.name)} · ${datum(b.createdAt)}</p>
-          </div></div>`;
-      }
-      ol.appendChild(li);
-    }
-
-    karte.append(kopf, meta, balken, ol, baueBekennerFormular(rec, laden));
-    liste.appendChild(karte);
-  }
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-
-/* ---------- Laden (Fall 1–3) ---------- */
-async function laden() {
-  const ladefehler = document.getElementById("ladefehler");
-  const leer = document.getElementById("leer");
-  document.getElementById("laden").style.display = "block";
-  ladefehler.style.display = "none";
-  leer.style.display = "none";
-  try {
-    zustand = await getState();
-    document.getElementById("laden").style.display = "none";
-    zeigeErstenNamen();
-    if (!zustand.recordings || zustand.recordings.length === 0) leer.style.display = "block";
-    baueListe();
-  } catch (e) {
-    document.getElementById("laden").style.display = "none";
-    document.getElementById("ladefehler-text").textContent = fehlerText(e);
-    ladefehler.style.display = "block";
-  }
-}
-document.getElementById("nochmal").addEventListener("click", laden);
-
-/* ---------- Start ---------- */
-baueZielRaster();
-baueWerte();
-baueStufen();
-laden();
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);
+const PUNKTE=[
+["id.html","ID"],["index.html","INDEX Übergabe"],["main.html","TELEPORT"],["u.wake.up.html","WAKE"],
+["u.wake.up.add.html","LEBEN ADD"],["anker.back.html","ANKER"],["zoom.end.html","ZOOM"],
+["use.plug.in.html","PLUG-IN"],["u.sein.html","SEIN sein()"],["u.rec.html","BEKENNER REC"],
+["boot.clock.er.gd.html","BOOT CLOCK GODOT"],["MASTERBOOTBLOCK.BURST.NIBBLER.UEFI.NO.DANGER","UEFI NO.DANGER"]];
+let punkt="main.html", verlauf=[];
+function bau(){ $("punkte").innerHTML=""; for(const [file,name] of PUNKTE){ const b=document.createElement("button");
+ b.className="punkt"; b.setAttribute("aria-pressed",String(punkt===file));
+ b.innerHTML="<b>"+file+"</b><small>"+name+"</small>";
+ b.onclick=()=>{punkt=file;bau();zeige("Übergabe Punkt: "+file+" · "+name+"\nAgent trägt, Godot GPU löst, Index übergibt nur.")};
+ $("punkte").append(b)} }
+function zeige(t){ $("out").textContent=t; }
+async function hash(s){ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("") }
+function packen(obj){ return "IKI1UC.TELEPORT."+btoa(unescape(encodeURIComponent(JSON.stringify(obj))))
+ .replaceAll("+","-").replaceAll("/","_").replaceAll("=","") }
+function entpacken(s){ s=s.trim(); if(!s.startsWith("IKI1UC.TELEPORT.")) return {wort:s};
+ let b=s.slice(16).replaceAll("-","+").replaceAll("_","/"); while(b.length%4) b+="=";
+ return JSON.parse(decodeURIComponent(escape(atob(b)))) }
+$("plugIn").onclick=()=>{ try{ const d=entpacken($("rein").value||punkt);
+ zeige("PLUG-IN rein\nPunkt: "+punkt+"\n"+JSON.stringify(d,null,2)+"\nAgent nimmt, Godot GPU löst.");
+ verlauf.push("PLUG-IN "+punkt); }catch(e){ zeige("Plug-in Fehler: "+e.message) } };
+$("plugOut").onclick=async()=>{ const k={v:2,from:"index.html",punkt,ziel:$("ziel").value,
+ bedarf:$("rein").value.trim()||punkt,agent:"traegt",gpu:"godot loest",halt:"ZIEL",zeit:new Date().toISOString()};
+ k.sha256=await hash(JSON.stringify(k)); $("raus").value=packen(k);
+ zeige("PLUG-OUT raus\nPunkt: "+punkt+" → Ziel: "+k.ziel+"\nSHA256 "+k.sha256); verlauf.push("PLUG-OUT "+punkt); };
+$("exportBtn").onclick=()=>{ const k={exporter:"index.html",punkt,ziel:$("ziel").value,verlauf,
+ dateien:PUNKTE.map(p=>p[0]),regel:"ADD nie DELETE",halt:"ZIEL"};
+ $("raus").value=JSON.stringify(k,null,2);
+ zeige("EXPORTER raus\n"+PUNKTE.length+" Übergabe Punkte\nVerlauf "+verlauf.length+" Einträge, nichts gelöscht."); };
+window.IKI1UC_INDEX={punkte:PUNKTE,plugIn:()=>$("plugIn").click(),plugOut:()=>$("plugOut").click()};
+bau();
+</script></body></html>

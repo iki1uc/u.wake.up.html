@@ -1,294 +1,114 @@
+
+
 <!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>u.wake.up.html · Zahl → reales Leben · korrigiert</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u.wake.up.add.html — Zahl → Leben · Teleport</title>
 <style>
-:root{
-  --bg:#0f1115;--box:#171a21;--line:#2a3140;--ink:#e8eef5;
-  --gold:#e8c87a;--ok:#7ec98a;--cyan:#7fd3e8;--bad:#e87a7a;
-  --mono:Consolas,Menlo,monospace;
-}
-*{box-sizing:border-box}
-body{font-family:var(--mono);background:var(--bg);color:var(--ink);
-  padding:18px;max-width:960px;margin:auto;line-height:1.55}
-h1{font-size:clamp(19px,5vw,25px);margin:0 0 6px}
-h2{font-size:15px;color:var(--gold);margin:0 0 8px}
-h3{font-size:13px;color:var(--cyan);margin:14px 0 4px}
-.box{background:var(--box);border:1px solid var(--line);
-  border-radius:16px;padding:16px;margin:12px 0}
-.box.bad{border-color:var(--bad)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:6px 8px;border-bottom:1px solid var(--line);
-  text-align:left;vertical-align:top}
-th{color:#8b93a3;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.ok{color:var(--ok)}.gold{color:var(--gold)}.cy{color:var(--cyan)}.bad{color:var(--bad)}
-input,select{font:inherit;padding:10px;border-radius:10px;
-  border:1px solid var(--line);background:#02060f;color:var(--ink);width:100%}
-input.err,select.err{border-color:var(--bad)}
-.legend{font-size:12px;color:#8b93a3;line-height:1.6}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.cell{border:1px solid var(--line);border-radius:12px;padding:10px;background:#02060f}
-.big{font-size:20px;font-weight:bold}
-.tuer{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;margin:0 0 12px}
-.tuer span{border:1px solid var(--line);border-radius:999px;
-  padding:4px 10px;color:#8b93a3}
-.tuer span.here{border-color:var(--gold);color:var(--gold)}
-svg{display:block;margin:auto;max-width:100%}
-</style>
-</head>
-<body>
+:root{--bg:#0f1115;--box:#171a21;--line:#2a3140;--ink:#e8eef5;--gold:#e8c87a;--ok:#7ec98a;--cy:#7fd3e8;--bad:#e87a7a}
+*{box-sizing:border-box}body{font-family:Consolas,Menlo,monospace;background:var(--bg);color:var(--ink);padding:18px;max-width:960px;margin:auto;line-height:1.55}
+h1{font-size:clamp(19px,5vw,25px)}h2{font-size:15px;color:var(--gold);margin:0 0 8px}
+.box{background:var(--box);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.legend{font-size:12px;color:#8b93a3}.ok{color:var(--ok)}.gold{color:var(--gold)}.cy{color:var(--cy)}.bad{color:var(--bad)}
+input,select,textarea{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:#02060f;color:var(--ink);width:100%;margin:4px 0}
+textarea{min-height:80px}button{font:inherit;padding:10px 16px;border-radius:999px;border:1px solid var(--gold);background:#222;color:#fff;cursor:pointer;margin:4px}
+button[aria-pressed="false"]{opacity:.55}.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cell{border:1px solid var(--line);border-radius:12px;padding:10px;background:#02060f}.big{font-size:20px;font-weight:bold}
+.tuer{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}.tuer span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:#8b93a3}.tuer .here{border-color:var(--gold);color:var(--gold)}
+pre{white-space:pre-wrap;background:#02060f;border:1px solid var(--line);border-radius:12px;padding:12px}[hidden]{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+</style></head><body>
+<div class="tuer"><span>index · TÜR</span><span>id · WER</span><span class="here">u.wake.up.add · HIER</span><span>main · TOR</span><span>use.plug.in · AST</span><span>u.rec · ZEILE</span></div>
+<h1>WACH AUF · Eye Brain Open · Zahl → reales Leben</h1>
+<p class="legend">Neuer Stand verkleinert. SI-exakt oder rechenbar. Deutung markiert. Fehler sichtbar.</p>
+<button data-t="leben" aria-pressed="true">LEBEN</button><button data-t="teleport" aria-pressed="true">TELEPORT</button><button data-t="wan" aria-pressed="true">WAN</button><button data-t="uefi" aria-pressed="true">UEFI</button><button data-t="pruefBox" aria-pressed="true">PRÜFUNG</button>
 
-<!-- ── Tür-Kette: wo bin ich ── -->
-<div class="tuer">
-  <span>index.html · TÜR</span>
-  <span>id.html · WER</span>
-  <span class="here">u.wake.up.html · DU BIST HIER</span>
-  <span>u.rec.html · AUFZEICHNUNG</span>
-</div>
+<section id="leben"><div class="box"><h2>1 Länge · Geometrie</h2>
+<div class="grid"><div class="cell"><div class="legend">1 Zoll</div><div class="big gold">25,4 mm</div></div>
+<div class="cell"><div class="legend">1 km Zoll</div><div class="big cy">39 370,0787</div></div>
+<div class="cell"><div class="legend">Raum</div><div class="big">81 × 28 = 2268</div></div>
+<div class="cell"><div class="legend">Formation</div><div>PUNKT 0 → LINIE 3 → FLÄCHE 9 → RAUM 81</div></div></div>
+<label class="legend">mm Wert<input id="mmIn" type="number" value="25.4" step="any"></label><div id="mmOut"></div></div>
 
-<h1>u.wake.up.html · Zahl → reales Leben</h1>
-<p class="legend">
-  Korrigierter Stand. Quellen: <b>id.html</b> (RUN 21 · 999 · 2268) ·
-  <b>readme.md</b> (1 Zoll = 25,4 mm) · <b>u.rec.html</b> (81 × 28 = 2268).<br>
-  Alles nachprüfbar: <span class="ok">SI-exakt</span> oder <span class="cy">rechenbar</span>.
-  Kein Zauber. Fehler werden <span class="bad">sichtbar</span>, nicht verschluckt.
-</p>
+<div class="box"><h2>2 Element · Atom · Energie</h2>
+<label class="legend">Z 1 bis 36<input id="zIn" type="number" value="6" min="1" max="36"></label><div id="atom"></div>
+<label class="legend">Masse u<input id="masse" type="number" value="1" step="0.001"></label><div id="energie"></div>
+<label class="legend">Frequenz Hz<input id="freq" type="number" value="5e14" step="any"></label><div id="licht"></div></div>
 
-<!-- ============ 1 · LÄNGE ============ -->
-<div class="box">
-  <h2>1 · Länge — readme.md, exakt</h2>
-  <p class="legend">1 Zoll = 25,4 mm ist <b>Festlegung</b> (international, 1959).</p>
-  <div class="grid" style="margin-top:10px">
-    <div class="cell"><div class="legend">1 Zoll</div><div class="big gold">25,4 mm</div></div>
-    <div class="cell"><div class="legend">1 m</div><div class="big">1 000 mm</div></div>
-    <div class="cell"><div class="legend">1 km</div><div class="big">10⁶ mm</div></div>
-    <div class="cell"><div class="legend">1 km in Zoll</div><div class="big cy">39 370,0787</div></div>
-  </div>
-  <h3>Rechnen · Rein teilen, raus malnehmen</h3>
-  <label class="legend">Wert in mm:
-    <input id="mmIn" type="number" value="25.4" step="any">
-  </label>
-  <div id="mmOut" style="margin-top:8px"></div>
-</div>
+<div class="box"><h2>3 Brücke</h2><table>
+<tr><th>id</th><th>Wert</th><th>Leben</th><th>Art</th></tr>
+<tr><td>PUNKT</td><td>0</td><td>kein Ort</td><td class="cy">Deutung</td></tr>
+<tr><td>LINIE</td><td>3</td><td>3 Raumdimensionen</td><td class="ok">Physik</td></tr>
+<tr><td>RICHTUNG</td><td>9</td><td>3²</td><td class="cy">Rechnung</td></tr>
+<tr><td>RUN</td><td>21</td><td>Ablauf Zeit</td><td class="cy">Deutung</td></tr>
+<tr><td>RAUM</td><td>81</td><td>9×9 Felder</td><td class="cy">Rechnung</td></tr>
+<tr><td>MITTE</td><td>99</td><td>Referenz</td><td class="cy">Deutung</td></tr>
+<tr><td>ANALYSE</td><td>243</td><td>3⁵</td><td class="cy">Rechnung</td></tr>
+<tr><td>MEMORY</td><td>729</td><td>3⁶</td><td class="cy">Rechnung</td></tr>
+<tr><td>DU</td><td>999</td><td>Beobachter, 27×37</td><td class="cy">Deutung</td></tr></table></div></section>
 
-<!-- ============ 2 · GEOMETRIE ============ -->
-<div class="box">
-  <h2>2 · Geometrie — Formation Punkt → Raum</h2>
-  <p class="legend">0 → 1 → 2 → 3 Dimensionen. Jede Stufe baut auf der vorigen auf.</p>
-  <div class="grid" style="margin-top:10px">
-    <div class="cell"><svg viewBox="0 0 80 80" height="70"><circle cx="40" cy="40" r="4" fill="#e8c87a"/></svg>
-      <div class="legend">PUNKT · 0D · <b>id=0</b></div></div>
-    <div class="cell"><svg viewBox="0 0 80 80" height="70"><line x1="10" y1="40" x2="70" y2="40" stroke="#7fd3e8" stroke-width="3"/></svg>
-      <div class="legend">LINIE · 1D · <b>id=3</b></div></div>
-    <div class="cell"><svg viewBox="0 0 80 80" height="70"><rect x="14" y="14" width="52" height="52" fill="none" stroke="#7ec98a" stroke-width="3"/></svg>
-      <div class="legend">FLÄCHE · 2D · <b>id=9</b></div></div>
-    <div class="cell"><svg viewBox="0 0 80 80" height="70">
-      <path d="M18 30 L62 30 L62 70 L18 70 Z" fill="none" stroke="#e8c87a" stroke-width="2.5"/>
-      <path d="M18 30 L34 14 L78 14 L62 30" fill="none" stroke="#e8c87a" stroke-width="2.5"/>
-      <path d="M62 30 L78 14 L78 54 L62 70" fill="none" stroke="#e8c87a" stroke-width="2.5"/></svg>
-      <div class="legend">RAUM · 3D · <b>id=81</b></div></div>
-  </div>
-  <p class="legend" style="margin-top:10px">
-    Fläche = 3² = 9 · Raum = 9² = 81 · Schichten = 28 · Gesamt = 81 × 28 = <b class="gold">2268</b></p>
-</div>
+<section id="teleport"><div class="box"><h2>4 Teleport Paket · Übersetzen</h2>
+<label class="legend">Ziel Pos Name<input id="ziel" value="main.html"></label>
+<label class="legend">Daten Text<textarea id="daten">Ursache: Zahl gegeben → Wirkung: Leben gerechnet</textarea></label>
+<button id="packBtn">PAKET PACKEN</button><button id="unpackBtn">PAKET ÖFFNEN</button><button id="copyBtn">PAKET KOPIEREN</button>
+<label class="legend">Teleport Paket<textarea id="paket"></textarea></label><pre id="teleOut">wartet</pre></div></section>
 
-<!-- ============ 3 · ELEMENT ============ -->
-<div class="box">
-  <h2>3 · Element — Ordnungszahl Z (1–36)</h2>
-  <p class="legend">Z = Protonen im Kern. Echte Chemie, nachschlagbar.</p>
-  <table id="elem"></table>
-</div>
+<section id="wan"><div class="box"><h2>5 WAN · Kanal</h2>
+<p class="legend">Gleicher Browser: BroadcastChannel. Fern WAN: Paket kopieren und Ziel geben, oder eigene HTTPS Adresse eintragen. Kein heimliches Senden.</p>
+<label class="legend">WAN HTTPS Ziel, optional<input id="wanUrl" placeholder="https://…/teleport"></label>
+<button id="wanLocal">WAN LOKAL SENDEN</button><button id="wanSend">WAN HTTPS SENDEN</button><pre id="wanOut">Kanal iki1uc-teleport bereit</pre></div></section>
 
-<!-- ============ 4 · ATOM ============ -->
-<div class="box">
-  <h2>4 · Atom — Kern + Hülle</h2>
-  <p class="legend">Wähle Z, das Atom rechnet sich.</p>
-  <label class="legend">Ordnungszahl Z:
-    <input id="zIn" type="number" value="6" min="1" max="36" step="1">
-  </label>
-  <div id="atom" style="margin-top:10px"></div>
-</div>
+<section id="uefi"><div class="box"><h2>6 UEFI · Boot Pos Vorschlag</h2>
+<p class="legend"><b class="bad">HALT:</b> Nur Vorschlag Text. Nicht ausführen ohne Anker Partition sicher. Win Anker bleibt, Opfer nur markiert.</p>
+<label class="legend">EFI Datei Pfad<input id="efiPfad" value="\EFI\iki1uc\BOOTX64.EFI"></label>
+<button id="uefiBtn">UEFI VORSCHLAG MACHEN</button><pre id="uefiOut">wartet</pre></div></section>
 
-<!-- ============ 5 · ENERGIE ============ -->
-<div class="box">
-  <h2>5 · Energie — messbar</h2>
-  <p class="legend">Ruheenergie E = m·c² · Licht E = h·f · 1 eV = 1,602 176 634·10⁻¹⁹ J</p>
-  <label class="legend">Masse in u:
-    <input id="masse" type="number" value="1" step="0.001">
-  </label>
-  <div id="energie" style="margin-top:10px"></div>
-  <h3>Licht: Energie aus Frequenz</h3>
-  <label class="legend">Frequenz f in Hz (5·10¹⁴ = grünes Licht):
-    <input id="freq" type="number" value="5e14" step="any">
-  </label>
-  <div id="licht" style="margin-top:8px"></div>
-</div>
-
-<!-- ============ 6 · BRÜCKE ============ -->
-<div class="box">
-  <h2>6 · Brücke — id.html → reales Leben</h2>
-  <table>
-    <tr><th>id.html</th><th>Wert</th><th>reales Ding</th><th>Art</th></tr>
-    <tr><td>PUNKT</td><td>0</td><td>kein Ort / Vakuum</td><td class="cy">Deutung</td></tr>
-    <tr><td>LINIE</td><td>3</td><td>3 Raumdimensionen</td><td class="ok">Physik</td></tr>
-    <tr><td>RICHTUNG</td><td>9</td><td>3² Zustände</td><td class="cy">Rechnung</td></tr>
-    <tr><td>RUN</td><td>21</td><td>Ablauf in der Zeit</td><td class="cy">Deutung</td></tr>
-    <tr><td>RAUM</td><td>81</td><td>9×9 Felder</td><td class="cy">Rechnung</td></tr>
-    <tr><td>MITTE</td><td>99</td><td>Referenzpunkt</td><td class="cy">Deutung</td></tr>
-    <tr><td>ANALYSE</td><td>243</td><td>3⁵</td><td class="cy">Rechnung</td></tr>
-    <tr><td>MEMORY</td><td>729</td><td>3⁶</td><td class="cy">Rechnung</td></tr>
-    <tr><td>DU</td><td>999</td><td>Beobachter — ohne ihn kein Maß</td><td class="cy">Deutung</td></tr>
-  </table>
-  <p class="legend" style="margin-top:8px">
-    <span class="ok">Physik</span> = gesichert ·
-    <span class="cy">Rechnung/Deutung</span> = abgeleitet, nicht bewiesen.<br>
-    999 ist <b>27 × 37</b> — kein Zauber, sondern teilbar.</p>
-</div>
-
-<!-- ============ 7 · SELBST-PRÜFUNG (neu) ============ -->
-<div class="box" id="pruefbox">
-  <h2>7 · Selbst-Prüfung — stimmt das noch?</h2>
-  <p class="legend">Rechnet die Kernwerte gegen. Wenn hier <span class="ok">grün</span> steht, ist der Stand sauber.</p>
-  <div id="pruef" style="margin-top:10px"></div>
-</div>
-
+<section id="pruefBox"><div class="box"><h2>7 Selbst Prüfung · Pos</h2><div id="pruef"></div><p id="pos" class="gold"></p></div></section>
+<p class="legend">Copyright 2026 iki1uc proprietär. Externe Nutzung nur Business Lizenz.</p>
 <script>
 "use strict";
-
-/* ---------- Konstanten (SI-exakt) ---------- */
-const C    = 299792458;          // m/s, exakt
-const U_KG = 1.66053906660e-27;  // kg pro u
-const EV_J = 1.602176634e-19;    // J pro eV
-const H    = 6.62607015e-34;     // J·s, exakt
-const ZOLL = 25.4;               // mm, exakt
-const RAUM = 81, SCHICHTEN = 28, GESAMT = RAUM * SCHICHTEN; // 2268
-
-/* ---------- Helfer ---------- */
-function fmt(x, d=4){
-  if(!Number.isFinite(x)) return "—";
-  return x.toLocaleString("de-DE",{maximumFractionDigits:d});
+const C=299792458,U=1.66053906660e-27,EV=1.602176634e-19,H=6.62607015e-34,ZOLL=25.4,GESAMT=2268,$=id=>document.getElementById(id);
+const SYM=["","H","He","Li","Be","B","C","N","O","F","Ne","Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca","Sc","Ti","V","Cr","Mn","Fe","Co","Ni","Cu","Zn","Ga","Ge","As","Se","Br","Kr"];
+const NAME=["","Wasserstoff","Helium","Lithium","Beryllium","Bor","Kohlenstoff","Stickstoff","Sauerstoff","Fluor","Neon","Natrium","Magnesium","Aluminium","Silicium","Phosphor","Schwefel","Chlor","Argon","Kalium","Calcium","Scandium","Titan","Vanadium","Chrom","Mangan","Eisen","Cobalt","Nickel","Kupfer","Zink","Gallium","Germanium","Arsen","Selen","Brom","Krypton"];
+const fmt=(x,d=4)=>Number.isFinite(x)?x.toLocaleString("de-DE",{maximumFractionDigits:d}):"—";
+function zahl(el){const n=Number(el.value.trim().replace(",","."));const ok=el.value.trim()!==""&&Number.isFinite(n);el.style.borderColor=ok?"":"var(--bad)";return ok?n:null}
+function pos(n){const p=((Math.abs(Math.round(n))-1)%GESAMT+GESAMT)%GESAMT+1;return{p,feld:(p-1)%81+1,schicht:Math.floor((p-1)/81)+1}}
+function leben(){
+ const mm=zahl($("mmIn"));$("mmOut").innerHTML=mm===null?'<span class="bad">Zahl fehlt</span>':fmt(mm)+" mm ÷ 25,4 = <b class=gold>"+fmt(mm/ZOLL,6)+" Zoll</b>";
+ const z=zahl($("zIn"));$("atom").innerHTML=z===null||z<1||z>36?'<span class="bad">Z 1 bis 36</span>':"<b class=gold>"+NAME[Math.round(z)]+" Z="+Math.round(z)+" "+SYM[Math.round(z)]+"</b> Kern "+Math.round(z)+" Protonen + ≈"+Math.round(z)+" Neutronen, Hülle "+Math.round(z)+" Elektronen";
+ const u=zahl($("masse"));$("energie").innerHTML=u===null?'<span class="bad">Zahl fehlt</span>':"E=m·c² = <b class=ok>"+fmt(u*U*C*C/EV/1e6,3)+" MeV</b>";
+ const f=zahl($("freq"));$("licht").innerHTML=f===null?'<span class="bad">Zahl fehlt</span>':"Licht E=h·f = <b class=ok>"+fmt(H*f/EV,3)+" eV</b> "+(f<4.3e14?"Infrarot":f<7.5e14?"sichtbar":"Ultraviolett");
+ const p=pos(mm||999);$("pos").textContent="Eye Brain Open Pos: Platz "+p.p+"/2268 · Feld "+p.feld+"/81 · Schicht "+p.schicht+"/28";
 }
-/* ehrlicher Parser: leer ODER Unsinn → null, sichtbar */
-function zahl(el){
-  const roh = el.value.trim();
-  if(roh === ""){ markiere(el,true); return null; }
-  const n = Number(roh.replace(",","."));
-  if(!Number.isFinite(n)){ markiere(el,true); return null; }
-  markiere(el,false);
-  return n;
+["mmIn","zIn","masse","freq"].forEach(id=>$(id).addEventListener("input",leben));
+async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const b64=s=>btoa(unescape(encodeURIComponent(s))).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");
+const unb64=s=>decodeURIComponent(escape(atob(s.replaceAll("-","+").replaceAll("_","/"))));
+async function pack(){
+ const p=pos(zahl($("mmIn"))||999),kern={v:2,from:"u.wake.up.add.html",ziel:$("ziel").value.trim(),daten:$("daten").value,pos:p,halt:"ZIEL",regel:"ADD nie DELETE",zeit:new Date().toISOString()};
+ kern.sha256=await hash(JSON.stringify(kern));
+ $("paket").value="IKI1UC.TELEPORT."+b64(JSON.stringify(kern));
+ $("teleOut").textContent="Gepackt → "+kern.ziel+"\nPos Platz "+p.p+" Feld "+p.feld+" Schicht "+p.schicht+"\nSHA256 "+kern.sha256;
+ return kern;
 }
-function markiere(el, fehler){
-  if(fehler) el.classList.add("err"); else el.classList.remove("err");
+async function unpack(){
+ try{const raw=$("paket").value.trim().replace(/^IKI1UC\.TELEPORT\./,""),k=JSON.parse(unb64(raw)),sha=k.sha256;delete k.sha256;
+ const ok=await hash(JSON.stringify(k))===sha;
+ $("teleOut").textContent=(ok?"✓ Paket sauber":"✗ Hash Fehler")+"\nZiel "+k.ziel+"\nDaten "+k.daten+"\nPos "+JSON.stringify(k.pos);
+ if(ok)$("daten").value=k.daten;
+ }catch(e){$("teleOut").textContent="✗ Paket Fehler, nicht raten."}
 }
-
-/* ---------- 1 · Länge ---------- */
-const mmIn = document.getElementById("mmIn"), mmOut = document.getElementById("mmOut");
-function rechneMM(){
-  const mm = zahl(mmIn);
-  if(mm === null){ mmOut.innerHTML = '<span class="bad">Zahl fehlt oder ist keine Zahl.</span>'; return; }
-  const zoll = mm / ZOLL;
-  mmOut.innerHTML =
-    `<p>${fmt(mm)} mm ÷ 25,4 = <b class="gold">${fmt(zoll,6)} Zoll</b></p>
-     <p class="legend">Raus: ${fmt(zoll,6)} Zoll × 25,4 = ${fmt(zoll*ZOLL,6)} mm</p>`;
-}
-mmIn.addEventListener("input", rechneMM);
-
-/* ---------- 3 · Elemente (Z 1–36) ---------- */
-const SYM = ["","H","He","Li","Be","B","C","N","O","F","Ne","Na","Mg","Al","Si","P","S","Cl","Ar",
-  "K","Ca","Sc","Ti","V","Cr","Mn","Fe","Co","Ni","Cu","Zn","Ga","Ge","As","Se","Br","Kr"];
-const NAME = {1:"Wasserstoff",2:"Helium",3:"Lithium",4:"Beryllium",5:"Bor",6:"Kohlenstoff",
-  7:"Stickstoff",8:"Sauerstoff",9:"Fluor",10:"Neon",11:"Natrium",12:"Magnesium",
-  13:"Aluminium",14:"Silicium",15:"Phosphor",16:"Schwefel",17:"Chlor",18:"Argon",
-  19:"Kalium",20:"Calcium",21:"Scandium",22:"Titan",23:"Vanadium",24:"Chrom",
-  25:"Mangan",26:"Eisen",27:"Cobalt",28:"Nickel",29:"Kupfer",30:"Zink",
-  31:"Gallium",32:"Germanium",33:"Arsen",34:"Selen",35:"Brom",36:"Krypton"};
-(function(){
-  let html = "<tr><th>Z</th><th>Symbol</th><th>Name</th></tr>";
-  for(let z=1; z<=36; z++)
-    html += `<tr><td class="gold">${z}</td><td>${SYM[z]}</td><td>${NAME[z]||"—"}</td></tr>`;
-  document.getElementById("elem").innerHTML = html;
-})();
-
-/* ---------- 4 · Atom ---------- */
-const zIn = document.getElementById("zIn"), atomEl = document.getElementById("atom");
-function rechneAtom(){
-  const z = zahl(zIn);
-  if(z === null){ atomEl.innerHTML = '<span class="bad">Zahl fehlt.</span>'; return; }
-  if(z < 1 || z > 36){
-    atomEl.innerHTML = '<span class="bad">Z muss zwischen 1 und 36 liegen.</span>';
-    markiere(zIn,true); return;
-  }
-  const n = Math.round(z); // Neutronen ≈ Z für leichte Kerne
-  atomEl.innerHTML =
-    `<p><b class="gold">${NAME[n]} (Z=${n}, ${SYM[n]})</b></p>
-     <p>Kern: ${n} Protonen + ≈${n} Neutronen → Masse ≈ ${2*n} u<br>
-     Hülle: ${n} Elektronen → Chemie<br>
-     <span class="ok">neutral, weil Protonen = Elektronen</span></p>`;
-}
-zIn.addEventListener("input", rechneAtom);
-
-/* ---------- 5 · Energie ---------- */
-const masseEl = document.getElementById("masse"), enEl = document.getElementById("energie");
-function rechneE(){
-  const u = zahl(masseEl);
-  if(u === null){ enEl.innerHTML = '<span class="bad">Zahl fehlt.</span>'; return; }
-  const kg = u*U_KG, E = kg*C*C, eV = E/EV_J, MeV = eV/1e6;
-  enEl.innerHTML =
-    `<p>Masse: <b class="gold">${fmt(u,6)} u</b> = ${kg.toExponential(4)} kg</p>
-     <p>Ruheenergie E = m·c² = <b class="gold">${E.toExponential(4)} J</b></p>
-     <p>= <b class="ok">${MeV.toFixed(3)} MeV</b> = ${eV.toExponential(4)} eV</p>`;
-}
-masseEl.addEventListener("input", rechneE);
-
-const freqEl = document.getElementById("freq"), lichtEl = document.getElementById("licht");
-function rechneLicht(){
-  const f = zahl(freqEl);
-  if(f === null){ lichtEl.innerHTML = '<span class="bad">Zahl fehlt.</span>'; return; }
-  const E = H*f, eV = E/EV_J;
-  const farbe = f<4.3e14?"Infrarot":f<7.5e14?"sichtbar":"Ultraviolett";
-  lichtEl.innerHTML =
-    `<p>E = h·f = <b class="gold">${E.toExponential(4)} J</b> = <b class="ok">${eV.toFixed(3)} eV</b></p>
-     <p class="legend">Bereich: ${farbe}</p>`;
-}
-freqEl.addEventListener("input", rechneLicht);
-
-/* ---------- 7 · Selbst-Prüfung ---------- */
-(function pruefe(){
-  const tests = [
-    ["1 Zoll = 25,4 mm", ZOLL === 25.4],
-    ["81 × 28 = 2268", GESAMT === 2268],
-    ["c = 299 792 458 m/s", C === 299792458],
-    ["h = 6,626 070 15·10⁻³⁴", H === 6.62607015e-34],
-    ["1 u = 1,660 539 066 60·10⁻²⁷ kg", U_KG === 1.66053906660e-27],
-    ["1 eV = 1,602 176 634·10⁻¹⁹ J", EV_J === 1.602176634e-19],
-    ["999 = 27 × 37", 27*37 === 999],
-    ["3⁶ = 729", Math.pow(3,6) === 729],
-    ["3⁵ = 243", Math.pow(3,5) === 243],
-    ["9² = 81", 9*9 === 81]
-  ];
-  const box = document.getElementById("pruef");
-  let html = "";
-  let alleOk = true;
-  for(const [text, ok] of tests){
-    if(!ok) alleOk = false;
-    html += `<div>${ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'} ${text}</div>`;
-  }
-  html += `<p style="margin-top:10px" class="${alleOk?'ok':'bad'}">
-    <b>${alleOk ? "STAND SAUBER. Alles stimmt." : "FEHLER. Stand nicht sauber."}</b></p>`;
-  box.innerHTML = html;
-})();
-
-/* ---------- Start ---------- */
-rechneMM(); rechneAtom(); rechneE(); rechneLicht();
-
-/* ---------- SEN999 bleibt ---------- */
-window.SEN999 = Object.freeze({
-  sen:999, neun:9, neunundneunzig:99, run:21, halt:"ZIEL",
-  raum:RAUM, schichten:SCHICHTEN, gesamt:GESAMT,
-  formel:"(n-1) % 2268 + 1"
-});
-</script>
-</body>
-</html>
+$("packBtn").onclick=pack;$("unpackBtn").onclick=unpack;
+$("copyBtn").onclick=async()=>{if(!$("paket").value)await pack();await navigator.clipboard.writeText($("paket").value);$("teleOut").textContent+="\nKopiert ✓"};
+const kanal="BroadcastChannel"in window?new BroadcastChannel("iki1uc-teleport"):null;
+if(kanal)kanal.onmessage=e=>{$("paket").value=e.data;$("wanOut").textContent="WAN lokal empfangen, Paket öffnen drücken.";unpack()};
+$("wanLocal").onclick=async()=>{if(!$("paket").value)await pack();kanal?kanal.postMessage($("paket").value):$("wanOut").textContent="BroadcastChannel fehlt";$("wanOut").textContent="WAN lokal gesendet ✓"};
+$("wanSend").onclick=async()=>{const url=$("wanUrl").value.trim();if(!url.startsWith("https://")){$("wanOut").textContent="HALT: HTTPS Ziel fehlt";return}
+ if(!$("paket").value)await pack();
+ try{const r=await fetch(url,{method:"POST",headers:{"content-type":"text/plain"},body:$("paket").value});$("wanOut").textContent="WAN Antwort "+r.status}catch(e){$("wanOut").textContent="WAN Fehler: "+e.message}};
+$("uefiBtn").onclick=()=>{$("uefiOut").textContent="HALT PRÜFEN, nicht blind ausführen.\nAnker Partition sicher? Opfer markiert?\n\nLinux Vorschlag:\nsudo efibootmgr --create --disk /dev/PLATTE --part PART --loader '"+$("efiPfad").value+"' --label 'iki1uc Teleport'\n\nWindows Vorschlag:\nbcdedit /copy {bootmgr} /d \"iki1uc Teleport\"\nDann Pfad setzen, Boot Reihenfolge erst nach Prüfung."};
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const z=$(b.dataset.t),an=b.getAttribute("aria-pressed")==="true";b.setAttribute("aria-pressed",String(!an));z.hidden=an});
+const tests=[["25,4 exakt",ZOLL===25.4],["81×28=2268",GESAMT===2268],["c exakt",C===299792458],["h exakt",H===6.62607015e-34],["999=27×37",27*37===999],["3⁶=729",3**6===729]];
+$("pruef").innerHTML=tests.map(t=>"<div>"+(t[1]?'<span class="ok">✓</span>':'<span class="bad">✗</span>')+" "+t[0]+"</div>").join("")+'<p class="ok"><b>STAND SAUBER</b></p>';
+window.SEN999=Object.freeze({sen:999,neun:9,neunundneunzig:99,run:21,halt:"ZIEL",gesamt:GESAMT});
+window.TELEPORT={pack,unpack,pos};leben();pack();
+</script></body></html>

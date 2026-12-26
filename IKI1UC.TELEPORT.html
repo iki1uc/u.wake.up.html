@@ -1,0 +1,94 @@
+
+
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>boot.plug.in.html — Zone · Feld Zelle · Atom Element</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05080a;color:#e8f3e4;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.55;padding:24px 18px;max-width:900px;margin:auto}
+h1{font-size:clamp(28px,8vw,54px);color:#a3e635;margin:8px 0}.dim{color:#93a892}
+section{border:1px solid #243528;background:#0d130e;border-radius:16px;padding:16px;margin-top:16px}
+label{display:block;color:#93a892;font-size:12px;margin-top:10px}input,textarea,select{width:100%;background:#020604;color:#fff;border:1px solid #243528;border-radius:10px;padding:10px;font:inherit;margin-top:4px}
+textarea{min-height:70px}button{font:inherit;padding:10px 16px;border-radius:999px;border:1px solid #a3e635;background:#16220f;color:#fff;cursor:pointer;margin:5px}
+button[aria-pressed="false"]{opacity:.55}
+.zonen{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.zone{border:1px solid #243528;border-radius:12px;padding:12px;text-align:center;background:#020604;cursor:pointer;color:#e8f3e4}
+.zone b{font-size:28px;color:#a3e635;display:block}.zone small{color:#93a892}
+.zone[aria-pressed="true"]{outline:2px solid #a3e635;background:#123d24}
+.feld{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:12px}
+.zelle{aspect-ratio:1;border:1px solid #243528;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#020604;color:#93a892;font-size:11px;cursor:pointer}
+.zelle.mitte{border-color:#fbbf24;color:#fbbf24}.zelle.an{background:#123d24;outline:2px solid #a3e635;color:#fff;font-size:18px}
+pre{white-space:pre-wrap;background:#000;border:1px solid #243528;border-radius:12px;padding:12px;overflow:auto}
+[hidden]{display:none!important}
+</style></head><body>
+<p class="dim">iki1uc · Name = Funktion · Agent seitig · Godot GPU löst</p>
+<h1>BOOT.PLUG.IN</h1>
+<p><b>boot.plug.in.html</b> so: Boot steckt ein, <b>Zone</b> führt, <b>Feld Zelle</b> steht, <b>Atom Element</b> gibt Kraft. Plug-in rein, Plug-out raus, Exporter weiter.</p>
+<button data-t="zoneBox" aria-pressed="true">ZONE</button><button data-t="feldBox" aria-pressed="true">FELD ZELLE</button><button data-t="atomBox" aria-pressed="true">ATOM ELEMENT</button><button data-t="plugBox" aria-pressed="true">PLUG</button>
+
+<section id="zoneBox"><h2>Zone / Unzone</h2><div class="zonen" id="zonen"></div></section>
+
+<section id="feldBox"><h2>Feld 9×9 · Zelle</h2><div class="feld" id="feld"></div>
+<pre id="feldOut">Zelle Mitte 41 wartet</pre></section>
+
+<section id="atomBox"><h2>Atom Element</h2>
+<label>Ordnungszahl Z 1 bis 36</label><input id="z" type="number" value="6" min="1" max="36">
+<pre id="atomOut">Element wartet</pre></section>
+
+<section id="plugBox"><h2>Boot Plug-in / Plug-out</h2>
+<label>Plug-in rein, Wort oder Paket</label><textarea id="rein" placeholder="Bedarf Wort oder IKI1UC.TELEPORT.…"></textarea>
+<button id="plugInBtn">BOOT PLUG-IN</button><button id="plugOutBtn">PLUG-OUT</button><button id="godotBtn">GODOT BOOT PLUG</button><button id="exportBtn">EXPORTER</button>
+<pre id="out">Boot wartet. Zone, Zelle, Element wählen, dann einstecken.</pre>
+<label>Plug-out / Exporter raus</label><textarea id="raus"></textarea></section>
+<p class="dim">Copyright 2026 iki1uc proprietär · HALT = ZIEL · ADD nie DELETE · 81 × 28 = 2268</p>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const ZONEN=[["H","HALT","Zone"],["B","BOHR","Zone"],["T","TELEPORT","Zone"],["Q","QUELLE","Unzone"],["D","DATEN","Unzone"],["F","FUNKTION","Unzone"]];
+const SYM=["","H","He","Li","Be","B","C","N","O","F","Ne","Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca","Sc","Ti","V","Cr","Mn","Fe","Co","Ni","Cu","Zn","Ga","Ge","As","Se","Br","Kr"];
+const NAME=["","Wasserstoff","Helium","Lithium","Beryllium","Bor","Kohlenstoff","Stickstoff","Sauerstoff","Fluor","Neon","Natrium","Magnesium","Aluminium","Silicium","Phosphor","Schwefel","Chlor","Argon","Kalium","Calcium","Scandium","Titan","Vanadium","Chrom","Mangan","Eisen","Cobalt","Nickel","Kupfer","Zink","Gallium","Germanium","Arsen","Selen","Brom","Krypton"];
+let zone="H", zelle=41, verlauf=[];
+function atom(){ const z=Math.max(1,Math.min(36,Math.round(Number($("z").value)||6)));
+ $("atomOut").textContent="Element "+NAME[z]+" · Z="+z+" · "+SYM[z]+"\nKern "+z+" Protonen · Hülle "+z+" Elektronen\nAtom gibt Kraft, Zone "+zone+" führt, Zelle "+zelle+" steht.";
+ return {z,symbol:SYM[z],name:NAME[z]} }
+function bauZonen(){ $("zonen").innerHTML=""; for(const [b,name,art] of ZONEN){ const d=document.createElement("button");
+ d.className="zone"; d.setAttribute("aria-pressed",String(zone===b));
+ d.innerHTML="<b>"+b+"</b>"+name+"<br><small>"+art+"</small>";
+ d.onclick=()=>{zone=b;bauZonen();zeige()}; $("zonen").append(d)} }
+function bauFeld(){ $("feld").innerHTML=""; for(let i=1;i<=81;i++){ const d=document.createElement("div");
+ d.className="zelle"+(i===41?" mitte":"")+(i===zelle?" an":"");
+ d.textContent=i===zelle?"♟":i; d.title="Zelle "+i;
+ d.onclick=()=>{zelle=i;bauFeld();zeige()}; $("feld").append(d)} }
+function stand(){ return {datei:"boot.plug.in.html",zone,zelle,element:atom(),halt:"ZIEL",regel:"ADD nie DELETE"} }
+function zeige(){ const s=stand();
+ $("feldOut").textContent="Zone "+s.zone+" · Feld Zelle "+s.zelle+"/81 · Element "+s.element.name+" "+s.element.symbol+" Z="+s.element.z;
+ return s }
+$("z").oninput=zeige;
+$("plugInBtn").onclick=()=>{ const s=zeige(), rein=$("rein").value.trim();
+ $("out").textContent="BOOT PLUG-IN eingesteckt\nZone "+s.zone+" · Zelle "+s.zelle+" · Element "+s.element.symbol+"\nRein: "+(rein||"leer, offen")+"\nAgent trägt, Godot GPU löst.";
+ verlauf.push("PLUG-IN "+s.zone+" Zelle "+s.zelle+" "+s.element.symbol) };
+async function hash(s){ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("") }
+$("plugOutBtn").onclick=async()=>{ const k={v:3,from:"boot.plug.in.html",ziel:"godot",stand:stand(),bedarf:$("rein").value.trim(),zeit:new Date().toISOString()};
+ k.sha256=await hash(JSON.stringify(k));
+ $("raus").value="IKI1UC.TELEPORT."+btoa(unescape(encodeURIComponent(JSON.stringify(k)))).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");
+ $("out").textContent="PLUG-OUT raus\nZone "+k.stand.zone+" · Zelle "+k.stand.zelle+" · Element "+k.stand.element.symbol+"\nSHA256 "+k.sha256;
+ verlauf.push("PLUG-OUT "+k.stand.zone+" Zelle "+k.stand.zelle) };
+$("godotBtn").onclick=()=>{ const s=stand(); $("out").textContent=`# boot.plug.in.gd · Copyright 2026 iki1uc proprietär
+extends Node
+# boot.plug.in.html · Zone Feld Zelle Atom Element
+const ZONE := "${s.zone}"
+const ZELLE := ${s.zelle}
+const ELEMENT := "${s.element.symbol}"
+const ELEMENT_Z := ${s.element.z}
+func _ready() -> void:
+\tprint("BOOT PLUG-IN Zone ", ZONE, " Zelle ", ZELLE, " Element ", ELEMENT)
+\tprint("HALT=ZIEL · ADD nie DELETE")
+` };
+$("exportBtn").onclick=()=>{ $("raus").value=JSON.stringify({exporter:"boot.plug.in.html",stand:stand(),verlauf,regel:"ADD nie DELETE"},null,2);
+ $("out").textContent="EXPORTER raus\nVerlauf "+verlauf.length+" Einträge, nichts gelöscht." };
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ const z=$(b.dataset.t), an=b.getAttribute("aria-pressed")==="true";
+ b.setAttribute("aria-pressed",String(!an)); z.hidden=an });
+window.IKI1UC_PLUGINS=window.IKI1UC_PLUGINS||{};
+window.IKI1UC_PLUGINS["boot.plug.in.html"]={name:"boot.plug.in.html",ast:{type:"Program",body:[{type:"Zone",name:"HBTQDF"},{type:"FeldZelle",name:"81"},{type:"AtomElement",name:"Z"}]},stand,halt:"ZIEL"};
+bauZonen(); bauFeld(); zeige();
+</script></body></html>

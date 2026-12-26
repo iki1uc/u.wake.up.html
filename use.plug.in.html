@@ -1,0 +1,61 @@
+
+U Move Plugin
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u.move.plugin.html — MOVE zu Plug-in · AST rein</title>
+<style>
+:root{--bg:#000;--fg:#0f6;--dim:#0a4;--line:#0f63;--white:#fff;--panel:#020a05}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.5;padding:24px 20px;max-width:900px;margin:auto}
+h1{font-size:clamp(28px,8vw,52px);margin:8px 0;text-shadow:0 0 14px var(--fg)}h2{color:var(--dim);letter-spacing:.16em;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:32px}
+label{display:block;color:var(--dim);font-size:13px;margin-top:12px}input,textarea{width:100%;background:var(--panel);color:var(--white);border:1px solid var(--line);padding:10px;font:inherit;margin-top:4px}
+textarea{min-height:150px}button{font:inherit;border:1px solid var(--fg);background:var(--panel);color:var(--white);padding:10px 16px;margin:8px 4px;cursor:pointer}
+pre{background:#010503;border:1px solid var(--line);padding:14px;white-space:pre-wrap;overflow:auto}.dim{color:var(--dim)}.white{color:var(--white)}
+</style></head><body>
+<p class="dim">NC · iki1uc · RAWATOR Bohrung · Burst Nibbeln</p>
+<h1>MOVE → PLUG-IN</h1>
+<p>AST rein. <b class="white">Name = Funktion.</b> Stamm bleibt, Ast wächst.</p>
+
+<label>MOVE Name, ein Wort</label><input id="move" value="move">
+<label>MOVE Code / HTML Gabe</label>
+<textarea id="code">function move(x){ return x + 3; }
+const halt = () => "ZIEL";</textarea>
+<button id="make">PLUG-IN ERSTELLEN</button>
+<button id="copy">Plug-in Code kopieren</button>
+
+<h2>AST · Baum</h2><pre id="ast">wartet</pre>
+<h2>Plug-in Vorschlag</h2><pre id="out">wartet</pre>
+<h2>u.rec Zeile</h2><pre id="rec">wartet</pre>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function clean(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,".").replace(/^\.|\.$/g,"")||"move"}
+function parseAST(code){
+ const nodes=[];
+ for(const m of code.matchAll(/function\s+([A-Za-z_$][\w$]*)\s*\(([^)]*)\)/g))nodes.push({type:"FunctionDeclaration",name:m[1],params:m[2].split(",").map(x=>x.trim()).filter(Boolean)});
+ for(const m of code.matchAll(/(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:\(([^)]*)\)|([A-Za-z_$][\w$]*))\s*=>/g))nodes.push({type:"ArrowFunction",name:m[1],params:(m[2]||m[3]||"").split(",").map(x=>x.trim()).filter(Boolean)});
+ for(const m of code.matchAll(/<([a-z][a-z0-9-]*)\b[^>]*>/gi))nodes.push({type:"HTMLElement",name:m[1].toLowerCase()});
+ for(const m of code.matchAll(/\b(if|for|while|return|switch)\b/g))nodes.push({type:"Keyword",name:m[1]});
+ return{type:"Program",body:nodes};
+}
+function make(){
+ const move=clean($("move").value),code=$("code").value,ast=parseAST(code);
+ const funcs=ast.body.filter(n=>n.type.includes("Function"));
+ const pluginName="u."+move+".plugin.html";
+ const manifest={name:pluginName,move:move,ast:"rein",stamm:"main.html",astZweig:move,funktionen:funcs.map(f=>f.name),regel:"ADD nie DELETE",halt:"ZIEL",seek:"liest, ordnet, hängt an"};
+ $("ast").textContent="Program\n"+ast.body.map(n=>" └─ "+n.type+" · "+n.name+(n.params?"("+n.params.join(", ")+")":"")).join("\n");
+ $("out").textContent=
+"<!-- "+pluginName+" · Copyright 2026 iki1uc proprietär -->\n"+
+"<script>\n\"use strict\";\n"+
+"window.IKI1UC_PLUGINS=window.IKI1UC_PLUGINS||{};\n"+
+"window.IKI1UC_PLUGINS["+JSON.stringify(move)+"]={\n"+
+" manifest:"+JSON.stringify(manifest,null,2)+",\n"+
+" ast:"+JSON.stringify(ast,null,2)+",\n"+
+" run:function(input){ return {move:"+JSON.stringify(move)+",input:input,halt:\"ZIEL\"}; }\n"+
+"};\n<\/script>";
+ $("rec").textContent="Ursache: MOVE "+move+" gegeben → Wirkung: "+pluginName+" als AST Ast in main.html eingehängt, Stamm unverändert.";
+}
+$("make").onclick=make;
+$("copy").onclick=async()=>{await navigator.clipboard.writeText($("out").textContent);$("copy").textContent="Kopiert ✓"};
+make();window.MOVE_PLUGIN={parseAST,make};
+</script></body></html>

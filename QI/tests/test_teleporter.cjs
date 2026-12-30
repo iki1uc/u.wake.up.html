@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const {createTeleporter}=require('../im.ex.porter.teleporter.js');
+(async()=>{let n=0;const check=(a,b)=>{assert.deepEqual(a,b);n++};const t=createTeleporter({gates:{u:true,our:true,im:true,install:true,ended:true}});
+check(t.gateStatus().status,'PASS');t.registerPort('APP',()=>({ready:true}));t.registerPort('VECTOR',e=>({nr:e.nr}));
+check((await t.teleport({from:'APP',to:'VECTOR',element:{nr:1}})).status,'PASS');t.setHalt(true);
+check(t.halt('pc'),'AUA-BLOCKIERT');check((await t.teleport({from:'APP',to:'VECTOR',element:{nr:2}})).status,'AUA-BLOCKIERT');
+check(t.releaseHalt('pc'),'AUA-BLOCKIERT');check(t.isHalted(),true);check(t.releaseHalt('px'),'HALT_GELOEST');check(t.isHalted(),false);
+check((await t.teleport({from:'APP',to:'VECTOR',element:{nr:3}})).status,'PASS');check(t.halt('pc'),'FREI');
+check(t.events().some(e=>e.type==='HALT'),true);check(t.events().some(e=>e.type==='HALT_GELOEST'),true);check(createTeleporter({gates:{u:true}}).gateStatus().status,'UNKNOWN');
+console.log('PASS '+n+'/'+n+' Node');})().catch(e=>{console.error(e);process.exitCode=1});

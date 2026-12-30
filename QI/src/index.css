@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #071633;
+  --bg-2: #0a1f45;
+  --surface: #0e2a5c;
+  --surface-2: #12336e;
+  --line: #2a4f96;
+  --ink: #eef5ff;
+  --muted: #a9c2ea;
+  --primary: #35a7ff;
+  --schlumpf: #2f9df6;
+  --hat: #ffffff;
+  --halt: #ff5a4e;
+  --ja: #ffd23f;
+  --unknown: #b8c7e6;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+}
+
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.blueprint {
+  background-image:
+    linear-gradient(rgba(53, 167, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(53, 167, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}

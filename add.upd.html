@@ -1,0 +1,29 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INSTALL.html</title>
+<style>body{margin:0;background:#050807;color:#d8e6da;font-family:ui-monospace,monospace;padding:16px}h1,h2{color:#08f6e5}.card{border:1px solid #243146;background:#0e1410;padding:14px;border-radius:12px;margin:12px 0}button,select,input{font:inherit;font-size:15px;padding:14px;min-height:48px;margin:5px;border-radius:10px;background:#0b120e;color:#d8e6da;border:2px solid #243146}pre{white-space:pre-wrap;background:#000;padding:12px;border-radius:10px}.ok{color:#7cfc00}.nein{color:#ff6b6b}</style></head>
+<body><h1>INSTALL</h1><p>Kein Boot Block. 1 Check vor Start: Rolle + Discord. 2 Bekenntnis. Danach Install frei. ALT bleibt Zeuge, nix gelöscht.</p>
+<div class="card"><h2>1 · CHECK VOR START</h2>
+<select id="rolle"><option value="">— Rolle wählen —</option><option>pc</option><option>pz</option><option>pq</option><option>)( px</option><option>MAIN</option><option>GAST</option></select><br>
+<input id="discord" placeholder="Discord Server Name oder Einladung"><br>
+<input id="dname" placeholder="dein Discord Name">
+<pre id="check">Wartet Check.</pre></div>
+<div class="card"><h2>2 · BEKENNTNIS pc → pz → pq → )( px</h2><div id="bek"></div><pre id="bekstand">0/4</pre></div>
+<div class="card"><h2>3 · INSTALL</h2><button id="install">INSTALL START</button><pre id="out">Gesperrt bis Check + Bekenntnis 4/4.</pre></div>
+<div class="card"><h2>LOG append-only</h2><pre id="log">[01] INSTALL geöffnet, kein Boot Block, ALT nicht gelöscht</pre></div>
+<script>
+let n=1,bek=[],halt=false;const $=id=>document.getElementById(id),BEK=['pc','pz','pq',')( px'];
+function log(s){n++;$('log').textContent+='\n['+String(n).padStart(2,'0')+'] '+s}
+function pruefen(){const r=$('rolle').value,d=$('discord').value.trim(),name=$('dname').value.trim();
+ if(!r||!d||!name){$('check').textContent='HALT vor Start: '+( !r?'Rolle fehlt':!d?'Discord Server fehlt':'Discord Name fehlt');return null}
+ $('check').textContent='CHECK OK\nRolle: '+r+'\nDiscord: '+d+'\nName: '+name+'\nEhrlich: HTML prüft Eintrag, echte Discord Rolle prüft nur Discord Bot / OAuth.';
+ return{r,d,name}}
+['rolle','discord','dname'].forEach(id=>$(id).addEventListener('input',pruefen));
+BEK.forEach(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{
+ if(v===')( px'&&halt){halt=false;log(')( px löst HALT');$('bekstand').textContent=bek.length+'/4 HALT gelöst';return}
+ if(halt){log('NEIN HALT, erst )( px');return}
+ if(v!==BEK[bek.length]){halt=true;log('NEIN Reihenfolge, erwartet '+BEK[bek.length]+', HALT');$('bekstand').textContent=bek.length+'/4 HALT';return}
+ bek.push(v);b.textContent=v+' ✓';log('BEKENNTNIS '+v+' '+bek.length+'/4');$('bekstand').textContent=bek.length+'/4'};$('bek').append(b)});
+$('install').onclick=()=>{const c=pruefen();if(!c){log('INSTALL blockiert: Check');return}
+ if(bek.length!==4){$('out').textContent='NEIN Bekenntnis '+bek.length+'/4';log('INSTALL blockiert: Bekenntnis '+bek.length+'/4');return}
+ $('out').textContent='INSTALL START frei\nRolle '+c.r+' · Discord '+c.d+' · '+c.name+'\nKein Boot Block berührt, keine echte Disk geschrieben.';
+ log('INSTALL START '+c.r+' '+c.d+' '+c.name)};
+</script></body></html>
